@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useRouter } from 'next/navigation';
 import { Loader2, TrendingUp, Eye, EyeOff } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -22,7 +21,8 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       await login(email, password);
-      // The redirect is handled by the root page now
+      // The redirect is handled by the root page/auth context automatically.
+      // We don't need to push the router here.
       toast({ title: 'Login Berhasil', description: 'Selamat datang kembali!' });
     } catch (err: any) {
        toast({
