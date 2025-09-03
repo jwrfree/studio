@@ -34,7 +34,7 @@ export function AppSidebar() {
         </SidebarHeader>
         <SidebarMenu className="flex-1 p-4">
           {navItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
+            <SidebarMenuItem key={item.label}>
               <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
