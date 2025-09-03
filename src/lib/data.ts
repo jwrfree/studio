@@ -12,7 +12,7 @@ import {
   Heart,
   BookOpen,
 } from 'lucide-react';
-import type { Transaction, Category, Budget, Wallet, Bill } from './types';
+import type { Transaction, Category, Budget, Wallet, Bill, Asset } from './types';
 
 export const categories: { [key: string]: Category } = {
   salary: { name: 'Gaji', icon: Briefcase, color: 'text-green-600', bgColor: 'bg-green-100 dark:bg-green-900/50' },
@@ -68,4 +68,10 @@ export const bills: Bill[] = [
     { id: '2', name: 'Tagihan Telepon', dueDate: new Date('2024-08-01T10:00:00'), amount: 250000, isPaid: false },
     { id: '3', name: 'Asuransi Mobil', dueDate: new Date('2024-08-09T10:00:00'), amount: 750000, isPaid: false },
     { id: '4', name: 'Keanggotaan Gym', dueDate: new Date('2024-07-29T10:00:00'), amount: 300000, isPaid: true },
+];
+
+export let assets: Asset[] = [
+    { id: '1', name: 'MacBook Pro 16"', currentValue: 35000000, purchaseDate: new Date('2023-01-15T10:00:00') },
+    { id: '2', name: 'Rumah di BSD', currentValue: 2500000000, purchaseDate: new Date('2020-03-20T10:00:00') },
+    { id: '3', name: 'Mobil Toyota Camry', currentValue: 450000000, purchaseDate: new Date('2022-08-10T10:00:00') },
 ];
