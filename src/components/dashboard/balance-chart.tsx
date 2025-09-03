@@ -79,7 +79,7 @@ export function BalanceChart() {
             <Line
               dataKey="balance"
               type="monotone"
-              stroke="var(--color-balance)"
+              stroke="hsl(var(--primary))"
               strokeWidth={2}
               dot={false}
             />

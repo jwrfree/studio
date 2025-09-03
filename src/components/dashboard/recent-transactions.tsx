@@ -65,7 +65,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
                 <TableCell className="text-right">
                   <div className={cn(
                       'font-semibold flex items-center justify-end gap-1',
-                      transaction.type === 'income' ? 'text-green-600 dark:text-green-400' : 'text-foreground'
+                      transaction.type === 'income' ? 'text-primary' : 'text-foreground'
                   )}>
                       {transaction.type === 'income' ? 
                         <ArrowUpRight className="h-4 w-4" /> : 

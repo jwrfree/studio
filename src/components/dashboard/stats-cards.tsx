@@ -5,7 +5,7 @@ import { transactions, wallets } from '@/lib/data';
 import { DollarSign, TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { useMemo } from 'react';
 
-const StatCard = ({ title, value, icon: Icon, change, changeType }: { title: string; value: string; icon: React.ElementType; change?: string, changeType?: 'positive' | 'negative' }) => {
+const StatCard = ({ title, value, icon: Icon }: { title: string; value: string; icon: React.ElementType; }) => {
     return (
         <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -14,11 +14,6 @@ const StatCard = ({ title, value, icon: Icon, change, changeType }: { title: str
             </CardHeader>
             <CardContent>
                 <div className="text-2xl font-bold">{value}</div>
-                {change && (
-                    <p className={`text-xs ${changeType === 'positive' ? 'text-green-600' : 'text-red-600'}`}>
-                        {change} from last month
-                    </p>
-                )}
             </CardContent>
         </Card>
     );
@@ -50,9 +45,9 @@ export function StatsCards() {
 
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <StatCard title="Net Worth" value={`$${netWorth.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={Wallet} change="+20.1%" changeType="positive" />
-        <StatCard title="Monthly Income" value={`$${income.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={TrendingUp} change="+15.3%" changeType="positive" />
-        <StatCard title="Monthly Expenses" value={`$${expenses.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={TrendingDown} change="-5.2%" changeType="negative" />
+        <StatCard title="Net Worth" value={`$${netWorth.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={Wallet} />
+        <StatCard title="Monthly Income" value={`$${income.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={TrendingUp} />
+        <StatCard title="Monthly Expenses" value={`$${expenses.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={TrendingDown} />
     </div>
   );
 }
