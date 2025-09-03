@@ -56,6 +56,17 @@ export default function SettingsPage() {
         router.refresh();
     };
     
+    const handleExportData = () => {
+        try {
+            const jsonString = JSON.stringify(data, null, 2);
+            navigator.clipboard.writeText(jsonString);
+            toast({ title: 'Data Diekspor', description: 'Data Anda telah berhasil disalin ke clipboard.' });
+        } catch (error) {
+            console.error('Failed to export data:', error);
+            toast({ title: 'Gagal Mengekspor', description: 'Tidak dapat menyalin data ke clipboard.', variant: 'destructive' });
+        }
+    };
+
     const handleComingSoon = () => {
         toast({ title: 'Fitur Segera Hadir', description: 'Fungsionalitas ini akan segera tersedia.' });
     };
@@ -132,7 +143,7 @@ export default function SettingsPage() {
                         <span className="font-medium text-base text-left">Impor Data</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={handleComingSoon}>
+                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={handleExportData}>
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <Download className="h-5 w-5 text-primary" />
                         </div>
