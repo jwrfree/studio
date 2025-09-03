@@ -153,7 +153,7 @@ const GoalForm = ({
 };
 
 const EmptyState = ({ onAddClick }: { onAddClick: () => void }) => (
-    <div className="flex flex-col items-center justify-center text-center p-8 h-[60dvh]">
+    <div className="flex flex-col items-center justify-center text-center p-8 h-[60dvh] fade-in">
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-4">
             <Target className="h-10 w-10 text-primary" />
         </div>
@@ -211,7 +211,7 @@ export default function GoalsPage() {
 
   return (
     <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-      <header className="flex items-center justify-between p-4">
+      <header className="flex items-center justify-between p-4 fade-in">
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
@@ -231,7 +231,7 @@ export default function GoalsPage() {
           <EmptyState onAddClick={() => openDrawer(null)} />
       ) : (
         <div className="space-y-4 p-4">
-            <Card>
+            <Card className="fade-in-up">
                 <CardHeader>
                     <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Progres Semua Tujuan</CardTitle>
                 </CardHeader>
@@ -242,11 +242,11 @@ export default function GoalsPage() {
                 </CardContent>
             </Card>
 
-            {goalList.map((goal) => {
+            {goalList.map((goal, index) => {
             const Icon = goal.icon;
             const progress = (goal.savedAmount / goal.targetAmount) * 100;
             return (
-                <Card key={goal.id}>
+                <Card key={goal.id} className="fade-in-up" style={{ animationDelay: `${100 + index * 100}ms` }}>
                 <CardContent className="flex items-start justify-between p-4">
                     <div className="flex items-center gap-4 flex-1">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">

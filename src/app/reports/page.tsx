@@ -30,7 +30,7 @@ export default function ReportsPage() {
 
   return (
     <>
-      <header className="flex items-center justify-between p-4">
+      <header className="flex items-center justify-between p-4 fade-in">
         <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
@@ -39,9 +39,15 @@ export default function ReportsPage() {
         </div>
       </header>
       <div className="space-y-4 p-4">
-        <IncomeStatement dateRange={dateRange} comparisonRange={comparisonRange} />
-        <CashFlowChart />
-        <ExpenseChart dateRange={dateRange}/>
+        <div className="fade-in-up" style={{ animationDelay: '100ms' }}>
+          <IncomeStatement dateRange={dateRange} comparisonRange={comparisonRange} />
+        </div>
+        <div className="fade-in-up" style={{ animationDelay: '200ms' }}>
+          <CashFlowChart />
+        </div>
+        <div className="fade-in-up" style={{ animationDelay: '300ms' }}>
+          <ExpenseChart dateRange={dateRange}/>
+        </div>
       </div>
     </>
   );

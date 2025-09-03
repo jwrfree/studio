@@ -120,7 +120,7 @@ const BudgetForm = ({
 };
 
 const EmptyState = ({ onAddClick }: { onAddClick: () => void }) => (
-    <div className="flex flex-col items-center justify-center text-center p-8 h-[60dvh]">
+    <div className="flex flex-col items-center justify-center text-center p-8 h-[60dvh] fade-in">
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-4">
             <PiggyBank className="h-10 w-10 text-primary" />
         </div>
@@ -179,7 +179,7 @@ export default function BudgetsPage() {
   return (
     <>
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-        <header className="flex items-center justify-between p-4">
+        <header className="flex items-center justify-between p-4 fade-in">
             <h1 className="text-heading-2">Anggaran Anda</h1>
             {budgetData.length > 0 && (
                 <DrawerTrigger asChild>
@@ -193,45 +193,47 @@ export default function BudgetsPage() {
             <EmptyState onAddClick={() => openDrawer()} />
         ) : (
             <div className="grid gap-4 p-4 md:grid-cols-2">
-                {budgetData.map((budget) => {
+                {budgetData.map((budget, index) => {
                 const category = Object.values(categories).find(c => c.name === budget.category);
                 const percentage = (budget.spent / budget.limit) * 100;
                 const isOverBudget = percentage > 100;
 
                 return (
-                    <Card key={budget.category} className="relative cursor-pointer hover:bg-muted/50 group" onClick={() => openDrawer(budget)}>
-                         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <Pencil className="h-4 w-4 text-muted-foreground" />
-                        </div>
-                        <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2 pr-12">
-                            {category ? (
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                                    <category.icon className={cn("h-5 w-5", category.color)} />
+                    <div key={budget.category} className="fade-in-up" style={{ animationDelay: `${index * 100}ms` }}>
+                        <Card className="relative cursor-pointer hover:bg-muted/50 group" onClick={() => openDrawer(budget)}>
+                            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Pencil className="h-4 w-4 text-muted-foreground" />
+                            </div>
+                            <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2 pr-12">
+                                {category ? (
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                                        <category.icon className={cn("h-5 w-5", category.color)} />
+                                    </div>
+                                ) : (
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                                    <PiggyBank className="h-5 w-5 text-muted-foreground" />
+                                    </div>
+                                )}
+                                <div className="flex-1">
+                                    <CardTitle>{budget.category}</CardTitle>
                                 </div>
-                            ) : (
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-                                <PiggyBank className="h-5 w-5 text-muted-foreground" />
+                            </CardHeader>
+                            <CardContent>
+                                <div className="mb-2">
+                                    <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
                                 </div>
-                            )}
-                            <div className="flex-1">
-                                <CardTitle>{budget.category}</CardTitle>
-                            </div>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="mb-2">
-                                <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
-                            </div>
-                            <div className="text-body-sm text-muted-foreground">
-                                <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
-                                    Rp{budget.spent.toLocaleString('id-ID')}
-                                </span>
-                                <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
-                            </div>
-                            {isOverBudget && (
-                            <p className="text-caption text-destructive mt-1">Anda telah melebihi anggaran!</p>
-                            )}
-                        </CardContent>
-                    </Card>
+                                <div className="text-body-sm text-muted-foreground">
+                                    <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
+                                        Rp{budget.spent.toLocaleString('id-ID')}
+                                    </span>
+                                    <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
+                                </div>
+                                {isOverBudget && (
+                                <p className="text-caption text-destructive mt-1">Anda telah melebihi anggaran!</p>
+                                )}
+                            </CardContent>
+                        </Card>
+                    </div>
                 );
                 })}
             </div>
@@ -254,5 +256,3 @@ export default function BudgetsPage() {
     </>
   );
 }
-
-    
