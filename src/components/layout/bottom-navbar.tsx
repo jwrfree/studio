@@ -3,16 +3,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { navItems } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { Home, ArrowRightLeft, PlusCircle, BarChart, Settings } from 'lucide-react';
 
 const mainNavItems = [
   { href: '/', label: 'Dashboard', icon: Home },
-  { href: '/transactions', label: 'Transactions', icon: ArrowRightLeft },
-  { href: '/add', label: 'Add', icon: PlusCircle },
-  { href: '/reports', label: 'Reports', icon: BarChart },
-  { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/transactions', label: 'Transaksi', icon: ArrowRightLeft },
+  { href: '/add', label: 'Tambah', icon: PlusCircle },
+  { href: '/reports', label: 'Laporan', icon: BarChart },
+  { href: '/settings', label: 'Pengaturan', icon: Settings },
 ];
 
 export function BottomNavbar() {

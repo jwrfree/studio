@@ -1,14 +1,6 @@
 
 'use client';
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from '@/components/ui/dialog';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -38,24 +30,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { categories, wallets, transactions } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { useIsMobile } from '@/hooks/use-mobile';
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerDescription,
-  DrawerFooter
-} from '@/components/ui/drawer';
-import { Card, CardContent, CardHeader } from '../ui/card';
 
 const transactionFormSchema = z.object({
-  amount: z.coerce.number().positive('Amount must be positive'),
-  category: z.string().min(1, 'Category is required'),
+  amount: z.coerce.number().positive('Jumlah harus positif'),
+  category: z.string().min(1, 'Kategori harus diisi'),
   type: z.enum(['income', 'expense']),
-  wallet: z.string().min(1, 'Wallet is required'),
-  date: z.date({ required_error: 'Date is required' }),
-  description: z.string().min(3, 'Description must be at least 3 characters').max(100, 'Description must be at most 100 characters'),
+  wallet: z.string().min(1, 'Dompet harus diisi'),
+  date: z.date({ required_error: 'Tanggal harus diisi' }),
+  description: z.string().min(3, 'Deskripsi minimal 3 karakter').max(100, 'Deskripsi maksimal 100 karakter'),
 });
 
 type TransactionFormValues = z.infer<typeof transactionFormSchema>;
@@ -80,8 +62,8 @@ export function AddTransactionForm() {
     });
     
     toast({
-      title: 'Success',
-      description: `New transaction has been added.`,
+      title: 'Sukses',
+      description: `Transaksi baru telah ditambahkan.`,
     });
     form.reset({
       type: 'expense',
@@ -102,16 +84,16 @@ export function AddTransactionForm() {
                 name="type"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Transaction Type</FormLabel>
+                    <FormLabel>Tipe Transaksi</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                         <SelectTrigger>
-                            <SelectValue placeholder="Select type" />
+                            <SelectValue placeholder="Pilih tipe" />
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                        <SelectItem value="expense">Expense</SelectItem>
-                        <SelectItem value="income">Income</SelectItem>
+                        <SelectItem value="expense">Pengeluaran</SelectItem>
+                        <SelectItem value="income">Pemasukan</SelectItem>
                         </SelectContent>
                     </Select>
                     <FormMessage />
@@ -123,7 +105,7 @@ export function AddTransactionForm() {
               name="amount"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Amount</FormLabel>
+                  <FormLabel>Jumlah</FormLabel>
                   <FormControl>
                     <Input type="number" placeholder="Rp 0" {...field} />
                   </FormControl>
@@ -137,11 +119,11 @@ export function AddTransactionForm() {
                 name="category"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Category</FormLabel>
+                    <FormLabel>Kategori</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                         <SelectTrigger>
-                            <SelectValue placeholder="Select category" />
+                            <SelectValue placeholder="Pilih kategori" />
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -161,11 +143,11 @@ export function AddTransactionForm() {
                 name="wallet"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Wallet</FormLabel>
+                    <FormLabel>Dompet</FormLabel>
                     <Select onValuechange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                         <SelectTrigger>
-                            <SelectValue placeholder="Select wallet" />
+                            <SelectValue placeholder="Pilih dompet" />
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -186,7 +168,7 @@ export function AddTransactionForm() {
               name="date"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Date</FormLabel>
+                  <FormLabel>Tanggal</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -200,7 +182,7 @@ export function AddTransactionForm() {
                           {field.value ? (
                             format(field.value, 'PPP')
                           ) : (
-                            <span>Pick a date</span>
+                            <span>Pilih tanggal</span>
                           )}
                           <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                         </Button>
@@ -227,16 +209,16 @@ export function AddTransactionForm() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Short Description</FormLabel>
+                  <FormLabel>Deskripsi Singkat</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="e.g. Lunch at the office" {...field} />
+                    <Textarea placeholder="cth. Makan siang di kantor" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">Save Transaction</Button>
-            <Button variant="outline" className="w-full" onClick={() => router.back()}>Cancel</Button>
+            <Button type="submit" className="w-full">Simpan Transaksi</Button>
+            <Button variant="outline" className="w-full" onClick={() => router.back()}>Batal</Button>
         </form>
     </Form>
   );

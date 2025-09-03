@@ -32,7 +32,7 @@ export function BudgetSummary() {
                 <div className="flex items-center justify-between mb-1">
                     <span className="font-medium text-sm">{budget.category}</span>
                     <span className={cn("text-sm font-medium", isOverBudget ? 'text-destructive' : 'text-muted-foreground')}>
-                        Rp{budget.spent.toLocaleString('id-ID')}
+                        Rp{budget.spent.toLocaleString('id-ID')} / Rp{budget.limit.toLocaleString('id-ID')}
                     </span>
                 </div>
                 <Progress value={Math.min(percentage, 100)} className={cn("h-2", isOverBudget && '[&>div]:bg-destructive')} />

@@ -41,7 +41,7 @@ export default function TransactionsPage() {
   
   const filteredTransactions = sortedTransactions.filter(transaction => {
     const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
-    const categoryMatch = categoryFilter === 'all' || transaction.category === categoryFilter;
+    const categoryMatch = categoryFilter === 'all' || transaction.category === categoryMatch;
     const dateMatch = !dateFilter || (
       (!dateFilter.from || new Date(transaction.date) >= dateFilter.from) &&
       (!dateFilter.to || new Date(transaction.date) <= dateFilter.to)

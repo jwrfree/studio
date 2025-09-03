@@ -10,7 +10,7 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-6">
       <header className="space-y-1">
         <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">Welcome back! Here's your financial summary.</p>
+        <p className="text-muted-foreground">Selamat datang kembali! Berikut ringkasan keuangan Anda.</p>
       </header>
       <StatsCards />
       <div className="grid gap-6 lg:grid-cols-2">
