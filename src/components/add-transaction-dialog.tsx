@@ -29,9 +29,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { Textarea } from '@/components/ui/textarea';
-import { categories, wallets, transactions, Transaction } from '@/lib/data';
-import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
+import { categories, wallets, Transaction } from '@/lib/data';
 
 const transactionFormSchema = z.object({
   amount: z.coerce.number().positive('Jumlah harus positif'),
@@ -118,56 +116,54 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 </FormItem>
               )}
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField
-                control={form.control}
-                name="category"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Kategori</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Pilih kategori" />
-                        </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                        {Object.values(categories).map((cat) => (
-                            <SelectItem key={cat.name} value={cat.name}>
-                            {cat.name}
-                            </SelectItem>
-                        ))}
-                        </SelectContent>
-                    </Select>
-                    <FormMessage />
-                    </FormItem>
-                )}
-                />
-                <FormField
-                control={form.control}
-                name="wallet"
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Dompet</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Pilih dompet" />
-                        </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                        {wallets.map((wallet) => (
-                            <SelectItem key={wallet.id} value={wallet.name}>
-                            {wallet.name}
-                            </SelectItem>
-                        ))}
-                        </SelectContent>
-                    </Select>
-                    <FormMessage />
-                    </FormItem>
-                )}
-                />
-            </div>
+            <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Kategori</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Pilih kategori" />
+                    </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                    {Object.values(categories).map((cat) => (
+                        <SelectItem key={cat.name} value={cat.name}>
+                        {cat.name}
+                        </SelectItem>
+                    ))}
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+                </FormItem>
+            )}
+            />
+            <FormField
+            control={form.control}
+            name="wallet"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Dompet</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Pilih dompet" />
+                    </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                    {wallets.map((wallet) => (
+                        <SelectItem key={wallet.id} value={wallet.name}>
+                        {wallet.name}
+                        </SelectItem>
+                    ))}
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+                </FormItem>
+            )}
+            />
              <FormField
               control={form.control}
               name="date"

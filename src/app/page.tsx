@@ -17,16 +17,12 @@ export default function DashboardPage() {
       </header>
       <StatsCards />
       <RecentTransactions limit={6} />
-      <div className="grid gap-6 lg:grid-cols-2">
-         <Suspense fallback={<Skeleton className="h-40 w-full" />}>
-            <AISummary />
-        </Suspense>
-        <BalanceChart />
-      </div>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <BudgetSummary />
-        <BillReminders />
-      </div>
+      <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+        <AISummary />
+      </Suspense>
+      <BalanceChart />
+      <BudgetSummary />
+      <BillReminders />
     </div>
   );
 }
