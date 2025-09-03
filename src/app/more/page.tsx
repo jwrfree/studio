@@ -1,3 +1,4 @@
+'use client';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { ChevronRight, BarChart, Landmark, ShieldAlert, Wallet, Settings } from 'lucide-react';
@@ -15,7 +16,7 @@ export default function MorePage() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">Lainnya</h1>
+        <h1 className="text-heading-2">Lainnya</h1>
         <p className="text-muted-foreground">Kelola keuangan Anda lebih lanjut.</p>
       </header>
       <Card>

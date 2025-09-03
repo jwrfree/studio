@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -32,11 +31,13 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { wallets as initialWallets, Wallet } from '@/lib/data';
-import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 export default function WalletsPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [walletList, setWalletList] = useState<Wallet[]>(initialWallets);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -121,11 +122,16 @@ export default function WalletsPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Dompet</h1>
-          <p className="text-muted-foreground">
-            Kelola semua dompet dan rekening Anda.
-          </p>
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon" onClick={() => router.back()}>
+            <ArrowLeft />
+          </Button>
+          <div>
+            <h1 className="text-heading-2">Dompet</h1>
+            <p className="text-muted-foreground">
+              Kelola semua dompet dan rekening Anda.
+            </p>
+          </div>
         </div>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>

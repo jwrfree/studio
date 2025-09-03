@@ -1,7 +1,6 @@
-
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { transactions } from '@/lib/data';
 import type { Transaction } from '@/lib/types';
@@ -36,7 +35,7 @@ export default function AddTransactionPage() {
                     <ArrowLeft />
                 </Button>
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight">Tambah Transaksi</h1>
+                    <h1 className="text-heading-2">Tambah Transaksi</h1>
                     <p className="text-muted-foreground">Catat pemasukan atau pengeluaran baru.</p>
                 </div>
             </header>

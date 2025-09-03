@@ -1,15 +1,17 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Moon, Sun } from 'lucide-react';
+import { Moon, Sun, ArrowLeft } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
+    const router = useRouter();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
@@ -19,9 +21,14 @@ export default function SettingsPage() {
     if (!mounted) {
         return (
             <div className="flex flex-col gap-6">
-                <header>
-                    <h1 className="text-2xl font-bold tracking-tight">Pengaturan</h1>
-                    <p className="text-muted-foreground">Sesuaikan preferensi aplikasi Anda.</p>
+                 <header className="flex items-center gap-4">
+                    <Button variant="ghost" size="icon" disabled>
+                        <ArrowLeft />
+                    </Button>
+                    <div>
+                        <h1 className="text-heading-2">Pengaturan</h1>
+                        <p className="text-muted-foreground">Sesuaikan preferensi aplikasi Anda.</p>
+                    </div>
                 </header>
                 <Card>
                     <CardContent className="pt-6">
@@ -34,9 +41,14 @@ export default function SettingsPage() {
   
   return (
     <div className="flex flex-col gap-6">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight">Pengaturan</h1>
-        <p className="text-muted-foreground">Sesuaikan preferensi aplikasi Anda.</p>
+       <header className="flex items-center gap-4">
+        <Button variant="ghost" size="icon" onClick={() => router.back()}>
+            <ArrowLeft />
+        </Button>
+        <div>
+            <h1 className="text-heading-2">Pengaturan</h1>
+            <p className="text-muted-foreground">Sesuaikan preferensi aplikasi Anda.</p>
+        </div>
       </header>
       <Card>
         <CardHeader>

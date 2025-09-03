@@ -1,4 +1,3 @@
-
 'use client';
 
 import { budgets, categories } from '@/lib/data';
@@ -11,7 +10,7 @@ export default function BudgetsPage() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">Anggaran</h1>
+        <h1 className="text-heading-2">Anggaran</h1>
         <p className="text-muted-foreground">Pantau target pengeluaran bulanan Anda.</p>
       </header>
       <div className="grid gap-6 md:grid-cols-2">
@@ -24,7 +23,7 @@ export default function BudgetsPage() {
             <Card key={budget.category}>
               <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
                  {category ? (
-                    <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", category.bgColor)}>
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                         <category.icon className={cn("h-5 w-5", category.color)} />
                     </div>
                 ) : (
