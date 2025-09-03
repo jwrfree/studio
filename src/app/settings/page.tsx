@@ -160,7 +160,7 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>Tampilan</CardTitle>
             <CardDescription>Sesuaikan tampilan aplikasi dengan preferensi Anda.</CardDescription>
-          </Header>
+          </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between p-2 -m-2 rounded-lg transition-colors hover:bg-muted/50">
               <div className="flex items-center gap-4">
