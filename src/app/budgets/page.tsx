@@ -1,10 +1,12 @@
 import { BudgetSummary } from '@/components/dashboard/budget-summary';
+import { BillReminders } from '@/components/dashboard/bill-reminders';
 
 export default function BudgetsPage() {
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Budgets</h1>
+      <h1 className="text-2xl font-semibold">Budgets & Bills</h1>
       <BudgetSummary />
+      <BillReminders />
     </div>
   );
 }
