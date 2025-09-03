@@ -37,8 +37,8 @@ const calculateMetrics = (range: DateRange) => {
 const ComparisonIndicator = ({ current, previous, invertedColors = false }: { current: number, previous: number, invertedColors?: boolean }) => {
     if (previous === 0 && current > 0) {
         return (
-            <span className="flex items-center text-caption text-muted-foreground">
-                <ArrowUpRight className="h-4 w-4 mr-1 text-green-500 dark:text-green-400" />
+            <span className="flex items-center text-caption text-success">
+                <ArrowUpRight className="h-4 w-4 mr-1" />
                 <span>Baru</span>
             </span>
         );
@@ -61,9 +61,9 @@ const ComparisonIndicator = ({ current, previous, invertedColors = false }: { cu
     
     let colorClass = '';
     if (isPositive) {
-        colorClass = invertedColors ? 'text-green-500 dark:text-green-400' : 'text-red-500 dark:text-red-400';
+        colorClass = invertedColors ? 'text-success' : 'text-destructive';
     } else {
-        colorClass = invertedColors ? 'text-red-500 dark:text-red-400' : 'text-green-500 dark:text-green-400';
+        colorClass = invertedColors ? 'text-destructive' : 'text-success';
     }
 
     return (
