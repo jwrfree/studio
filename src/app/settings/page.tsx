@@ -116,7 +116,7 @@ export default function SettingsPage() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                       {theme === 'dark' ? <Moon className="h-5 w-5 text-primary" /> : <Sun className="h-5 w-5 text-primary" />}
                   </div>
-                  <Label htmlFor="dark-mode" className="font-medium text-base">
+                  <Label htmlFor="dark-mode" className="text-heading-3">
                   Mode Gelap
                   </Label>
               </div>
@@ -140,21 +140,21 @@ export default function SettingsPage() {
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <Upload className="h-5 w-5 text-primary" />
                         </div>
-                        <span className="font-medium text-base text-left">Impor Data</span>
+                        <span className="text-heading-3">Impor Data</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                     </Button>
                     <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={handleExportData}>
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <Download className="h-5 w-5 text-primary" />
                         </div>
-                        <span className="font-medium text-base text-left">Ekspor Data</span>
+                        <span className="text-heading-3">Ekspor Data</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                     </Button>
                      <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={handleLoadDemoData}>
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <TestTube2 className="h-5 w-5 text-primary" />
                         </div>
-                        <span className="font-medium text-base text-left">Muat Data Demo</span>
+                        <span className="text-heading-3">Muat Data Demo</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                     </Button>
                     <AlertDialog>
@@ -163,7 +163,7 @@ export default function SettingsPage() {
                                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-destructive/10">
                                     <Trash2 className="h-5 w-5 text-destructive" />
                                 </div>
-                                <span className="font-medium text-base text-left">Hapus Semua Data</span>
+                                <span className="text-heading-3">Hapus Semua Data</span>
                                 <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                             </Button>
                         </AlertDialogTrigger>

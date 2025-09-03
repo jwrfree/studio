@@ -32,7 +32,7 @@ export default function MorePage() {
                             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                                 <item.icon className="h-5 w-5 text-primary" />
                             </div>
-                            <span className="font-medium">{item.label}</span>
+                            <span className="text-heading-3">{item.label}</span>
                         </div>
                         <ChevronRight className="h-5 w-5 text-muted-foreground" />
                     </Link>
