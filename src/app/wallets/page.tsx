@@ -9,13 +9,14 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from '@/components/ui/dialog';
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DrawerFooter,
+  DrawerClose,
+} from '@/components/ui/drawer';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,7 +31,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { wallets as initialWallets, Wallet, WalletType } from '@/lib/data';
-import { Plus, Pencil, Trash2, ArrowLeft, MoreVertical, Landmark, CreditCard, Wallet as WalletIcon, TrendingUp } from 'lucide-react';
+import { Plus, Pencil, Trash2, ArrowLeft, MoreVertical, Landmark, CreditCard, Wallet as WalletIcon, TrendingUp, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -56,10 +57,10 @@ const walletIcons: { [key in WalletType]: React.ElementType } = {
 };
 
 const walletStyles: { [key in WalletType]: { bg: string, text: string, iconBg: string } } = {
-  bank: { bg: 'bg-blue-100/50 dark:bg-blue-900/30', text: 'text-blue-800 dark:text-blue-200', iconBg: 'bg-blue-200/80 dark:bg-blue-900/60' },
+  bank: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-blue-800 dark:text-blue-200', iconBg: 'bg-blue-200/80 dark:bg-blue-900/60' },
   'credit-card': { bg: 'bg-slate-100 dark:bg-slate-800/50', text: 'text-slate-800 dark:text-slate-200', iconBg: 'bg-slate-200/80 dark:bg-slate-800/80' },
-  cash: { bg: 'bg-green-100/50 dark:bg-green-900/30', text: 'text-green-800 dark:text-green-200', iconBg: 'bg-green-200/80 dark:bg-green-900/60' },
-  investment: { bg: 'bg-purple-100/50 dark:bg-purple-900/30', text: 'text-purple-800 dark:text-purple-200', iconBg: 'bg-purple-200/80 dark:bg-purple-900/60' },
+  cash: { bg: 'bg-green-100 dark:bg-green-900/30', text: 'text-green-800 dark:text-green-200', iconBg: 'bg-green-200/80 dark:bg-green-900/60' },
+  investment: { bg: 'bg-purple-100 dark:bg-purple-900/30', text: 'text-purple-800 dark:text-purple-200', iconBg: 'bg-purple-200/80 dark:bg-purple-900/60' },
 };
 
 
@@ -67,7 +68,7 @@ export default function WalletsPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [walletList, setWalletList] = useState<Wallet[]>(initialWallets);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [currentWallet, setCurrentWallet] = useState<Wallet | null>(null);
   
   const [walletName, setWalletName] = useState('');
@@ -86,23 +87,15 @@ export default function WalletsPage() {
       return;
     }
 
-    if (currentWallet) {
-      // Edit
-      const updatedWallet: Wallet = { ...currentWallet, name: walletName, type: walletType, balance: Number(walletBalance) };
-      const newWallets = walletList.map((w) => (w.id === currentWallet.id ? updatedWallet : w));
-      setWalletList(newWallets);
-      initialWallets.splice(0, initialWallets.length, ...newWallets);
-      toast({ title: 'Sukses', description: 'Dompet berhasil diperbarui.' });
-    } else {
-      // Add
-      const newWallet: Wallet = { id: new Date().toISOString(), name: walletName, type: walletType, balance: Number(walletBalance) };
-      const newWallets = [newWallet, ...walletList];
-      setWalletList(newWallets);
-      initialWallets.splice(0, initialWallets.length, ...newWallets);
-      toast({ title: 'Sukses', description: 'Dompet baru berhasil ditambahkan.' });
-    }
+    const newWallets = currentWallet
+      ? walletList.map((w) => (w.id === currentWallet.id ? { ...currentWallet, name: walletName, type: walletType, balance: Number(walletBalance) } : w))
+      : [{ id: new Date().toISOString(), name: walletName, type: walletType, balance: Number(walletBalance) }, ...walletList];
+
+    setWalletList(newWallets);
+    initialWallets.splice(0, initialWallets.length, ...newWallets);
+    toast({ title: 'Sukses', description: `Dompet berhasil ${currentWallet ? 'diperbarui' : 'ditambahkan'}.` });
     
-    setIsDialogOpen(false);
+    setIsDrawerOpen(false);
   };
 
   const handleDeleteWallet = (walletId: string) => {
@@ -112,7 +105,7 @@ export default function WalletsPage() {
     toast({ title: 'Sukses', description: 'Dompet berhasil dihapus.' });
   };
 
-  const openDialog = (wallet: Wallet | null) => {
+  const openDrawer = (wallet: Wallet | null) => {
     setCurrentWallet(wallet);
     if (wallet) {
       setWalletName(wallet.name);
@@ -123,11 +116,11 @@ export default function WalletsPage() {
       setWalletBalance('');
       setWalletType('bank');
     }
-    setIsDialogOpen(true);
+    setIsDrawerOpen(true);
   };
 
   return (
-    <>
+    <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
       <header className="flex items-center justify-between p-4">
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
@@ -135,9 +128,11 @@ export default function WalletsPage() {
           </Button>
           <h1 className="text-heading-2">Dompet</h1>
         </div>
-        <Button size="icon" onClick={() => openDialog(null)}>
-          <Plus />
-        </Button>
+        <DrawerTrigger asChild>
+          <Button size="icon" onClick={() => openDrawer(null)}>
+            <Plus />
+          </Button>
+        </DrawerTrigger>
       </header>
       <div className="space-y-4 p-4">
         <Card>
@@ -174,10 +169,12 @@ export default function WalletsPage() {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                         <DropdownMenuItem onClick={() => openDialog(wallet)}>
+                        <DrawerTrigger asChild>
+                         <DropdownMenuItem onClick={() => openDrawer(wallet)}>
                             <Pencil className="mr-2"/>
                             <span>Ubah</span>
                          </DropdownMenuItem>
+                        </DrawerTrigger>
                          <AlertDialog>
                             <AlertDialogTrigger asChild>
                                 <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
@@ -208,59 +205,62 @@ export default function WalletsPage() {
         })}
       </div>
 
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{currentWallet ? 'Ubah Dompet' : 'Tambah Dompet Baru'}</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4 py-2">
-            <div className="space-y-2">
-              <Label htmlFor="wallet-name">Nama Dompet</Label>
-              <Input
-                id="wallet-name"
-                value={walletName}
-                onChange={(e) => setWalletName(e.target.value)}
-                placeholder="cth. Rekening Bank"
-              />
-            </div>
-             <div className="space-y-2">
-                <Label htmlFor="wallet-type">Tipe Dompet</Label>
-                <Select value={walletType} onValueChange={(value) => setWalletType(value as WalletType)}>
-                    <SelectTrigger id="wallet-type">
-                        <SelectValue placeholder="Pilih tipe dompet" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {Object.keys(walletIcons).map((key) => {
-                            const Icon = walletIcons[key as WalletType];
-                            const name = key.charAt(0).toUpperCase() + key.slice(1).replace('-', ' ');
-                            return (
-                                <SelectItem key={key} value={key}>
-                                    <div className="flex items-center gap-2">
-                                        <Icon className="h-4 w-4 text-muted-foreground" />
-                                        <span>{name}</span>
-                                    </div>
-                                </SelectItem>
-                            )
-                        })}
-                    </SelectContent>
-                </Select>
-             </div>
-            <div className="space-y-2">
-              <Label htmlFor="wallet-balance">Saldo</Label>
-              <Input
-                id="wallet-balance"
-                type="number"
-                value={walletBalance}
-                onChange={(e) => setWalletBalance(e.target.value)}
-                 placeholder="Rp 0"
-              />
-            </div>
+      <DrawerContent className="max-w-lg mx-auto">
+        <DrawerHeader className="text-left">
+          <DrawerTitle>{currentWallet ? 'Ubah Dompet' : 'Tambah Dompet Baru'}</DrawerTitle>
+          <DrawerClose asChild>
+            <Button variant="ghost" size="icon" className="absolute right-4 top-3">
+              <X />
+            </Button>
+          </DrawerClose>
+        </DrawerHeader>
+        <div className="space-y-4 px-4">
+          <div className="space-y-2">
+            <Label htmlFor="wallet-name">Nama Dompet</Label>
+            <Input
+              id="wallet-name"
+              value={walletName}
+              onChange={(e) => setWalletName(e.target.value)}
+              placeholder="cth. Rekening Bank"
+            />
           </div>
-          <DialogFooter>
-            <Button onClick={handleSaveWallet}>Simpan</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
+           <div className="space-y-2">
+              <Label htmlFor="wallet-type">Tipe Dompet</Label>
+              <Select value={walletType} onValueChange={(value) => setWalletType(value as WalletType)}>
+                  <SelectTrigger id="wallet-type">
+                      <SelectValue placeholder="Pilih tipe dompet" />
+                  </SelectTrigger>
+                  <SelectContent>
+                      {Object.keys(walletIcons).map((key) => {
+                          const Icon = walletIcons[key as WalletType];
+                          const name = key.charAt(0).toUpperCase() + key.slice(1).replace('-', ' ');
+                          return (
+                              <SelectItem key={key} value={key}>
+                                  <div className="flex items-center gap-2">
+                                      <Icon className="h-4 w-4 text-muted-foreground" />
+                                      <span>{name}</span>
+                                  </div>
+                              </SelectItem>
+                          )
+                      })}
+                  </SelectContent>
+              </Select>
+           </div>
+          <div className="space-y-2">
+            <Label htmlFor="wallet-balance">Saldo</Label>
+            <Input
+              id="wallet-balance"
+              type="number"
+              value={walletBalance}
+              onChange={(e) => setWalletBalance(e.target.value)}
+               placeholder="Rp 0"
+            />
+          </div>
+        </div>
+        <DrawerFooter>
+          <Button onClick={handleSaveWallet} size="lg">Simpan</Button>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   );
 }
