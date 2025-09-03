@@ -104,13 +104,12 @@ export default function TransactionsPage() {
   }
 
   return (
-    <div className="flex h-full flex-col gap-6">
-      <header>
+    <div className="flex h-full flex-col">
+      <header className="p-6 pb-0">
           <h1 className="text-heading-2">Semua Transaksi</h1>
-          <p className="text-muted-foreground">Lihat dan kelola semua catatan keuangan Anda.</p>
       </header>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto p-6">
         <Card>
           <CardContent className="pt-6">
               <TransactionFilters 

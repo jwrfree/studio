@@ -10,24 +10,23 @@ export default function LiabilitiesPage() {
   const router = useRouter();
 
   return (
-    <div className="flex flex-col gap-6">
-       <header className="flex items-center gap-4">
+    <div className="flex h-full flex-col">
+       <header className="flex items-center gap-4 p-6 pb-0">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
           <ArrowLeft />
         </Button>
-        <div>
-          <h1 className="text-heading-2">Liabilitas</h1>
-          <p className="text-muted-foreground">Lacak utang dan cicilan Anda.</p>
-        </div>
+        <h1 className="text-heading-2">Liabilitas</h1>
       </header>
-      <Card>
-        <CardHeader>
-          <CardTitle>Segera Hadir</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p>Halaman ini sedang dalam pengembangan.</p>
-        </CardContent>
-      </Card>
+      <div className="flex-1 overflow-y-auto p-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Segera Hadir</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>Halaman ini sedang dalam pengembangan.</p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
