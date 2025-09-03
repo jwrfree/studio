@@ -74,7 +74,7 @@ export function ExpenseChart() {
                     <Cell key={`cell-${index}`} fill={chartConfig[entry.name]?.color} />
                 ))}
             </Pie>
-            <ChartLegend content={<ChartLegendContent nameKey="name" className="text-xs" />} />
+            <ChartLegend content={<ChartLegendContent nameKey="name" className="text-xs grid grid-cols-2 gap-x-6 gap-y-1" />} />
           </PieChart>
         </ChartContainer>
       </CardContent>
