@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Moon, Sun, ArrowLeft, Upload, Download, Trash2, TestTube2, ChevronRight, LogOut } from 'lucide-react';
+import { Moon, Sun, ArrowLeft, Upload, Download, Trash2, TestTube2, ChevronRight, LogOut, Fingerprint } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ import { useToast } from '@/hooks/use-toast';
 import { data, getInitialData } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/context/auth-context';
+import { registerPasskey } from '@/ai/flows/passkey-flow';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -31,10 +32,31 @@ export default function SettingsPage() {
     const { toast } = useToast();
     const { logout, currentUser } = useAuth();
     const [mounted, setMounted] = useState(false);
+    const [isPasskeySupported, setIsPasskeySupported] = useState(false);
 
     useEffect(() => {
         setMounted(true);
+        // Check for WebAuthn support
+        if (window && window.PublicKeyCredential) {
+            setIsPasskeySupported(true);
+        }
     }, []);
+
+    const handleRegisterPasskey = async () => {
+        if (!currentUser) {
+            toast({ title: 'Error', description: 'You must be logged in to register a passkey.', variant: 'destructive' });
+            return;
+        }
+
+        try {
+            await registerPasskey({ uid: currentUser.uid, email: currentUser.email! });
+            toast({ title: 'Biometrik Terdaftar', description: 'Anda sekarang dapat login menggunakan sidik jari atau wajah.' });
+        } catch (error: any) {
+            console.error('Passkey registration failed:', error);
+            toast({ title: 'Pendaftaran Gagal', description: error.message || 'Tidak dapat mendaftarkan biometrik.', variant: 'destructive' });
+        }
+    };
+
 
     const handleLogout = async () => {
         await logout();
@@ -183,6 +205,21 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
+
+        {isPasskeySupported && currentUser && (
+            <Card>
+                <CardHeader>
+                    <CardTitle>Keamanan</CardTitle>
+                    <CardDescription>Aktifkan login tanpa kata sandi menggunakan biometrik perangkat Anda.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button onClick={handleRegisterPasskey} className="w-full">
+                        <Fingerprint className="mr-2 h-4 w-4" />
+                        Aktifkan Login Biometrik
+                    </Button>
+                </CardContent>
+            </Card>
+        )}
 
         <Card>
             <CardHeader>

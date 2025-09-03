@@ -7,10 +7,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Loader2, TrendingUp, Eye, EyeOff } from 'lucide-react';
+import { Loader2, TrendingUp, Eye, EyeOff, Fingerprint } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { useRouter } from 'next/navigation';
+import { verifyPasskey } from '@/ai/flows/passkey-flow';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" {...props}>
@@ -26,24 +27,24 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const { login, register, signInWithGoogle, loading, error, currentUser } = useAuth();
+  const { login, register, signInWithGoogle, signInWithCustomToken, loading, error } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
+  const [isPasskeySupported, setIsPasskeySupported] = useState(false);
 
-  // This useEffect will redirect the user if they are already logged in.
   useEffect(() => {
-    if (currentUser) {
-      router.push('/');
+    // Check for WebAuthn support on the client
+    if (window && window.PublicKeyCredential) {
+        setIsPasskeySupported(true);
     }
-  }, [currentUser, router]);
-
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       await login(email, password);
       toast({ title: 'Login berhasil', description: 'Mengarahkan Anda ke dashboard...' });
-      // Redirect is handled by the useEffect above
+      router.push('/');
     } catch (err: any) {
        toast({
         title: 'Login Gagal',
@@ -57,7 +58,7 @@ export default function LoginPage() {
      try {
       await register(email, password);
       toast({ title: 'Pendaftaran berhasil', description: 'Selamat datang! Akun Anda sudah dibuat.' });
-      // Redirect is handled by the useEffect above
+      router.push('/');
     } catch (err: any)
 {
       toast({
@@ -72,7 +73,7 @@ export default function LoginPage() {
     try {
       await signInWithGoogle();
       toast({ title: 'Login Google berhasil', description: 'Selamat datang kembali!' });
-      // Redirect is handled by the useEffect above
+      router.push('/');
     } catch (err: any) {
        toast({
         title: 'Login Google Gagal',
@@ -81,6 +82,26 @@ export default function LoginPage() {
       });
     }
   };
+
+  const handlePasskeySignIn = async () => {
+    try {
+        const { customToken } = await verifyPasskey({});
+        if (customToken) {
+            await signInWithCustomToken(customToken);
+            toast({ title: 'Login Biometrik Berhasil', description: 'Selamat datang kembali!' });
+            router.push('/');
+        } else {
+            throw new Error("Custom token tidak diterima.");
+        }
+    } catch (err: any) {
+        toast({
+            title: 'Login Biometrik Gagal',
+            description: err.message || 'Tidak dapat memverifikasi. Pastikan Anda sudah mendaftarkan biometrik di Pengaturan.',
+            variant: 'destructive',
+        });
+    }
+  };
+
 
   return (
     <div className="flex items-center justify-center min-h-dvh bg-background p-4">
@@ -135,11 +156,24 @@ export default function LoginPage() {
                         {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Buat Akun Baru'}
                     </Button>
                 </div>
+
                 <div className="relative w-full flex items-center">
                     <Separator className="flex-1" />
                     <span className="px-2 text-xs text-muted-foreground">ATAU</span>
                     <Separator className="flex-1" />
                 </div>
+
+                {isPasskeySupported && (
+                    <Button type="button" onClick={handlePasskeySignIn} variant="outline" className="w-full" disabled={loading}>
+                        {loading ? (
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : (
+                            <Fingerprint className="mr-2 h-4 w-4" />
+                        )}
+                        Masuk dengan Biometrik
+                    </Button>
+                )}
+                
                  <Button type="button" onClick={handleGoogleSignIn} variant="outline" className="w-full" disabled={loading}>
                     {loading ? (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />

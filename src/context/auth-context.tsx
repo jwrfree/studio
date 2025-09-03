@@ -10,10 +10,10 @@ import {
   signOut,
   AuthError,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  signInWithCustomToken
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Skeleton } from '@/components/ui/skeleton';
 
 // 1. Define the Context Shape
 interface AuthContextType {
@@ -23,6 +23,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
+  signInWithCustomToken: (token: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -47,6 +48,8 @@ const getFriendlyErrorMessage = (error: AuthError): string => {
             return 'Jendela login ditutup sebelum selesai. Silakan coba lagi.';
         case 'auth/cancelled-popup-request':
             return 'Permintaan login dibatalkan.';
+        case 'auth/invalid-custom-token':
+            return 'Token otentikasi tidak valid atau kedaluwarsa.';
         default:
             return 'Terjadi kesalahan otentikasi. Silakan coba lagi.';
     }
@@ -109,6 +112,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const signInWithCustomToken = async (token: string) => {
+    setLoading(true);
+    setError(null);
+    try {
+        await signInWithCustomToken(auth, token);
+    } catch (err) {
+        setError(getFriendlyErrorMessage(err as AuthError));
+        throw err;
+    } finally {
+        setLoading(false);
+    }
+  };
+
 
   const logout = async () => {
     setLoading(true);
@@ -131,6 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     register,
     signInWithGoogle,
+    signInWithCustomToken,
     logout,
   };
 
