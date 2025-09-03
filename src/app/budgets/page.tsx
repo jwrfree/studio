@@ -1,57 +1,195 @@
 'use client';
 
+import { useState } from 'react';
 import { budgets, categories } from '@/lib/data';
+import type { Budget } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
-import { PiggyBank } from 'lucide-react';
+import { PiggyBank, Plus, X } from 'lucide-react';
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DrawerFooter,
+  DrawerClose,
+  DrawerDescription,
+} from '@/components/ui/drawer';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+
+const BudgetForm = ({
+  budget,
+  onSubmit,
+}: {
+  budget?: Budget;
+  onSubmit: (data: Omit<Budget, 'spent'>) => void;
+}) => {
+  const [category, setCategory] = useState(budget?.category || '');
+  const [limit, setLimit] = useState<number | string>(budget?.limit || '');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!category || limit === '') {
+      // Basic validation
+      return;
+    }
+    onSubmit({ category, limit: Number(limit) });
+  };
+
+  const availableCategories = Object.values(categories)
+    .filter(cat => !budgets.some(b => b.category === cat.name && cat.name !== budget?.category));
+
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col h-full">
+        <div className="p-4 space-y-4">
+            <div className="space-y-2">
+                <Label htmlFor="category">Kategori</Label>
+                <Select
+                    value={category}
+                    onValueChange={setCategory}
+                    required
+                    disabled={!!budget} // Disable if editing
+                >
+                    <SelectTrigger id="category">
+                    <SelectValue placeholder="Pilih Kategori Anggaran" />
+                    </SelectTrigger>
+                    <SelectContent>
+                    {budget && <SelectItem value={budget.category}>{budget.category}</SelectItem>}
+                    {availableCategories.map((cat) => (
+                        <SelectItem key={cat.name} value={cat.name}>
+                        {cat.name}
+                        </SelectItem>
+                    ))}
+                    </SelectContent>
+                </Select>
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="limit">Batas Anggaran</Label>
+                <Input
+                    id="limit"
+                    type="number"
+                    value={limit}
+                    onChange={(e) => setLimit(e.target.value)}
+                    placeholder="cth. 2000000"
+                    required
+                />
+            </div>
+        </div>
+        <DrawerFooter className="mt-auto">
+            <Button type="submit" size="lg">Simpan</Button>
+        </DrawerFooter>
+    </form>
+  );
+};
 
 export default function BudgetsPage() {
+  const [budgetList, setBudgetList] = useState<Budget[]>(budgets);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [budgetToEdit, setBudgetToEdit] = useState<Budget | undefined>(undefined);
+  const { toast } = useToast();
+
+  const openDrawer = (budget?: Budget) => {
+    setBudgetToEdit(budget);
+    setIsDrawerOpen(true);
+  };
+
+  const handleSaveBudget = (data: Omit<Budget, 'spent'>) => {
+    const isEditing = !!budgetToEdit;
+    
+    let newBudgetList;
+    if (isEditing) {
+        newBudgetList = budgetList.map(b => b.category === data.category ? { ...b, ...data } : b);
+        toast({ title: 'Sukses', description: 'Anggaran berhasil diperbarui.' });
+    } else {
+        const newBudget: Budget = { ...data, spent: 0 };
+        newBudgetList = [newBudget, ...budgetList];
+        toast({ title: 'Sukses', description: 'Anggaran berhasil dibuat.' });
+    }
+
+    setBudgetList(newBudgetList);
+    budgets.splice(0, budgets.length, ...newBudgetList); // Update source data
+    setIsDrawerOpen(false);
+  };
+
   return (
     <>
-      <header className="p-4">
-        <h1 className="text-heading-2">Anggaran</h1>
-      </header>
-      <div className="grid gap-4 p-4 md:grid-cols-2">
-          {budgets.map((budget) => {
-          const category = Object.values(categories).find(c => c.name === budget.category);
-          const percentage = (budget.spent / budget.limit) * 100;
-          const isOverBudget = percentage > 100;
+      <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
+        <header className="flex items-center justify-between p-4">
+            <h1 className="text-heading-2">Anggaran</h1>
+            <DrawerTrigger asChild>
+                <Button size="icon" onClick={() => openDrawer()}>
+                    <Plus />
+                </Button>
+            </DrawerTrigger>
+        </header>
+        <div className="grid gap-4 p-4 md:grid-cols-2">
+            {budgetList.map((budget) => {
+            const category = Object.values(categories).find(c => c.name === budget.category);
+            const percentage = (budget.spent / budget.limit) * 100;
+            const isOverBudget = percentage > 100;
 
-          return (
-              <Card key={budget.category}>
-              <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2">
-                  {category ? (
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                          <category.icon className={cn("h-5 w-5", category.color)} />
-                      </div>
-                  ) : (
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-                      <PiggyBank className="h-5 w-5 text-muted-foreground" />
-                      </div>
-                  )}
-                  <div className="flex-1">
-                      <CardTitle className="text-base">{budget.category}</CardTitle>
-                  </div>
-              </CardHeader>
-              <CardContent>
-                  <div className="mb-2">
-                      <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                      <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
-                          Rp{budget.spent.toLocaleString('id-ID')}
-                      </span>
-                      <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
-                  </div>
-                  {isOverBudget && (
-                  <p className="text-xs text-destructive mt-1">Anda telah melebihi anggaran!</p>
-                  )}
-              </CardContent>
-              </Card>
-          );
-          })}
-      </div>
+            return (
+                <Card key={budget.category} className="cursor-pointer" onClick={() => openDrawer(budget)}>
+                <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2">
+                    {category ? (
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                            <category.icon className={cn("h-5 w-5", category.color)} />
+                        </div>
+                    ) : (
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                        <PiggyBank className="h-5 w-5 text-muted-foreground" />
+                        </div>
+                    )}
+                    <div className="flex-1">
+                        <CardTitle className="text-base">{budget.category}</CardTitle>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <div className="mb-2">
+                        <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                        <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
+                            Rp{budget.spent.toLocaleString('id-ID')}
+                        </span>
+                        <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
+                    </div>
+                    {isOverBudget && (
+                    <p className="text-xs text-destructive mt-1">Anda telah melebihi anggaran!</p>
+                    )}
+                </CardContent>
+                </Card>
+            );
+            })}
+        </div>
+         <DrawerContent className="max-w-lg mx-auto">
+            <DrawerHeader className="text-left">
+                <DrawerTitle>{budgetToEdit ? 'Ubah Anggaran' : 'Buat Anggaran Baru'}</DrawerTitle>
+                <DrawerDescription>
+                    Atur batas pengeluaran bulanan untuk sebuah kategori.
+                </DrawerDescription>
+                <DrawerClose asChild>
+                    <Button variant="ghost" size="icon" className="absolute right-4 top-3">
+                    <X className="h-4 w-4" />
+                    </Button>
+                </DrawerClose>
+            </DrawerHeader>
+            <BudgetForm onSubmit={handleSaveBudget} budget={budgetToEdit} />
+        </DrawerContent>
+      </Drawer>
     </>
   );
 }

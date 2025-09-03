@@ -88,3 +88,18 @@ export const FinancialSummaryOutputSchema = z.object({
   suggestion: z.string().describe('A simple, actionable tip for saving money based on the spending patterns, written in Indonesian.'),
 });
 export type FinancialSummaryOutput = z.infer<typeof FinancialSummaryOutputSchema>;
+
+
+// Schema for AI Transaction Parser
+export const TransactionParseInputSchema = z.object({
+  query: z.string().describe('Natural language input from the user describing a transaction.'),
+});
+export type TransactionParseInput = z.infer<typeof TransactionParseInputSchema>;
+
+export const TransactionParseResultSchema = z.object({
+  amount: z.number().describe('The transaction amount.'),
+  description: z.string().describe('A suitable description for the transaction.'),
+  category: z.string().describe('The suggested spending category. Must be one of the provided category names.'),
+  wallet: z.string().describe('The suggested wallet. Must be one of the provided wallet names.'),
+});
+export type TransactionParseResult = z.infer<typeof TransactionParseResultSchema>;

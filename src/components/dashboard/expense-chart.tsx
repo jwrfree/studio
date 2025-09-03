@@ -18,6 +18,7 @@ import {
   ChartLegendContent,
 } from '@/components/ui/chart';
 import { transactions, categories } from '@/lib/data';
+import type { DateRange } from 'react-day-picker';
 
 const chartConfig = {} as { [key: string]: { label: string; color: string; icon: React.ElementType }};
 Object.values(categories).forEach((category, index) => {
@@ -29,28 +30,55 @@ Object.values(categories).forEach((category, index) => {
 });
 
 
-export function ExpenseChart() {
+export function ExpenseChart({ dateRange }: { dateRange?: DateRange }) {
     const expenseData = React.useMemo(() => {
         const expenseByCategory: { [key: string]: number } = {};
-        transactions.filter(t => t.type === 'expense').forEach(t => {
+
+        const filteredTransactions = transactions.filter(t => {
+            if (t.type !== 'expense') return false;
+            if (!dateRange) return true; // if no dateRange, include all
+            const transactionDate = new Date(t.date);
+            return (!dateRange.from || transactionDate >= dateRange.from) && (!dateRange.to || transactionDate <= dateRange.to);
+        });
+
+        filteredTransactions.forEach(t => {
             if (!expenseByCategory[t.category]) {
                 expenseByCategory[t.category] = 0;
             }
             expenseByCategory[t.category] += t.amount;
         });
 
-        return Object.entries(expenseByCategory).map(([category, value]) => ({
-            name: category,
-            value: value,
-            fill: `var(--color-${category})`,
-        }));
-    }, []);
+        const sortedData = Object.entries(expenseByCategory)
+            .map(([category, value]) => ({
+                name: category,
+                value: value,
+                fill: `var(--color-${category})`,
+            }))
+            .sort((a, b) => b.value - a.value); // Sort by value descending
+
+        return sortedData;
+
+    }, [dateRange]);
+
+  if (expenseData.length === 0) {
+    return (
+        <Card className="flex flex-col h-full">
+            <CardHeader>
+                <CardTitle>Rincian Pengeluaran</CardTitle>
+                <CardDescription>Pengeluaran Anda berdasarkan kategori</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1 flex items-center justify-center text-muted-foreground">
+                <p>Tidak ada data pengeluaran pada periode ini.</p>
+            </CardContent>
+        </Card>
+    );
+  }
 
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
         <CardTitle>Rincian Pengeluaran</CardTitle>
-        <CardDescription>Pengeluaran Anda berdasarkan kategori bulan ini</CardDescription>
+        <CardDescription>Pengeluaran Anda berdasarkan kategori</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer

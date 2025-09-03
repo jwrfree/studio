@@ -3,21 +3,27 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { transactions } from '@/lib/data';
-import { TrendingUp, TrendingDown, Wallet } from 'lucide-react';
+import { TrendingUp, TrendingDown, Wallet, ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
+import type { DateRange } from 'react-day-picker';
 
-export function IncomeStatement() {
-  const { income, expenses, netIncome } = useMemo(() => {
+type IncomeStatementProps = {
+    dateRange: DateRange;
+    comparisonRange: DateRange;
+};
+
+const calculateMetrics = (range: DateRange) => {
     let income = 0;
     let expenses = 0;
+    const { from, to } = range;
 
-    const oneMonthAgo = new Date();
-    oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-
-    const monthlyTransactions = transactions.filter(t => new Date(t.date) > oneMonthAgo);
+    const filteredTransactions = transactions.filter(t => {
+        const transactionDate = new Date(t.date);
+        return (!from || transactionDate >= from) && (!to || transactionDate <= to);
+    });
     
-    monthlyTransactions.forEach(t => {
+    filteredTransactions.forEach(t => {
       if (t.type === 'income') {
         income += t.amount;
       } else {
@@ -25,42 +31,83 @@ export function IncomeStatement() {
       }
     });
     
-    const netIncome = income - expenses;
+    return { income, expenses, netIncome: income - expenses };
+}
 
-    return { income, expenses, netIncome };
-  }, []);
+const ComparisonIndicator = ({ current, previous }: { current: number, previous: number }) => {
+    if (previous === 0 && current > 0) {
+        return (
+            <span className="flex items-center text-xs text-muted-foreground">
+                <ArrowUpRight className="h-4 w-4 mr-1 text-green-500" />
+                <span>Baru</span>
+            </span>
+        );
+    }
+    if (previous === 0 && current === 0) {
+        return null;
+    }
+
+    const percentageChange = ((current - previous) / previous) * 100;
+
+    if (Math.abs(percentageChange) < 0.1) {
+         return (
+            <span className="flex items-center text-xs text-muted-foreground">
+                <Minus className="h-4 w-4 mr-1" />
+                <span>Tidak berubah</span>
+            </span>
+        );
+    }
+
+    const isPositive = percentageChange > 0;
+    const Icon = isPositive ? ArrowUpRight : ArrowDownRight;
+    const color = isPositive ? 'text-red-500' : 'text-green-500';
+
+    return (
+        <span className={cn("flex items-center text-xs", color)}>
+            <Icon className="h-4 w-4 mr-1" />
+            <span>{Math.abs(percentageChange).toFixed(0)}% vs periode lalu</span>
+        </span>
+    );
+};
+
+
+export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementProps) {
+  const { income, expenses, netIncome } = useMemo(() => calculateMetrics(dateRange), [dateRange]);
+  const { income: prevIncome, expenses: prevExpenses, netIncome: prevNetIncome } = useMemo(() => calculateMetrics(comparisonRange), [comparisonRange]);
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Laporan Laba Rugi</CardTitle>
-        <CardDescription>Ringkasan pendapatan dan pengeluaran dalam 30 hari terakhir.</CardDescription>
+        <CardDescription>Ringkasan pendapatan dan pengeluaran.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex items-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/50 mr-4">
+        <div className="flex items-start">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/50 mr-4 shrink-0">
             <TrendingUp className="h-5 w-5 text-green-600" />
           </div>
           <div className="flex-1">
             <p className="text-sm text-muted-foreground">Total Pemasukan</p>
             <p className="text-lg font-semibold">Rp{income.toLocaleString('id-ID')}</p>
+            <ComparisonIndicator current={income} previous={prevIncome} />
           </div>
         </div>
 
-        <div className="flex items-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/50 mr-4">
+        <div className="flex items-start">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/50 mr-4 shrink-0">
                 <TrendingDown className="h-5 w-5 text-red-600" />
             </div>
             <div className="flex-1">
                 <p className="text-sm text-muted-foreground">Total Pengeluaran</p>
                 <p className="text-lg font-semibold">Rp{expenses.toLocaleString('id-ID')}</p>
+                <ComparisonIndicator current={expenses} previous={prevExpenses} />
             </div>
         </div>
         
         <Separator />
 
-        <div className="flex items-center">
-             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 mr-4">
+        <div className="flex items-start">
+             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 mr-4 shrink-0">
                  <Wallet className="h-5 w-5 text-primary" />
             </div>
             <div className="flex-1">
@@ -68,6 +115,7 @@ export function IncomeStatement() {
                 <p className={cn("text-lg font-bold", netIncome >= 0 ? 'text-primary' : 'text-destructive')}>
                     Rp{netIncome.toLocaleString('id-ID')}
                 </p>
+                 <ComparisonIndicator current={netIncome} previous={prevNetIncome} />
             </div>
         </div>
       </CardContent>

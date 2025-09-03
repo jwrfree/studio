@@ -7,17 +7,20 @@ import { useEffect, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, X } from 'lucide-react';
+import { CalendarIcon, Wand2, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { categories, wallets } from '@/lib/data';
-import type { Transaction, Category } from '@/lib/types';
+import type { Transaction, Category, TransactionParseResult } from '@/lib/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { parseTransaction } from '@/ai/flows/transaction-parser-flow';
+import { useToast } from '@/hooks/use-toast';
 
 const CategorySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
   return (
@@ -73,12 +76,15 @@ const defaultValues = {
 };
 
 export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTransactionFormProps) {
+  const { toast } = useToast();
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionFormSchema),
     defaultValues: transaction ? { ...transaction, date: new Date(transaction.date) } : defaultValues,
   });
 
   const [transactionType, setTransactionType] = useState(form.getValues('type'));
+  const [naturalLanguageInput, setNaturalLanguageInput] = useState('');
+  const [isParsing, setIsParsing] = useState(false);
   const amountValue = form.watch('amount');
 
   useEffect(() => {
@@ -101,9 +107,69 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
     form.reset();
   }
 
+  const handleMagicFill = async () => {
+    if (!naturalLanguageInput) return;
+    setIsParsing(true);
+    try {
+      const result: TransactionParseResult = await parseTransaction({ query: naturalLanguageInput });
+      form.setValue('amount', result.amount);
+      form.setValue('description', result.description);
+
+      // Check if suggested category exists, otherwise leave it blank
+      const categoryExists = Object.values(categories).some(c => c.name === result.category);
+      if (categoryExists) {
+        form.setValue('category', result.category);
+      } else {
+         form.setValue('category', '');
+         toast({ title: "Info", description: `Kategori "${result.category}" tidak ditemukan, silakan pilih manual.`});
+      }
+
+       // Check if suggested wallet exists
+      const walletExists = wallets.some(w => w.name.toLowerCase() === result.wallet.toLowerCase());
+      if (walletExists) {
+          const matchedWallet = wallets.find(w => w.name.toLowerCase() === result.wallet.toLowerCase());
+          if (matchedWallet) {
+              form.setValue('wallet', matchedWallet.name);
+          }
+      } else {
+          form.setValue('wallet', '');
+          toast({ title: "Info", description: `Dompet "${result.wallet}" tidak ditemukan, silakan pilih manual.`});
+      }
+
+      toast({ title: "Sukses", description: "Formulir telah diisi secara otomatis."});
+
+    } catch (error) {
+      console.error('Failed to parse transaction:', error);
+      toast({ title: "Gagal", description: "Tidak dapat memproses input. Coba lagi.", variant: 'destructive'});
+    } finally {
+      setIsParsing(false);
+    }
+  }
+
   return (
      <form onSubmit={form.handleSubmit(handleFormSubmit)} className="flex flex-col h-full">
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="space-y-2">
+                <Label>Coba cara cepat ✨</Label>
+                <div className="relative">
+                    <Textarea 
+                        placeholder="cth. Kopi di Starbucks 55rb pakai Kartu Kredit"
+                        value={naturalLanguageInput}
+                        onChange={(e) => setNaturalLanguageInput(e.target.value)}
+                        rows={2}
+                    />
+                    <Button 
+                        size="icon" 
+                        className="absolute right-2 bottom-2 h-8 w-8" 
+                        type="button"
+                        onClick={handleMagicFill}
+                        disabled={isParsing || !naturalLanguageInput}
+                    >
+                        {isParsing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
+                    </Button>
+                </div>
+            </div>
+
             <Controller
                 control={form.control}
                 name="type"
@@ -148,6 +214,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                         {...field}
                         onChange={(e) => field.onChange(e.target.valueAsNumber || 0)}
                         className="h-auto w-full border-none bg-transparent text-center text-4xl font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
+                        placeholder="Rp 0"
                     />
                 </div>
               )}
