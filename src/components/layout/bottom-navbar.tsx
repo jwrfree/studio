@@ -13,7 +13,7 @@ const navItems = [
     { href: '/more', label: 'Lainnya', icon: LayoutGrid },
 ];
 
-const morePages = ['/reports', '/assets', '/liabilities', '/wallets', '/settings'];
+const morePages = ['/reports', '/assets', '/liabilities', '/wallets', '/settings', '/add'];
 
 export function BottomNavbar() {
   const pathname = usePathname();
@@ -41,7 +41,7 @@ export function BottomNavbar() {
                   isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              <item.icon className={cn("h-6 w-6 mb-1")} />
+              <item.icon className="h-6 w-6 mb-1" />
               <span className="text-xs">{item.label}</span>
             </Link>
           );
