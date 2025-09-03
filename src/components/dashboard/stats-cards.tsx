@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,7 +23,18 @@ const StatCard = ({ title, value, icon: Icon, description, className }: { title:
 
 export function StatsCards() {
     const { totalBalance, income, expenses } = useMemo(() => {
-        const totalBalance = wallets.reduce((sum, wallet) => sum + wallet.balance, 0);
+        const calculatedWallets = wallets.map(wallet => {
+            const balance = wallet.initialBalance +
+              transactions
+                .filter(t => t.wallet === wallet.name && t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0) -
+              transactions
+                .filter(t => t.wallet === wallet.name && t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+            return { ...wallet, balance };
+        });
+
+        const totalBalance = calculatedWallets.reduce((sum, wallet) => sum + wallet.balance, 0);
         
         let income = 0;
         let expenses = 0;
@@ -39,7 +51,7 @@ export function StatsCards() {
         });
         
         return { totalBalance, income, expenses };
-    }, []);
+    }, [wallets, transactions]);
 
   return (
     <div className="flex flex-col gap-4">

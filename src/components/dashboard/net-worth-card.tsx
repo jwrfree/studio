@@ -1,14 +1,26 @@
+
 'use client';
 
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { wallets, assets, liabilities } from '@/lib/data';
+import { wallets, assets, liabilities, transactions } from '@/lib/data';
 import { Landmark, ShieldAlert, TrendingUp, TrendingDown } from 'lucide-react';
 import { Separator } from '../ui/separator';
 
 export function NetWorthCard() {
   const { netWorth, totalAssets, totalLiabilities } = useMemo(() => {
-    const totalWalletBalance = wallets.reduce((sum, wallet) => sum + wallet.balance, 0);
+    const calculatedWallets = wallets.map(wallet => {
+        const balance = wallet.initialBalance +
+          transactions
+            .filter(t => t.wallet === wallet.name && t.type === 'income')
+            .reduce((sum, t) => sum + t.amount, 0) -
+          transactions
+            .filter(t => t.wallet === wallet.name && t.type === 'expense')
+            .reduce((sum, t) => sum + t.amount, 0);
+        return { ...wallet, balance };
+    });
+    
+    const totalWalletBalance = calculatedWallets.reduce((sum, wallet) => sum + wallet.balance, 0);
     const totalAssetValue = assets.reduce((sum, asset) => sum + asset.currentValue, 0);
     const totalLiabilityValue = liabilities.reduce((sum, liability) => sum + (liability.totalAmount - liability.paidAmount), 0);
     
@@ -16,7 +28,7 @@ export function NetWorthCard() {
     const netWorth = totalAssets - totalLiabilityValue;
 
     return { netWorth, totalAssets, totalLiabilities: totalLiabilityValue };
-  }, []);
+  }, [wallets, assets, liabilities, transactions]);
 
   return (
     <Card>

@@ -21,6 +21,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
+import { data, getInitialData } from '@/lib/data';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -32,8 +33,31 @@ export default function SettingsPage() {
         setMounted(true);
     }, []);
 
-    const handleAction = (title: string, description: string) => {
-        toast({ title, description });
+    const handleLoadDemoData = () => {
+        const demoData = getInitialData();
+        data.transactions = demoData.transactions;
+        data.budgets = demoData.budgets;
+        data.wallets = demoData.wallets;
+        data.bills = demoData.bills;
+        data.assets = demoData.assets;
+        data.liabilities = demoData.liabilities;
+        toast({ title: 'Data Demo Dimuat', description: 'Data contoh telah dimuat ulang di aplikasi.' });
+        router.refresh();
+    };
+
+    const handleDeleteAllData = () => {
+        data.transactions = [];
+        data.budgets = [];
+        data.wallets = [];
+        data.bills = [];
+        data.assets = [];
+        data.liabilities = [];
+        toast({ title: 'Data Dihapus', description: 'Semua data Anda telah berhasil dihapus.' });
+        router.refresh();
+    };
+    
+    const handleComingSoon = () => {
+        toast({ title: 'Fitur Segera Hadir', description: 'Fungsionalitas ini akan segera tersedia.' });
     };
 
     if (!mounted) {
@@ -101,21 +125,21 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="p-1">
                 <div className="space-y-1">
-                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={() => handleAction('Fitur Segera Hadir', 'Fungsionalitas impor data akan segera tersedia.')}>
+                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={handleComingSoon}>
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <Upload className="h-5 w-5 text-primary" />
                         </div>
                         <span className="font-medium text-base text-left">Impor Data</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={() => handleAction('Fitur Segera Hadir', 'Fungsionalitas ekspor data akan segera tersedia.')}>
+                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={handleComingSoon}>
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <Download className="h-5 w-5 text-primary" />
                         </div>
                         <span className="font-medium text-base text-left">Ekspor Data</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={() => handleAction('Data Demo Dimuat', 'Data contoh telah dimuat ulang di aplikasi.')}>
+                     <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={handleLoadDemoData}>
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <TestTube2 className="h-5 w-5 text-primary" />
                         </div>
@@ -141,7 +165,7 @@ export default function SettingsPage() {
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                             <AlertDialogCancel>Batal</AlertDialogCancel>
-                            <AlertDialogAction onClick={() => handleAction('Data Dihapus', 'Semua data Anda telah berhasil dihapus.')}>
+                            <AlertDialogAction onClick={handleDeleteAllData}>
                                 Ya, Hapus Semua Data
                             </AlertDialogAction>
                             </AlertDialogFooter>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -30,7 +31,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { wallets as initialWallets, Wallet, WalletType } from '@/lib/data';
+import { wallets as initialWallets, Wallet, WalletType, transactions } from '@/lib/data';
 import { Plus, Pencil, Trash2, ArrowLeft, MoreVertical, Landmark, CreditCard, Wallet as WalletIcon, TrendingUp, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -60,7 +61,7 @@ const walletStyles: { [key in WalletType]: { bg: string, text: string, iconBg: s
   bank: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-blue-800 dark:text-blue-200', iconBg: 'bg-blue-200/80 dark:bg-blue-900/60' },
   'credit-card': { bg: 'bg-slate-100 dark:bg-slate-800/50', text: 'text-slate-800 dark:text-slate-200', iconBg: 'bg-slate-200/80 dark:bg-slate-800/80' },
   cash: { bg: 'bg-green-100 dark:bg-green-900/30', text: 'text-green-800 dark:text-green-200', iconBg: 'bg-green-200/80 dark:bg-green-900/60' },
-  investment: { bg: 'bg-purple-100 dark:bg-purple-900/30', text: 'text-purple-800 dark:text-purple-200', iconBg: 'bg-purple-200/80 dark:bg-purple-900/60' },
+  investment: { bg: 'bg-purple-100 dark:bg-purple-900/30', text: 'text-purple-800 dark:text-purple-200', iconBg: 'bg-purple-200/80 dark-bg-purple-900/60' },
 };
 
 
@@ -75,7 +76,20 @@ export default function WalletsPage() {
   const [walletBalance, setWalletBalance] = useState<number | string>('');
   const [walletType, setWalletType] = useState<WalletType>('bank');
 
-  const totalBalance = useMemo(() => walletList.reduce((sum, wallet) => sum + wallet.balance, 0), [walletList]);
+  const calculatedWallets = useMemo(() => {
+    return walletList.map(wallet => {
+      const balance = wallet.initialBalance +
+        transactions
+          .filter(t => t.wallet === wallet.name && t.type === 'income')
+          .reduce((sum, t) => sum + t.amount, 0) -
+        transactions
+          .filter(t => t.wallet === wallet.name && t.type === 'expense')
+          .reduce((sum, t) => sum + t.amount, 0);
+      return { ...wallet, balance };
+    });
+  }, [walletList, transactions]);
+
+  const totalBalance = useMemo(() => calculatedWallets.reduce((sum, wallet) => sum + wallet.balance, 0), [calculatedWallets]);
 
   const handleSaveWallet = () => {
     if (!walletName || walletBalance === '') {
@@ -87,21 +101,26 @@ export default function WalletsPage() {
       return;
     }
 
-    const newWallets = currentWallet
-      ? walletList.map((w) => (w.id === currentWallet.id ? { ...currentWallet, name: walletName, type: walletType, balance: Number(walletBalance) } : w))
-      : [{ id: new Date().toISOString(), name: walletName, type: walletType, balance: Number(walletBalance) }, ...walletList];
-
-    setWalletList(newWallets);
+    let newWallets;
+    if (currentWallet) {
+        newWallets = initialWallets.map((w) => (w.id === currentWallet.id ? { ...currentWallet, name: walletName, type: walletType, initialBalance: Number(walletBalance) } : w));
+    } else {
+        const newWallet = { id: new Date().toISOString(), name: walletName, type: walletType, initialBalance: Number(walletBalance) };
+        newWallets = [newWallet, ...initialWallets];
+    }
+    
     initialWallets.splice(0, initialWallets.length, ...newWallets);
+    setWalletList(newWallets);
+
     toast({ title: 'Sukses', description: `Dompet berhasil ${currentWallet ? 'diperbarui' : 'ditambahkan'}.` });
     
     setIsDrawerOpen(false);
   };
 
   const handleDeleteWallet = (walletId: string) => {
-    const newWallets = walletList.filter((w) => w.id !== walletId);
-    setWalletList(newWallets);
+    const newWallets = initialWallets.filter((w) => w.id !== walletId);
     initialWallets.splice(0, initialWallets.length, ...newWallets);
+    setWalletList(newWallets);
     toast({ title: 'Sukses', description: 'Dompet berhasil dihapus.' });
   };
 
@@ -109,7 +128,7 @@ export default function WalletsPage() {
     setCurrentWallet(wallet);
     if (wallet) {
       setWalletName(wallet.name);
-      setWalletBalance(wallet.balance);
+      setWalletBalance(wallet.initialBalance);
       setWalletType(wallet.type);
     } else {
       setWalletName('');
@@ -144,7 +163,7 @@ export default function WalletsPage() {
             </CardContent>
         </Card>
 
-        {walletList.map((wallet) => {
+        {calculatedWallets.map((wallet) => {
           const Icon = walletIcons[wallet.type];
           const styles = walletStyles[wallet.type];
 
@@ -222,11 +241,12 @@ export default function WalletsPage() {
               value={walletName}
               onChange={(e) => setWalletName(e.target.value)}
               placeholder="cth. Rekening Bank"
+              disabled={!!currentWallet}
             />
           </div>
            <div className="space-y-2">
               <Label htmlFor="wallet-type">Tipe Dompet</Label>
-              <Select value={walletType} onValueChange={(value) => setWalletType(value as WalletType)}>
+              <Select value={walletType} onValueChange={(value) => setWalletType(value as WalletType)} disabled={!!currentWallet}>
                   <SelectTrigger id="wallet-type">
                       <SelectValue placeholder="Pilih tipe dompet" />
                   </SelectTrigger>
