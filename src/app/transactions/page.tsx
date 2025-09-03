@@ -8,8 +8,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
-  TableHeader,
   TableRow,
 } from '@/components/ui/table';
 import { Card, CardContent } from '@/components/ui/card';
@@ -36,9 +34,9 @@ import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
-import { TransactionFilters } from '@/components/dashboard/transaction-filters';
-import type { DateRange } from "react-day-picker"
+import { ArrowDown, ArrowUp, Trash2, Filter } from 'lucide-react';
+import { TransactionFilterDrawer } from '@/components/transactions/transaction-filter-drawer';
+import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
@@ -92,12 +90,6 @@ export default function TransactionsPage() {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   }, [transactions, typeFilter, categoryFilter, dateFilter]);
 
-  const resetFilters = () => {
-    setTypeFilter('all');
-    setCategoryFilter('all');
-    setDateFilter(undefined);
-  }
-
   const openEditDialog = (transaction: Transaction) => {
     setTransactionToEdit(transaction);
     setIsEditOpen(true);
@@ -105,114 +97,109 @@ export default function TransactionsPage() {
 
   return (
     <>
-      <header className="p-4">
-          <h1 className="text-heading-2">Semua Transaksi</h1>
+      <header className="flex items-center justify-between p-4">
+        <h1 className="text-heading-2">Semua Transaksi</h1>
+        <TransactionFilterDrawer
+          onTypeChange={setTypeFilter}
+          onCategoryChange={setCategoryFilter}
+          onDateChange={setDateFilter}
+          onReset={() => {
+            setTypeFilter('all');
+            setCategoryFilter('all');
+            setDateFilter(undefined);
+          }}
+        >
+          <Button variant="outline" size="sm">
+            <Filter className="mr-2 h-4 w-4" />
+            Filter
+          </Button>
+        </TransactionFilterDrawer>
       </header>
-
-      <div className="p-4">
-        <Card>
-          <CardContent className="pt-4">
-              <TransactionFilters 
-                  onTypeChange={setTypeFilter}
-                  onCategoryChange={setCategoryFilter}
-                  onDateChange={setDateFilter}
-                  onReset={resetFilters}
-              />
-              <div className="rounded-md">
-                  <Table>
-                  <TableHeader>
-                      <TableRow>
-                      <TableHead>Deskripsi</TableHead>
-                      <TableHead className="hidden sm:table-cell">Dompet</TableHead>
-                      <TableHead className="text-right">Jumlah</TableHead>
-                      </TableRow>
-                  </TableHeader>
+      <div className="flex-1 overflow-y-auto px-4">
+          {filteredTransactions.length > 0 ? (
+            <Card>
+              <CardContent className="p-0">
+                <Table>
                   <TableBody>
-                      {filteredTransactions.length > 0 ? filteredTransactions.map((transaction) => (
+                    {filteredTransactions.map((transaction) => (
                       <TableRow key={transaction.id} onClick={() => openEditDialog(transaction)} className="cursor-pointer">
-                          <TableCell className="p-2">
-                              <div className="flex items-center gap-2">
-                                  <CategoryIcon categoryName={transaction.category} />
-                                  <div>
-                                  <p className="font-semibold text-sm">{transaction.description}</p>
-                                  <p className="text-xs text-muted-foreground">{format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}</p>
-                                  </div>
-                              </div>
-                          </TableCell>
-                          <TableCell className="hidden sm:table-cell p-2">{transaction.wallet}</TableCell>
-                          <TableCell className="p-2 text-right">
-                          <div className={cn(
-                              'font-bold text-sm flex items-center justify-end gap-1',
-                              transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
-                          )}>
-                              {transaction.type === 'income' ? 
-                                  <ArrowUp className="h-4 w-4" /> : 
-                                  <ArrowDown className="h-4 w-4" />
-                              }
+                        <TableCell className="p-3">
+                          <div className="flex items-center gap-3">
+                            <CategoryIcon categoryName={transaction.category} />
+                            <div className="flex-1">
+                              <p className="font-semibold text-sm">{transaction.description}</p>
+                              <p className="text-xs text-muted-foreground">
+                                {format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}
+                              </p>
+                            </div>
+                            <div className={cn(
+                                'font-bold text-sm flex items-center justify-end gap-1',
+                                transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
+                            )}>
+                              {transaction.type === 'income' ? (
+                                <ArrowUp className="h-4 w-4" />
+                              ) : (
+                                <ArrowDown className="h-4 w-4" />
+                              )}
                               <span>Rp{transaction.amount.toLocaleString('id-ID')}</span>
+                            </div>
                           </div>
-                          </TableCell>
+                        </TableCell>
                       </TableRow>
-                      )) : (
-                      <TableRow>
-                          <TableCell colSpan={3} className="text-center h-24">
-                          Tidak ada transaksi yang cocok dengan filter.
-                          </TableCell>
-                      </TableRow>
-                      )}
+                    ))}
                   </TableBody>
-                  </Table>
-              </div>
-          </CardContent>
-        </Card>
+                </Table>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full">
+              <p className="font-semibold">Tidak Ada Transaksi</p>
+              <p className="text-sm">Tidak ada transaksi yang cocok dengan filter yang diterapkan.</p>
+            </div>
+          )}
       </div>
 
-
-        {/* Edit Dialog */}
-        <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>Ubah Transaksi</DialogTitle>
-                </DialogHeader>
-                {transactionToEdit && (
-                  <>
-                    <AddTransactionForm 
-                        transaction={transactionToEdit}
-                        onSubmit={handleTransactionUpdate} 
-                        onCancel={() => setIsEditOpen(false)}
-                    />
-                    <DialogFooter className="sm:justify-start pt-4">
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
-                             <Button
-                                variant="destructive"
-                                className="w-full sm:w-auto"
-                            >
-                                <Trash2 className="mr-2 h-4 w-4" />
-                                Hapus Transaksi
-                            </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Batal</AlertDialogCancel>
-                              <AlertDialogAction onClick={() => handleTransactionDelete(transactionToEdit.id)}>
-                                Hapus
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                    </DialogFooter>
-                  </>
-                )}
-            </DialogContent>
-        </Dialog>
-
+      {/* Edit Dialog */}
+      <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Ubah Transaksi</DialogTitle>
+          </DialogHeader>
+          {transactionToEdit && (
+            <>
+              <AddTransactionForm
+                transaction={transactionToEdit}
+                onSubmit={handleTransactionUpdate}
+                onCancel={() => setIsEditOpen(false)}
+              />
+              <DialogFooter className="sm:justify-start pt-4">
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" className="w-full sm:w-auto">
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Hapus Transaksi
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Batal</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => handleTransactionDelete(transactionToEdit.id)}>
+                        Hapus
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </DialogFooter>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
