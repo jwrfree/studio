@@ -21,33 +21,33 @@ export default function SettingsPage() {
 
     if (!mounted) {
         return (
-          <div className="flex h-full flex-col">
+          <>
             <header className="flex items-center gap-4 p-6 pb-0">
               <Button variant="ghost" size="icon" disabled>
                   <ArrowLeft />
               </Button>
               <h1 className="text-heading-2">Pengaturan</h1>
             </header>
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="p-6">
               <Card>
                   <CardContent className="pt-6">
                       <div className="h-10 w-full animate-pulse rounded-md bg-muted"></div>
                   </CardContent>
               </Card>
             </div>
-          </div>
+          </>
         );
     }
   
   return (
-    <div className="flex h-full flex-col">
+    <>
        <header className="flex items-center gap-4 p-6 pb-0">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
         </Button>
         <h1 className="text-heading-2">Pengaturan</h1>
       </header>
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="p-6">
         <Card>
           <CardHeader>
             <CardTitle>Tampilan</CardTitle>
@@ -72,6 +72,6 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </>
   );
 }

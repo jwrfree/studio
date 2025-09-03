@@ -121,7 +121,7 @@ export default function WalletsPage() {
   };
 
   return (
-    <div className="flex h-full flex-col">
+    <>
       <header className="flex items-center justify-between p-6 pb-0">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
@@ -169,51 +169,49 @@ export default function WalletsPage() {
           </DialogContent>
         </Dialog>
       </header>
-      <div className="flex-1 overflow-y-auto p-6">
-        <div className="space-y-4">
-          {walletList.map((wallet) => (
-            <Card key={wallet.id}>
-              <CardContent className="flex items-center justify-between p-4">
-                <div>
-                  <CardTitle className="text-base font-medium">{wallet.name}</CardTitle>
-                  <p className="font-semibold text-muted-foreground">
-                    Rp{wallet.balance.toLocaleString('id-ID')}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => openEditDialog(wallet)}
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </Button>
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          Tindakan ini tidak dapat diurungkan. Ini akan menghapus dompet secara permanen.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Batal</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDeleteWallet(wallet.id)}>
-                          Hapus
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+      <div className="space-y-4 p-6">
+        {walletList.map((wallet) => (
+          <Card key={wallet.id}>
+            <CardContent className="flex items-center justify-between p-4">
+              <div>
+                <CardTitle className="text-base font-medium">{wallet.name}</CardTitle>
+                <p className="font-semibold text-muted-foreground">
+                  Rp{wallet.balance.toLocaleString('id-ID')}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => openEditDialog(wallet)}
+                >
+                  <Pencil className="h-4 w-4" />
+                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Tindakan ini tidak dapat diurungkan. Ini akan menghapus dompet secara permanen.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Batal</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => handleDeleteWallet(wallet.id)}>
+                        Hapus
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
@@ -248,6 +246,6 @@ export default function WalletsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }

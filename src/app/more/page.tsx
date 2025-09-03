@@ -15,11 +15,11 @@ const menuItems = [
 
 export default function MorePage() {
   return (
-    <div className="flex h-full flex-col">
+    <>
       <header className="p-6 pb-0">
         <h1 className="text-heading-2">Lainnya</h1>
       </header>
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="p-6">
         <Card>
             <CardContent className="p-2">
                 <div className="space-y-1">
@@ -42,6 +42,6 @@ export default function MorePage() {
             </CardContent>
         </Card>
       </div>
-    </div>
+    </>
   );
 }
