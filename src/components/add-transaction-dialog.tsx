@@ -8,20 +8,17 @@ import { useEffect, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Wand2, Loader2 } from 'lucide-react';
+import { CalendarIcon } from 'lucide-react';
 import { cn, formatCurrency, parseCurrency } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { categories, wallets } from '@/lib/data';
-import type { Transaction, Category, TransactionParseResult } from '@/lib/types';
+import type { Transaction, Category } from '@/lib/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import { parseTransaction } from '@/ai/flows/transaction-parser-flow';
-import { useToast } from '@/hooks/use-toast';
 import { Timestamp } from 'firebase/firestore';
 
 const CategorySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
@@ -84,7 +81,6 @@ const defaultValues: TransactionFormValues = {
 };
 
 export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTransactionFormProps) {
-  const { toast } = useToast();
   
   // Helper to convert Timestamp to Date for the form
   const getInitialFormValues = (tr: EditableTransaction | undefined) => {
@@ -97,9 +93,6 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
     resolver: zodResolver(transactionFormSchema),
     defaultValues: getInitialFormValues(transaction),
   });
-
-  const [naturalLanguageInput, setNaturalLanguageInput] = useState('');
-  const [isParsing, setIsParsing] = useState(false);
   
   const [formattedAmount, setFormattedAmount] = useState('');
 
@@ -118,7 +111,6 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
     }
     form.reset(defaultValues);
     setFormattedAmount('');
-    setNaturalLanguageInput('');
   }
   
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -128,69 +120,9 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
     setFormattedAmount(formatCurrency(rawValue));
   };
 
-
-  const handleMagicFill = async () => {
-    if (!naturalLanguageInput) return;
-    setIsParsing(true);
-    try {
-      const result: TransactionParseResult = await parseTransaction({ query: naturalLanguageInput });
-      form.setValue('amount', result.amount, { shouldValidate: true });
-      setFormattedAmount(formatCurrency(result.amount));
-      form.setValue('description', result.description);
-
-      const categoryExists = Object.values(categories).some(c => c.name === result.category);
-      if (categoryExists) {
-        form.setValue('category', result.category);
-      } else {
-         form.setValue('category', '');
-         toast({ title: "Info", description: `Kategori "${result.category}" tidak ditemukan, silakan pilih manual.`});
-      }
-
-      const walletExists = wallets.some(w => w.name.toLowerCase() === result.wallet.toLowerCase());
-      if (walletExists) {
-          const matchedWallet = wallets.find(w => w.name.toLowerCase() === result.wallet.toLowerCase());
-          if (matchedWallet) {
-              form.setValue('wallet', matchedWallet.name);
-          }
-      } else {
-          form.setValue('wallet', '');
-          toast({ title: "Info", description: `Dompet "${result.wallet}" tidak ditemukan, silakan pilih manual.`});
-      }
-
-      toast({ title: "Sukses", description: "Formulir telah diisi secara otomatis."});
-
-    } catch (error) {
-      console.error('Failed to parse transaction:', error);
-      toast({ title: "Gagal", description: "Tidak dapat memproses input. Coba lagi.", variant: 'destructive'});
-    } finally {
-      setIsParsing(false);
-    }
-  }
-
   return (
      <form onSubmit={form.handleSubmit(handleFormSubmit)} className="flex flex-col h-full">
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            <div className="space-y-2">
-                <Label>Coba cara cepat ✨</Label>
-                <div className="relative">
-                    <Textarea 
-                        placeholder="cth: Bayar tagihan internet IndiHome 350rb pakai Rekening Bank Utama"
-                        value={naturalLanguageInput}
-                        onChange={(e) => setNaturalLanguageInput(e.target.value)}
-                        rows={2}
-                    />
-                    <Button 
-                        size="icon" 
-                        className="absolute right-2 bottom-2 h-8 w-8" 
-                        type="button"
-                        onClick={handleMagicFill}
-                        disabled={isParsing || !naturalLanguageInput}
-                    >
-                        {isParsing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
-                    </Button>
-                </div>
-            </div>
-
             <Controller
                 control={form.control}
                 name="type"

@@ -52,7 +52,7 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
             <DrawerContent className="max-w-lg mx-auto">
                 <DrawerHeader className="text-left">
                     <DrawerTitle>Catat Transaksi Baru</DrawerTitle>
-                    <DrawerDescription>Isi detail di bawah atau gunakan AI untuk mengisi otomatis dari teks.</DrawerDescription>
+                    <DrawerDescription>Isi detail transaksi di bawah ini.</DrawerDescription>
                     <DrawerClose asChild>
                         <Button variant="ghost" size="icon" className="absolute right-4 top-3">
                         <X className="h-4 w-4" />
