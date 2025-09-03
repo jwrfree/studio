@@ -18,7 +18,7 @@ const DueDateBadge = ({ dueDate }: { dueDate: Date }) => {
         return <Badge variant="destructive">Jatuh Tempo Hari Ini</Badge>;
     }
     if (daysUntilDue <= 3) {
-        return <Badge variant="secondary" className="bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300">Jatuh tempo {daysUntilDue} hari lagi</Badge>;
+        return <Badge variant="warning">Jatuh tempo {daysUntilDue} hari lagi</Badge>;
     }
     return <Badge variant="outline">Jatuh tempo {daysUntilDue} hari lagi</Badge>;
 }
