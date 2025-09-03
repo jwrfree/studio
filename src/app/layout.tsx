@@ -16,32 +16,34 @@ const AppContent = ({ children }: { children: React.ReactNode }) => {
   const { currentUser, loading } = useAuth();
   const pathname = usePathname();
   
-  // If we are on the login page, just render the content directly.
   const isLoginPage = pathname === '/login';
+
+  // If on the login page, just render the content directly without the app shell.
   if (isLoginPage) {
     return <>{children}</>;
   }
   
-  // While the auth state is loading, or if there's no user,
-  // we can show a loader or nothing, but we must not render the main layout.
-  // The page itself will handle the redirect.
-  if (loading || !currentUser) {
-    return null;
+  // If not on the login page and we have a user, render the full app shell.
+  // The actual page component (e.g., DashboardPage) will handle the loading/redirect logic.
+  if (!loading && currentUser) {
+    return (
+        <AddTransactionDrawer>
+          <div className="relative flex h-dvh w-screen flex-col bg-background">
+            <div className="mx-auto flex h-full w-full max-w-lg flex-col">
+                <main className="flex-1 overflow-y-auto pb-20">
+                  {children}
+                </main>
+                <BottomNavbar />
+            </div>
+          </div>
+        </AddTransactionDrawer>
+    );
   }
 
-  // If we have a user and are not on the login page, render the full app shell.
-  return (
-      <AddTransactionDrawer>
-        <div className="relative flex h-dvh w-screen flex-col bg-background">
-          <div className="mx-auto flex h-full w-full max-w-lg flex-col">
-              <main className="flex-1 overflow-y-auto pb-20">
-                {children}
-              </main>
-              <BottomNavbar />
-          </div>
-        </div>
-      </AddTransactionDrawer>
-  );
+  // While loading, or if no user, the page itself (e.g., page.tsx) will render the
+  // appropriate UI (skeleton or redirect). AppContent renders nothing to avoid
+  // showing the app shell to logged-out users.
+  return <>{children}</>;
 };
 
 

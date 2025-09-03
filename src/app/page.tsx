@@ -19,13 +19,15 @@ export default function DashboardPage() {
   const router = useRouter();
 
   useEffect(() => {
-    // If not loading and no user, redirect to login page
+    // If auth state is not loading and there is no user,
+    // redirect them to the login page.
     if (!loading && !currentUser) {
       router.push('/login');
     }
   }, [currentUser, loading, router]);
 
-  // While loading, show a skeleton loader
+  // While loading or if there's no user (before redirect), show a skeleton loader.
+  // This prevents a flash of unauthenticated content.
   if (loading || !currentUser) {
      return (
         <div className="p-4 space-y-4">
@@ -45,7 +47,7 @@ export default function DashboardPage() {
     );
   }
   
-  // If user is logged in, show the dashboard
+  // If user is logged in, show the full dashboard
   return (
     <>
       <header className="p-4">
