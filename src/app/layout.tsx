@@ -13,21 +13,23 @@ import { usePathname } from 'next/navigation';
 
 
 const AppContent = ({ children }: { children: React.ReactNode }) => {
-  const { currentUser } = useAuth();
+  const { currentUser, loading } = useAuth();
   const pathname = usePathname();
   
+  // If we are on the login page, just render the content directly.
   const isLoginPage = pathname === '/login';
-
   if (isLoginPage) {
     return <>{children}</>;
   }
   
-  // Don't render the main layout if we're not logged in yet,
-  // the page will handle the redirect.
-  if (!currentUser) {
+  // While the auth state is loading, or if there's no user,
+  // we can show a loader or nothing, but we must not render the main layout.
+  // The page itself will handle the redirect.
+  if (loading || !currentUser) {
     return null;
   }
 
+  // If we have a user and are not on the login page, render the full app shell.
   return (
       <AddTransactionDrawer>
         <div className="relative flex h-dvh w-screen flex-col bg-background">
