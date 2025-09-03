@@ -1,14 +1,23 @@
 'use client';
 
-import { budgets, categories } from '@/lib/data';
+import { useMemo } from 'react';
+import { budgets as initialBudgets, transactions } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
-import { MoreHorizontal } from 'lucide-react';
 import { Button } from '../ui/button';
 import Link from 'next/link';
 
 export function BudgetSummary() {
+  const budgetData = useMemo(() => {
+    return initialBudgets.map(budget => {
+      const spent = transactions
+        .filter(t => t.type === 'expense' && t.category === budget.category)
+        .reduce((sum, t) => sum + t.amount, 0);
+      return { ...budget, spent };
+    });
+  }, [initialBudgets, transactions]);
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -24,7 +33,7 @@ export function BudgetSummary() {
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          {budgets.slice(0, 4).map((budget) => {
+          {budgetData.slice(0, 4).map((budget) => {
             const percentage = (budget.spent / budget.limit) * 100;
             const isOverBudget = percentage > 100;
 

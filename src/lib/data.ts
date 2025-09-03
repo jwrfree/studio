@@ -50,11 +50,11 @@ export let transactions: Transaction[] = [
   { id: '13', date: new Date('2024-07-10T19:30:00'), amount: 125000, category: 'Makanan & Minuman', type: 'expense', description: 'Makan malam di warung', wallet: 'Kartu Kredit' },
 ];
 
-export const budgets: Budget[] = [
-  { category: 'Makanan & Minuman', limit: 2000000, spent: 1500000 },
-  { category: 'Belanja', limit: 1500000, spent: 1800000 },
-  { category: 'Transportasi', limit: 750000, spent: 450000 },
-  { category: 'Hiburan', limit: 500000, spent: 300000 },
+export const budgets: Omit<Budget, 'spent'>[] = [
+  { category: 'Makanan & Minuman', limit: 2000000 },
+  { category: 'Belanja', limit: 1500000 },
+  { category: 'Transportasi', limit: 750000 },
+  { category: 'Hiburan', limit: 500000 },
 ];
 
 export let wallets: Wallet[] = [

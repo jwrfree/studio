@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { budgets, categories } from '@/lib/data';
+import { useState, useMemo } from 'react';
+import { budgets as initialBudgets, categories, transactions } from '@/lib/data';
 import type { Budget } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -32,9 +32,11 @@ import { useToast } from '@/hooks/use-toast';
 const BudgetForm = ({
   budget,
   onSubmit,
+  existingCategories,
 }: {
-  budget?: Budget;
+  budget?: Omit<Budget, 'spent'>;
   onSubmit: (data: Omit<Budget, 'spent'>) => void;
+  existingCategories: string[];
 }) => {
   const [category, setCategory] = useState(budget?.category || '');
   const [limit, setLimit] = useState<number | string>(budget?.limit || '');
@@ -47,9 +49,9 @@ const BudgetForm = ({
     }
     onSubmit({ category, limit: Number(limit) });
   };
-
+  
   const availableCategories = Object.values(categories)
-    .filter(cat => !budgets.some(b => b.category === cat.name && cat.name !== budget?.category));
+    .filter(cat => !existingCategories.includes(cat.name) || cat.name === budget?.category);
 
 
   return (
@@ -96,12 +98,12 @@ const BudgetForm = ({
 };
 
 export default function BudgetsPage() {
-  const [budgetList, setBudgetList] = useState<Budget[]>(budgets);
+  const [budgetList, setBudgetList] = useState<Omit<Budget, 'spent'>[]>(initialBudgets);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [budgetToEdit, setBudgetToEdit] = useState<Budget | undefined>(undefined);
+  const [budgetToEdit, setBudgetToEdit] = useState<Omit<Budget, 'spent'> | undefined>(undefined);
   const { toast } = useToast();
 
-  const openDrawer = (budget?: Budget) => {
+  const openDrawer = (budget?: Omit<Budget, 'spent'>) => {
     setBudgetToEdit(budget);
     setIsDrawerOpen(true);
   };
@@ -114,15 +116,25 @@ export default function BudgetsPage() {
         newBudgetList = budgetList.map(b => b.category === data.category ? { ...b, ...data } : b);
         toast({ title: 'Sukses', description: 'Anggaran berhasil diperbarui.' });
     } else {
-        const newBudget: Budget = { ...data, spent: 0 };
-        newBudgetList = [newBudget, ...budgetList];
+        newBudgetList = [data, ...budgetList];
         toast({ title: 'Sukses', description: 'Anggaran berhasil dibuat.' });
     }
 
     setBudgetList(newBudgetList);
-    budgets.splice(0, budgets.length, ...newBudgetList); // Update source data
+    initialBudgets.splice(0, initialBudgets.length, ...newBudgetList); // Update source data
     setIsDrawerOpen(false);
+    setBudgetToEdit(undefined);
   };
+  
+  const budgetData = useMemo(() => {
+    return budgetList.map(budget => {
+      const spent = transactions
+        .filter(t => t.type === 'expense' && t.category === budget.category)
+        .reduce((sum, t) => sum + t.amount, 0);
+      return { ...budget, spent };
+    });
+  }, [budgetList, transactions]);
+
 
   return (
     <>
@@ -136,7 +148,7 @@ export default function BudgetsPage() {
             </DrawerTrigger>
         </header>
         <div className="grid gap-4 p-4 md:grid-cols-2">
-            {budgetList.map((budget) => {
+            {budgetData.map((budget) => {
             const category = Object.values(categories).find(c => c.name === budget.category);
             const percentage = (budget.spent / budget.limit) * 100;
             const isOverBudget = percentage > 100;
@@ -187,7 +199,7 @@ export default function BudgetsPage() {
                     </Button>
                 </DrawerClose>
             </DrawerHeader>
-            <BudgetForm onSubmit={handleSaveBudget} budget={budgetToEdit} />
+            <BudgetForm onSubmit={handleSaveBudget} budget={budgetToEdit} existingCategories={budgetList.map(b => b.category)} />
         </DrawerContent>
       </Drawer>
     </>
