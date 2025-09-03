@@ -116,24 +116,6 @@ export default function TransactionsPage() {
 
   return (
     <>
-      <header className="flex items-center justify-between p-4">
-        <h1 className="text-heading-2">Riwayat Transaksi</h1>
-        <TransactionFilterDrawer
-          onTypeChange={setTypeFilter}
-          onCategoryChange={setCategoryFilter}
-          onDateChange={setDateFilter}
-          onReset={() => {
-            setTypeFilter('all');
-            setCategoryFilter('all');
-            setDateFilter(undefined);
-          }}
-        >
-          <Button variant="outline" size="sm">
-            <Filter className="mr-2 h-4 w-4" />
-            Filter
-          </Button>
-        </TransactionFilterDrawer>
-      </header>
       <div className="px-4">
           {loading ? (
              <div className="flex items-center justify-center h-48">

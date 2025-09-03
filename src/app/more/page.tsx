@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent } from '@/components/ui/card';
@@ -17,9 +18,6 @@ const menuItems = [
 export default function MorePage() {
   return (
     <>
-      <header className="p-4">
-        <h1 className="text-heading-2">Lainnya</h1>
-      </header>
       <div className="p-4">
         <Card>
             <CardContent className="p-1">

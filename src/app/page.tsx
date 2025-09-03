@@ -31,9 +31,6 @@ export default function DashboardPage() {
   if (loading || !currentUser) {
      return (
         <div className="p-4 space-y-4">
-            <header className="p-4 -mx-4">
-                <h1 className="text-heading-2">Dashboard</h1>
-            </header>
             <div className="flex flex-col gap-4">
               <Skeleton className="h-[120px] w-full" />
               <div className="grid grid-cols-2 gap-4">
@@ -50,9 +47,6 @@ export default function DashboardPage() {
   // If user is logged in, show the full dashboard
   return (
     <>
-      <header className="p-4 fade-in">
-        <h1 className="text-heading-2">Dashboard</h1>
-      </header>
       <div className="space-y-4 p-4">
         <div className="animate-fade-in-up" style={{ animationDelay: '100ms' }}><StatsCards /></div>
         <div className="animate-fade-in-up" style={{ animationDelay: '200ms' }}><AISummary /></div>

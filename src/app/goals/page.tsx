@@ -45,6 +45,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Progress } from '@/components/ui/progress';
 import { formatCurrency, parseCurrency } from '@/lib/utils';
+import { useAddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
 
 const getIconForGoal = (name: string): LucideIcon => {
     const lowerName = name.toLowerCase();
@@ -209,24 +210,21 @@ export default function GoalsPage() {
     setIsDrawerOpen(true);
   };
 
+  useEffect(() => {
+    const header = document.getElementById('main-header');
+    if (header) {
+      if (goalList.length > 0) {
+        header.querySelector('#header-action-button')?.classList.remove('hidden');
+        header.querySelector('#header-action-button')?.addEventListener('click', () => openDrawer(null));
+      } else {
+        header.querySelector('#header-action-button')?.classList.add('hidden');
+      }
+    }
+  }, [goalList]);
+
+
   return (
     <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-      <header className="flex items-center justify-between p-4 fade-in">
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={() => router.back()}>
-            <ArrowLeft />
-          </Button>
-          <h1 className="text-heading-2">Tujuan Finansial</h1>
-        </div>
-        {goalList.length > 0 && (
-            <DrawerTrigger asChild>
-                <Button size="icon" onClick={() => openDrawer(null)}>
-                    <Plus />
-                </Button>
-            </DrawerTrigger>
-        )}
-      </header>
-      
       {goalList.length === 0 ? (
           <EmptyState onAddClick={() => openDrawer(null)} />
       ) : (

@@ -94,12 +94,6 @@ export default function SettingsPage() {
     if (!mounted) {
         return (
           <>
-            <header className="flex items-center gap-2 p-4">
-              <Button variant="ghost" size="icon" disabled>
-                  <ArrowLeft />
-              </Button>
-              <h1 className="text-heading-2">Pengaturan</h1>
-            </header>
             <div className="p-4 space-y-4">
               <Card>
                   <CardHeader>
@@ -129,12 +123,6 @@ export default function SettingsPage() {
   
   return (
     <>
-       <header className="flex items-center gap-2 p-4">
-        <Button variant="ghost" size="icon" onClick={() => router.back()}>
-            <ArrowLeft />
-        </Button>
-        <h1 className="text-heading-2">Pengaturan</h1>
-      </header>
       <div className="p-4 space-y-4">
          {currentUser && (
             <Card>
@@ -172,7 +160,7 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>Tampilan</CardTitle>
             <CardDescription>Sesuaikan tampilan aplikasi dengan preferensi Anda.</CardDescription>
-          </CardHeader>
+          </Header>
           <CardContent>
             <div className="flex items-center justify-between p-2 -m-2 rounded-lg transition-colors hover:bg-muted/50">
               <div className="flex items-center gap-4">

@@ -10,6 +10,7 @@ import { AddTransactionDrawer } from '@/components/dashboard/add-transaction-dra
 import { TransactionProvider } from '@/context/transaction-context';
 import { AuthProvider, useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
+import { MainHeader } from '@/components/layout/main-header';
 
 
 const AppContent = ({ children }: { children: React.ReactNode }) => {
@@ -30,7 +31,8 @@ const AppContent = ({ children }: { children: React.ReactNode }) => {
         <AddTransactionDrawer>
           <div className="relative flex h-dvh w-screen flex-col bg-background">
             <div className="mx-auto flex h-full w-full max-w-lg flex-col">
-                <main className="flex-1 overflow-y-auto pb-20">
+                <MainHeader />
+                <main className="flex-1 overflow-y-auto pb-28 pt-16">
                   {children}
                 </main>
                 <BottomNavbar />

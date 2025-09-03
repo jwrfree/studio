@@ -229,22 +229,22 @@ export default function LiabilitiesPage() {
     setCurrentLiability(liability);
     setIsDrawerOpen(true);
   };
+  
+  useEffect(() => {
+    const header = document.getElementById('main-header');
+    if (header) {
+      const button = header.querySelector('#header-action-button') as HTMLButtonElement;
+      if (button) {
+          button.classList.remove('hidden');
+          const newButton = button.cloneNode(true);
+          button.parentNode?.replaceChild(newButton, button);
+          newButton.addEventListener('click', () => openDrawer(null));
+      }
+    }
+  }, []);
 
   return (
     <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-      <header className="flex items-center justify-between p-4">
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={() => router.back()}>
-            <ArrowLeft />
-          </Button>
-          <h1 className="text-heading-2">Liabilitas Anda</h1>
-        </div>
-        <DrawerTrigger asChild>
-          <Button size="icon" onClick={() => openDrawer(null)}>
-            <Plus />
-          </Button>
-        </DrawerTrigger>
-      </header>
       <div className="space-y-4 p-4">
         <Card>
             <CardHeader>

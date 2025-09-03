@@ -30,6 +30,7 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useTransactions } from '@/context/transaction-context';
+import { useAddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
 
 const BudgetForm = ({
   budget,
@@ -142,6 +143,7 @@ export default function BudgetsPage() {
   const [budgetToEdit, setBudgetToEdit] = useState<Omit<Budget, 'spent'> | undefined>(undefined);
   const { toast } = useToast();
   const { transactions } = useTransactions();
+  const { setIsOpen: setIsAddTransactionOpen } = useAddTransactionDrawer();
 
   const openDrawer = (budget?: Omit<Budget, 'spent'>) => {
     setBudgetToEdit(budget);
@@ -175,20 +177,21 @@ export default function BudgetsPage() {
     });
   }, [budgetList, transactions]);
 
+  useEffect(() => {
+    const header = document.getElementById('main-header');
+    if (header) {
+      if (budgetData.length > 0) {
+        header.querySelector('#header-action-button')?.classList.remove('hidden');
+        header.querySelector('#header-action-button')?.addEventListener('click', () => openDrawer());
+      } else {
+        header.querySelector('#header-action-button')?.classList.add('hidden');
+      }
+    }
+  }, [budgetData]);
 
   return (
     <>
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-        <header className="flex items-center justify-between p-4 fade-in">
-            <h1 className="text-heading-2">Anggaran Anda</h1>
-            {budgetData.length > 0 && (
-                <DrawerTrigger asChild>
-                    <Button size="icon" onClick={() => openDrawer()}>
-                        <Plus />
-                    </Button>
-                </DrawerTrigger>
-            )}
-        </header>
         {budgetData.length === 0 ? (
             <EmptyState onAddClick={() => openDrawer()} />
         ) : (
