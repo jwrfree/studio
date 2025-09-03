@@ -38,7 +38,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
 const transactionFormSchema = z.object({
-  amount: z.coerce.number().positive('Jumlah harus positif'),
+  amount: z.coerce.number().positive('Jumlah harus lebih dari nol'),
   category: z.string().min(1, 'Kategori harus diisi'),
   type: z.enum(['income', 'expense']),
   wallet: z.string().min(1, 'Dompet harus diisi'),
@@ -61,6 +61,8 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
     defaultValues: {
       type: 'expense',
       date: new Date(),
+      amount: 0,
+      description: '',
     },
   });
 
@@ -80,7 +82,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
     form.reset({
       type: 'expense',
       date: new Date(),
-      amount: undefined,
+      amount: 0,
       category: undefined,
       description: '',
       wallet: undefined,
