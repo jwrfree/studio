@@ -40,9 +40,9 @@ const AppContent = ({ children }: { children: React.ReactNode }) => {
     );
   }
 
-  // While loading, or if no user, the page itself (e.g., page.tsx) will render the
-  // appropriate UI (skeleton or redirect). AppContent renders nothing to avoid
-  // showing the app shell to logged-out users.
+  // While loading, or if no user (and not on login page), the page itself 
+  // (e.g., page.tsx) will render the appropriate UI (skeleton or trigger a redirect).
+  // This ensures the page's logic runs.
   return <>{children}</>;
 };
 
@@ -60,6 +60,7 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#FFFFFF" />
+        <link rel="apple-touch-icon" href="/icons/icon-192x192.png"></link>
       </head>
       <body className="antialiased font-sans">
         <ThemeProvider
