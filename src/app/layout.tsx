@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
 import { MainHeader } from '@/components/layout/main-header';
 import PageTransition from '@/components/layout/page-transition';
+import { HeaderProvider } from '@/context/header-context';
 
 
 const AppContent = ({ children }: { children: React.ReactNode }) => {
@@ -73,7 +74,9 @@ export default function RootLayout({
         >
           <AuthProvider>
             <TransactionProvider>
-              <AppContent>{children}</AppContent>
+                <HeaderProvider>
+                    <AppContent>{children}</AppContent>
+                </HeaderProvider>
             </TransactionProvider>
           </AuthProvider>
           <Toaster />

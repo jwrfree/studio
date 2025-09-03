@@ -46,6 +46,7 @@ import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
+import { useHeader } from '@/context/header-context';
 
 
 const AssetForm = ({
@@ -152,7 +153,7 @@ const AssetForm = ({
 
 export default function AssetsPage() {
   const { toast } = useToast();
-  const router = useRouter();
+  const { setHeaderAction } = useHeader();
   const [assetList, setAssetList] = useState<Asset[]>(initialAssets);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [currentAsset, setCurrentAsset] = useState<Asset | null>(null);
@@ -188,17 +189,14 @@ export default function AssetsPage() {
   };
   
   useEffect(() => {
-    const header = document.getElementById('main-header');
-    if (header) {
-      const button = header.querySelector('#header-action-button') as HTMLButtonElement;
-      if (button) {
-          button.classList.remove('hidden');
-          const newButton = button.cloneNode(true);
-          button.parentNode?.replaceChild(newButton, button);
-          newButton.addEventListener('click', () => openDrawer(null));
-      }
-    }
-  }, []);
+    setHeaderAction({
+      isVisible: true,
+      onClick: () => openDrawer(null),
+    });
+    // Cleanup on unmount
+    return () => setHeaderAction({ isVisible: false, onClick: () => {} });
+  }, [setHeaderAction]);
+
 
   const getIconForAsset = (name: string) => {
     const lowerName = name.toLowerCase();

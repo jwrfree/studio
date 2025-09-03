@@ -45,7 +45,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Progress } from '@/components/ui/progress';
 import { formatCurrency, parseCurrency } from '@/lib/utils';
-import { useAddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
+import { useHeader } from '@/context/header-context';
 
 const getIconForGoal = (name: string): LucideIcon => {
     const lowerName = name.toLowerCase();
@@ -171,7 +171,7 @@ const EmptyState = ({ onAddClick }: { onAddClick: () => void }) => (
 
 export default function GoalsPage() {
   const { toast } = useToast();
-  const router = useRouter();
+  const { setHeaderAction } = useHeader();
   const [goalList, setGoalList] = useState<Goal[]>(initialGoals);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [currentGoal, setCurrentGoal] = useState<Goal | null>(null);
@@ -211,16 +211,12 @@ export default function GoalsPage() {
   };
 
   useEffect(() => {
-    const header = document.getElementById('main-header');
-    if (header) {
-      if (goalList.length > 0) {
-        header.querySelector('#header-action-button')?.classList.remove('hidden');
-        header.querySelector('#header-action-button')?.addEventListener('click', () => openDrawer(null));
-      } else {
-        header.querySelector('#header-action-button')?.classList.add('hidden');
-      }
-    }
-  }, [goalList]);
+    setHeaderAction({
+      isVisible: true,
+      onClick: () => openDrawer(null),
+    });
+    return () => setHeaderAction({ isVisible: false, onClick: () => {} });
+  }, [setHeaderAction]);
 
 
   return (

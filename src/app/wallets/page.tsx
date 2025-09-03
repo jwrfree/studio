@@ -50,6 +50,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useTransactions } from '@/context/transaction-context';
+import { useHeader } from '@/context/header-context';
 
 const walletIcons: { [key in WalletType]: React.ElementType } = {
   bank: Landmark,
@@ -68,7 +69,7 @@ const walletStyles: { [key in WalletType]: { bg: string, text: string, iconBg: s
 
 export default function WalletsPage() {
   const { toast } = useToast();
-  const router = useRouter();
+  const { setHeaderAction } = useHeader();
   const [walletList, setWalletList] = useState<Wallet[]>(initialWallets);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [currentWallet, setCurrentWallet] = useState<Wallet | null>(null);
@@ -155,17 +156,14 @@ export default function WalletsPage() {
   };
   
   useEffect(() => {
-    const header = document.getElementById('main-header');
-    if (header) {
-      const button = header.querySelector('#header-action-button') as HTMLButtonElement;
-      if (button) {
-          button.classList.remove('hidden');
-          const newButton = button.cloneNode(true);
-          button.parentNode?.replaceChild(newButton, button);
-          newButton.addEventListener('click', () => openDrawer(null));
-      }
-    }
-  }, []);
+    setHeaderAction({
+      isVisible: true,
+      onClick: () => openDrawer(null),
+    });
+    // Cleanup on unmount
+    return () => setHeaderAction({ isVisible: false, onClick: () => {} });
+  }, [setHeaderAction]);
+
 
   return (
     <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>

@@ -31,6 +31,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { useTransactions } from '@/context/transaction-context';
 import { useAddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
+import { useHeader } from '@/context/header-context';
 
 const BudgetForm = ({
   budget,
@@ -143,7 +144,7 @@ export default function BudgetsPage() {
   const [budgetToEdit, setBudgetToEdit] = useState<Omit<Budget, 'spent'> | undefined>(undefined);
   const { toast } = useToast();
   const { transactions } = useTransactions();
-  const { setIsOpen: setIsAddTransactionOpen } = useAddTransactionDrawer();
+  const { setHeaderAction } = useHeader();
 
   const openDrawer = (budget?: Omit<Budget, 'spent'>) => {
     setBudgetToEdit(budget);
@@ -178,16 +179,12 @@ export default function BudgetsPage() {
   }, [budgetList, transactions]);
 
   useEffect(() => {
-    const header = document.getElementById('main-header');
-    if (header) {
-      if (budgetData.length > 0) {
-        header.querySelector('#header-action-button')?.classList.remove('hidden');
-        header.querySelector('#header-action-button')?.addEventListener('click', () => openDrawer());
-      } else {
-        header.querySelector('#header-action-button')?.classList.add('hidden');
-      }
-    }
-  }, [budgetData]);
+    setHeaderAction({
+      isVisible: budgetData.length > 0,
+      onClick: () => openDrawer(),
+    });
+    return () => setHeaderAction({ isVisible: false, onClick: () => {} });
+  }, [budgetData.length, setHeaderAction]);
 
   return (
     <>

@@ -47,6 +47,7 @@ import { id } from 'date-fns/locale';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Progress } from '@/components/ui/progress';
+import { useHeader } from '@/context/header-context';
 
 const iconMap: { [key: string]: LucideIcon } = {
   Home,
@@ -193,7 +194,7 @@ const getIconForLiability = (name: string): LucideIcon => {
 
 export default function LiabilitiesPage() {
   const { toast } = useToast();
-  const router = useRouter();
+  const { setHeaderAction } = useHeader();
   const [liabilityList, setLiabilityList] = useState<Liability[]>(initialLiabilities);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [currentLiability, setCurrentLiability] = useState<Liability | null>(null);
@@ -231,17 +232,14 @@ export default function LiabilitiesPage() {
   };
   
   useEffect(() => {
-    const header = document.getElementById('main-header');
-    if (header) {
-      const button = header.querySelector('#header-action-button') as HTMLButtonElement;
-      if (button) {
-          button.classList.remove('hidden');
-          const newButton = button.cloneNode(true);
-          button.parentNode?.replaceChild(newButton, button);
-          newButton.addEventListener('click', () => openDrawer(null));
-      }
-    }
-  }, []);
+    setHeaderAction({
+      isVisible: true,
+      onClick: () => openDrawer(null),
+    });
+    // Cleanup on unmount
+    return () => setHeaderAction({ isVisible: false, onClick: () => {} });
+  }, [setHeaderAction]);
+
 
   return (
     <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
@@ -333,5 +331,3 @@ export default function LiabilitiesPage() {
     </Drawer>
   );
 }
-
-    

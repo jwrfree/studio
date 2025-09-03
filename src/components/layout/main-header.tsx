@@ -7,6 +7,7 @@ import { Button } from '../ui/button';
 import { ArrowLeft, Filter, Plus } from 'lucide-react';
 import { TransactionFilterDrawer } from '../transactions/transaction-filter-drawer';
 import type { DateRange } from "react-day-picker";
+import { useHeader } from '@/context/header-context';
 
 const pageTitles: { [key: string]: string } = {
     '/': 'Dashboard',
@@ -24,6 +25,7 @@ const pageTitles: { [key: string]: string } = {
 export function MainHeader() {
     const pathname = usePathname();
     const router = useRouter();
+    const { action } = useHeader();
     
     // State for transaction filters
     const [typeFilter, setTypeFilter] = useState<string>('all');
@@ -56,17 +58,16 @@ export function MainHeader() {
                     </Button>
                 </TransactionFilterDrawer>
             );
-        } else if (['/budgets', '/goals', '/assets', '/liabilities', '/wallets'].includes(pathname)) {
-            // This is a placeholder button. The actual event listener will be attached in the page component.
+        } else if (action.isVisible) {
             ActionButton = (
-                <Button id="header-action-button" size="icon">
+                <Button id="header-action-button" size="icon" onClick={action.onClick}>
                     <Plus />
                 </Button>
             );
         }
 
         return { title, hasBackButton, ActionButton };
-    }, [pathname]);
+    }, [pathname, action]);
 
 
     return (
