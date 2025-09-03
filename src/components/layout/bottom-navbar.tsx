@@ -40,12 +40,61 @@ export function BottomNavbar() {
     setIsAddOpen(false);
   }
 
+  const navItems = [
+    { href: '/', label: 'Dashboard', icon: Home },
+    { href: '/transactions', label: 'Transaksi', icon: ArrowRightLeft },
+    // Placeholder for the center button
+    { href: '#', label: 'Add', icon: Plus },
+    { href: '/more', label: 'Lainnya', icon: LayoutGrid },
+  ];
+
   return (
     <div className="fixed bottom-0 left-0 z-50 w-full bg-card/95 backdrop-blur-sm"
          style={{ paddingBottom: 'env(safe-area-inset-bottom)'}}>
-      <div className="grid h-16 max-w-lg grid-cols-5 mx-auto items-center">
-        {mainNavItems.map((item) => {
-          const isActive = (pathname === '/' && item.href === '/') || (item.href !== '/' && pathname.startsWith(item.href));
+      <div className="grid h-16 max-w-lg grid-cols-4 mx-auto items-center">
+        {navItems.map((item, index) => {
+           // Center button handling
+          if (index === 2) {
+            return (
+              <div key="add-button" className="flex items-center justify-center -mt-8">
+                <Drawer open={isAddOpen} onOpenChange={setIsAddOpen}>
+                  <DrawerTrigger asChild>
+                      <Button size="icon" className="h-16 w-16 rounded-full shadow-lg border-4 border-background">
+                          <Plus className="h-7 w-7" />
+                      </Button>
+                  </DrawerTrigger>
+                  <DrawerContent>
+                       <DrawerHeader>
+                          <DrawerTitle>Tambah Transaksi</DrawerTitle>
+                      </DrawerHeader>
+                      <div className="p-4">
+                          <AddTransactionForm 
+                              onSubmit={handleAddTransaction}
+                              onCancel={() => setIsAddOpen(false)}
+                          />
+                      </div>
+                  </DrawerContent>
+                 </Drawer>
+              </div>
+            );
+          }
+
+          const isMoreItem = item.href === '/more';
+          const isDashboard = item.href === '/';
+
+          // Determine if the link is active
+          const isActive = isDashboard 
+            ? pathname === '/' 
+            : (pathname.startsWith(item.href) && item.href !== '/') || (isMoreItem && (
+                pathname === '/more' || 
+                pathname === '/reports' || 
+                pathname === '/budgets' || 
+                pathname === '/assets' || 
+                pathname === '/liabilities' || 
+                pathname === '/wallets' || 
+                pathname === '/settings'
+            ));
+
           return (
            <Link
               key={item.label}
@@ -59,47 +108,6 @@ export function BottomNavbar() {
               <span className="text-xs">{item.label}</span>
             </Link>
         )})}
-        
-        {/* Add Button */}
-        <div className="flex items-center justify-center">
-           <Drawer open={isAddOpen} onOpenChange={setIsAddOpen}>
-            <DrawerTrigger asChild>
-                <Button size="icon" className="h-14 w-14 rounded-full shadow-lg">
-                    <Plus className="h-6 w-6" />
-                </Button>
-            </DrawerTrigger>
-            <DrawerContent>
-                 <DrawerHeader>
-                    <DrawerTitle>Tambah Transaksi</DrawerTitle>
-                </DrawerHeader>
-                <div className="p-4">
-                    <AddTransactionForm 
-                        onSubmit={handleAddTransaction}
-                        onCancel={() => setIsAddOpen(false)}
-                    />
-                </div>
-            </DrawerContent>
-           </Drawer>
-        </div>
-        
-        {(() => {
-            const item = moreNavItem;
-            const isActive = pathname.startsWith(item.href);
-             return (
-                 <Link
-                    key={item.label}
-                    href={item.href}
-                    className={cn(
-                        'inline-flex flex-col items-center justify-center font-medium px-2 group h-full col-start-5',
-                        isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
-                    )}
-                    >
-                    <item.icon className={cn("w-6 h-6 mb-1")} />
-                    <span className="text-xs">{item.label}</span>
-                </Link>
-            )
-        })()}
-
       </div>
     </div>
   );
