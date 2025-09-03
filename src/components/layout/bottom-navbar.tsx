@@ -18,7 +18,7 @@ export function BottomNavbar() {
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-card border-t">
+      <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-card/95 backdrop-blur-sm border-t">
         <div className="grid h-full grid-cols-5 max-w-lg mx-auto">
           {mainNavItems.slice(0, 2).map((item) => (
              <Link
@@ -29,13 +29,13 @@ export function BottomNavbar() {
                    pathname === item.href ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                <item.icon className="w-5 h-5 mb-1" />
+                <item.icon className="w-6 h-6 mb-1" />
                 <span className="text-xs">{item.label}</span>
               </Link>
           ))}
           <div className="flex items-center justify-center">
-            <Button size="icon" className="w-14 h-14 rounded-full shadow-lg -translate-y-4" onClick={() => setIsDialogOpen(true)}>
-                <Plus className="w-6 h-6" />
+            <Button size="icon" className="w-14 h-14 rounded-full shadow-lg -translate-y-5 bg-primary hover:bg-primary/90" onClick={() => setIsDialogOpen(true)}>
+                <Plus className="w-7 h-7" />
             </Button>
           </div>
           {mainNavItems.slice(2).map((item) => (
@@ -47,7 +47,7 @@ export function BottomNavbar() {
                    pathname === item.href ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                <item.icon className="w-5 h-5 mb-1" />
+                <item.icon className="w-6 h-6 mb-1" />
                 <span className="text-xs">{item.label}</span>
               </Link>
           ))}
