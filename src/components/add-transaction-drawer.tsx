@@ -67,6 +67,8 @@ export function AddTransactionDrawer({ open, onOpenChange }: AddTransactionDrawe
   });
 
   function onSubmit(data: TransactionFormValues) {
+    // This is a temporary solution for the prototype.
+    // In a real app, you would send this to a server.
     transactions.unshift({
       id: new Date().toISOString(),
       ...data,
@@ -85,6 +87,7 @@ export function AddTransactionDrawer({ open, onOpenChange }: AddTransactionDrawe
       description: '',
       wallet: undefined,
     });
+    // A bit of a hack to force a re-render of the page to show the new transaction
     router.refresh();
   }
 
