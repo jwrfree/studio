@@ -1,7 +1,7 @@
 'use client';
 
 import { IncomeStatement } from '@/components/reports/income-statement';
-import { ExpenseChart } from '@/components/dashboard/expense-chart';
+import { ExpenseChart } from '@/components/reports/expense-chart';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
