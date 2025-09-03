@@ -15,7 +15,7 @@ const StatCard = ({ title, value, icon: Icon, description, className }: { title:
             </CardHeader>
             <CardContent>
                 <div className="text-xl font-bold">{value}</div>
-                <p className="text-xs text-muted-foreground">{description}</p>
+                <p className="text-caption text-muted-foreground">{description}</p>
             </CardContent>
         </Card>
     );

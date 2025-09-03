@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo } from 'react';
@@ -87,23 +88,23 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-start">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/50 mr-4 shrink-0">
-            <TrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-success-background mr-4 shrink-0">
+            <TrendingUp className="h-5 w-5 text-success" />
           </div>
           <div className="flex-1">
             <p className="text-body-sm text-muted-foreground">Total Pemasukan</p>
-            <p className="text-lg font-semibold">Rp{income.toLocaleString('id-ID')}</p>
+            <p className="text-heading-2">Rp{income.toLocaleString('id-ID')}</p>
             <ComparisonIndicator current={income} previous={prevIncome} invertedColors />
           </div>
         </div>
 
         <div className="flex items-start">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/50 mr-4 shrink-0">
-                <TrendingDown className="h-5 w-5 text-red-600 dark:text-red-400" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-destructive/10 mr-4 shrink-0">
+                <TrendingDown className="h-5 w-5 text-destructive" />
             </div>
             <div className="flex-1">
                 <p className="text-body-sm text-muted-foreground">Total Pengeluaran</p>
-                <p className="text-lg font-semibold">Rp{expenses.toLocaleString('id-ID')}</p>
+                <p className="text-heading-2">Rp{expenses.toLocaleString('id-ID')}</p>
                 <ComparisonIndicator current={expenses} previous={prevExpenses} />
             </div>
         </div>
@@ -116,7 +117,7 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
             </div>
             <div className="flex-1">
                 <p className="text-body-sm text-muted-foreground">Pendapatan Bersih</p>
-                <p className={cn("text-lg font-bold", netIncome >= 0 ? 'text-primary' : 'text-destructive')}>
+                <p className={cn("text-heading-2 font-bold", netIncome >= 0 ? 'text-primary' : 'text-destructive')}>
                     Rp{netIncome.toLocaleString('id-ID')}
                 </p>
                  <ComparisonIndicator current={netIncome} previous={prevNetIncome} invertedColors />

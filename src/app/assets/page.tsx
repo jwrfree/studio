@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -205,7 +206,7 @@ export default function AssetsPage() {
                      <Icon className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-semibold">{asset.name}</p>
+                    <p className="text-heading-3">{asset.name}</p>
                     <p className="text-body-sm text-muted-foreground">
                       Rp{asset.currentValue.toLocaleString('id-ID')}
                     </p>

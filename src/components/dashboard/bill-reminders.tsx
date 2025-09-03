@@ -60,8 +60,8 @@ export function BillReminders() {
           </div>
         ) : (
           <div className="text-center text-muted-foreground py-8">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-green-500" />
-            <p className="mt-4">Semua tagihan sudah lunas!</p>
+            <CheckCircle2 className="mx-auto h-12 w-12 text-success" />
+            <p className="mt-4 text-body">Semua tagihan sudah lunas!</p>
           </div>
         )}
       </CardContent>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -229,7 +230,7 @@ export default function LiabilitiesPage() {
                      <Icon className="h-5 w-5 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-semibold">{liability.name}</p>
+                    <p className="text-heading-3">{liability.name}</p>
                     <div className="mt-2 space-y-1">
                         <Progress value={progress} className="h-2" />
                         <p className="text-caption text-muted-foreground">
