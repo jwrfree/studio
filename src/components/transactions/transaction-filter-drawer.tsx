@@ -9,6 +9,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
   DrawerFooter,
+  DrawerClose,
 } from '@/components/ui/drawer';
 import {
   Select,
@@ -88,8 +89,13 @@ export function TransactionFilterDrawer({
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
       <DrawerTrigger asChild>{children}</DrawerTrigger>
       <DrawerContent className="max-w-lg mx-auto">
-        <DrawerHeader>
+        <DrawerHeader className="text-left">
           <DrawerTitle>Filter Transaksi</DrawerTitle>
+           <DrawerClose asChild>
+            <Button variant="ghost" size="icon" className="absolute right-4 top-3">
+              <X className="h-4 w-4" />
+            </Button>
+          </DrawerClose>
         </DrawerHeader>
         <div className="p-4 space-y-6">
           <div className="space-y-2">

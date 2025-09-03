@@ -1,6 +1,6 @@
 'use client';
 
-import { Drawer, DrawerContent } from '@/components/ui/drawer';
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
 import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { transactions } from '@/lib/data';
 import type { Transaction } from '@/lib/types';
@@ -42,7 +42,10 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
         <Drawer open={isOpen} onOpenChange={setIsOpen} snapPoints={[0.9]} modal={false}>
             {children}
             <DrawerContent className="max-w-lg mx-auto">
-                <div className="h-[90dvh]">
+                <DrawerHeader className="text-left">
+                    <DrawerTitle>Tambah Transaksi</DrawerTitle>
+                </DrawerHeader>
+                <div className="h-[90dvh] overflow-y-auto">
                     <AddTransactionForm
                         onSubmit={handleAddTransaction}
                         onCancel={() => setIsOpen(false)}
