@@ -31,21 +31,17 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
+          <AddTransactionDrawer>
             <div className="relative flex h-dvh w-screen flex-col bg-background">
               <div className="mx-auto flex h-full w-full max-w-lg flex-col">
-                  <main
-                  className="flex-1 overflow-y-auto"
-                  style={{
-                      paddingBottom: 'calc(1rem + 64px + env(safe-area-inset-bottom))',
-                  }}
-                  >
+                  <main className="flex-1 overflow-y-auto">
                     {children}
                   </main>
                   <BottomNavbar />
-                  <AddTransactionDrawer />
               </div>
             </div>
-            <Toaster />
+          </AddTransactionDrawer>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

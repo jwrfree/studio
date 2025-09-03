@@ -5,14 +5,6 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useEffect, useState } from 'react';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,12 +15,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon } from 'lucide-react';
+import { CalendarIcon, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
-import { Textarea } from '@/components/ui/textarea';
 import { categories, wallets } from '@/lib/data';
 import type { Transaction, Category } from '@/lib/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -37,21 +28,21 @@ import { Label } from '@/components/ui/label';
 
 const CategorySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
   return (
-    <ScrollArea className="h-48">
-      <RadioGroup value={value} onValueChange={onChange} className="grid grid-cols-3 gap-2">
+    <ScrollArea className="h-32">
+      <RadioGroup value={value} onValueChange={onChange} className="grid grid-cols-4 gap-2">
         {Object.values(categories).map((cat: Category) => (
           <RadioGroupItem key={cat.name} value={cat.name} className="sr-only" id={`cat-${cat.name}`} />
           <Label
             htmlFor={`cat-${cat.name}`}
             className={cn(
-                "flex flex-col items-center justify-center gap-2 rounded-lg p-2 border-2 border-muted bg-popover hover:bg-accent hover:text-accent-foreground cursor-pointer",
+                "flex flex-col items-center justify-center gap-1 rounded-lg p-2 border-2 border-muted bg-popover hover:bg-accent hover:text-accent-foreground cursor-pointer h-20",
                 value === cat.name && "border-primary"
             )}
           >
-            <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", cat.bgColor)}>
-                <cat.icon className={cn("h-5 w-5", cat.color)} />
+            <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", cat.bgColor)}>
+                <cat.icon className={cn("h-4 w-4", cat.color)} />
             </div>
-            <span className="text-xs font-medium text-center">{cat.name}</span>
+            <span className="text-xs font-medium text-center leading-tight">{cat.name}</span>
           </Label>
         ))}
       </RadioGroup>
@@ -93,6 +84,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
   });
 
   const [transactionType, setTransactionType] = useState(form.getValues('type'));
+  const amountValue = form.watch('amount');
 
   useEffect(() => {
     if (!transaction) {
@@ -111,153 +103,145 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
     } else {
       onSubmit(data);
     }
+    form.reset();
   }
 
   return (
-     <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4">
-            <FormField
+     <form onSubmit={form.handleSubmit(handleFormSubmit)} className="flex flex-col h-full">
+        <header className="flex items-center justify-between p-4">
+            <h2 className="text-lg font-semibold">Tambah Transaksi</h2>
+            <Button type="button" variant="ghost" size="icon" onClick={onCancel}>
+                <X className="h-5 w-5" />
+            </Button>
+        </header>
+
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <Controller
                 control={form.control}
                 name="type"
                 render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Tipe Transaksi</FormLabel>
-                     <Controller
-                        control={form.control}
-                        name="type"
-                        render={({ field }) => (
-                            <RadioGroup 
-                                className="grid grid-cols-2 gap-2" 
-                                value={field.value} 
-                                onValueChange={(value) => {
-                                    field.onChange(value);
-                                    setTransactionType(value as 'income' | 'expense');
-                                }}
-                            >
-                                <RadioGroupItem value="expense" id="expense" className="peer sr-only" />
-                                <Label htmlFor="expense" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                                    Pengeluaran
-                                </Label>
-                                <RadioGroupItem value="income" id="income" className="peer sr-only" />
-                                <Label htmlFor="income" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                                    Pemasukan
-                                </Label>
-                            </RadioGroup>
-                        )}
-                    />
-                    <FormMessage />
-                    </FormItem>
+                    <RadioGroup
+                        className="grid grid-cols-2 gap-2" 
+                        value={field.value} 
+                        onValueChange={(value) => {
+                            field.onChange(value);
+                            setTransactionType(value as 'income' | 'expense');
+                        }}
+                    >
+                        <RadioGroupItem value="expense" id="expense" className="peer sr-only" />
+                        <Label htmlFor="expense" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                            Pengeluaran
+                        </Label>
+                        <RadioGroupItem value="income" id="income" className="peer sr-only" />
+                        <Label htmlFor="income" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                            Pemasukan
+                        </Label>
+                    </RadioGroup>
                 )}
             />
-             <FormField
+            
+            <Controller
               control={form.control}
               name="amount"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Jumlah</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="Rp 0" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+                <div className="relative text-center">
+                   <span className={cn(
+                       "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-muted-foreground transition-opacity",
+                       amountValue > 0 ? 'opacity-0' : 'opacity-100'
+                    )}>
+                        Rp 0
+                    </span>
+                    <Input
+                        type="number"
+                        {...field}
+                        className="h-auto w-full border-none bg-transparent text-center text-4xl font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
+                    />
+                </div>
               )}
             />
-            <FormField
+            
+            <Controller
                 control={form.control}
                 name="category"
                 render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Kategori</FormLabel>
-                        <FormControl>
-                           <CategorySelector value={field.value} onChange={field.onChange} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
+                    <CategorySelector value={field.value} onChange={field.onChange} />
                 )}
             />
-            <FormField
-            control={form.control}
-            name="wallet"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>Dompet</FormLabel>
-                <Select onValueChange={field.onChange} value={field.value}>
-                    <FormControl>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Pilih dompet" />
-                    </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                    {wallets.map((wallet) => (
-                        <SelectItem key={wallet.id} value={wallet.name}>
-                        {wallet.name}
-                        </SelectItem>
-                    ))}
-                    </SelectContent>
-                </Select>
-                <FormMessage />
-                </FormItem>
-            )}
-            />
-             <FormField
-              control={form.control}
-              name="date"
-              render={({ field }) => (
-                <FormItem className="flex flex-col">
-                  <FormLabel>Tanggal</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant={'outline'}
-                          className={cn(
-                            'w-full justify-start text-left font-normal',
-                            !field.value && 'text-muted-foreground'
-                          )}
-                        >
-                          <CalendarIcon className="mr-2 h-4 w-4" />
-                          {field.value ? (
-                            format(field.value, 'PPP', { locale: id })
-                          ) : (
-                            <span>Pilih tanggal</span>
-                          )}
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={(date) =>
-                          date > new Date() || date < new Date('2000-01-01')
-                        }
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Deskripsi Singkat</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="cth. Makan siang di kantor" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <div className="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 pt-2">
-                <Button variant="outline" type="button" onClick={onCancel}>Batal</Button>
-                <Button type="submit">Simpan</Button>
+            <div className="grid grid-cols-[auto_1fr] items-center gap-3">
+                 <Label>Dompet</Label>
+                <Controller
+                control={form.control}
+                name="wallet"
+                render={({ field }) => (
+                    <Select onValueChange={field.onChange} value={field.value}>
+                        <SelectTrigger className="w-full">
+                            <SelectValue placeholder="Pilih dompet" />
+                        </SelectTrigger>
+                        <SelectContent>
+                        {wallets.map((wallet) => (
+                            <SelectItem key={wallet.id} value={wallet.name}>
+                            {wallet.name}
+                            </SelectItem>
+                        ))}
+                        </SelectContent>
+                    </Select>
+                )}
+                />
             </div>
-        </form>
-    </Form>
+            
+            <div className="grid grid-cols-[auto_1fr] items-center gap-3">
+                 <Label>Deskripsi</Label>
+                 <Controller
+                    control={form.control}
+                    name="description"
+                    render={({ field }) => (
+                        <Input placeholder="Tulis deskripsi singkat..." {...field} />
+                    )}
+                    />
+            </div>
+
+            <div className="grid grid-cols-[auto_1fr] items-center gap-3">
+                <Label>Tanggal</Label>
+                <Controller
+                  control={form.control}
+                  name="date"
+                  render={({ field }) => (
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <Button
+                            variant={'outline'}
+                            className={cn(
+                                'w-full justify-start text-left font-normal',
+                                !field.value && 'text-muted-foreground'
+                            )}
+                            >
+                            <CalendarIcon className="mr-2 h-4 w-4" />
+                            {field.value ? (
+                                format(field.value, 'PPP', { locale: id })
+                            ) : (
+                                <span>Pilih tanggal</span>
+                            )}
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                            date > new Date() || date < new Date('2000-01-01')
+                            }
+                            initialFocus
+                        />
+                        </PopoverContent>
+                    </Popover>
+                  )}
+                />
+            </div>
+        </div>
+        <div className="p-4 mt-auto">
+            <Button type="submit" className="w-full" size="lg">Simpan Transaksi</Button>
+        </div>
+    </form>
   );
 }
