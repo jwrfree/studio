@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { BottomNavbar } from '@/components/layout/bottom-navbar';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
 
 export const metadata: Metadata = {
   title: 'Verde 2.0',
@@ -38,7 +39,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-            <div className="relative flex h-dvh w-screen flex-col overflow-y-hidden bg-background">
+            <div className="relative flex h-dvh w-screen flex-col bg-background">
               <div className="mx-auto flex h-full w-full max-w-lg flex-col">
                   <main
                   className="flex-1 overflow-y-auto p-6"
@@ -46,12 +47,13 @@ export default function RootLayout({
                       paddingLeft: 'max(env(safe-area-inset-left), 1.5rem)',
                       paddingRight: 'max(env(safe-area-inset-right), 1.5rem)',
                       paddingTop: 'max(env(safe-area-inset-top), 1.5rem)',
-                      paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))',
+                      paddingBottom: 'calc(1.5rem + 64px + env(safe-area-inset-bottom))',
                   }}
                   >
                     {children}
                   </main>
                   <BottomNavbar />
+                  <AddTransactionDrawer />
               </div>
             </div>
             <Toaster />

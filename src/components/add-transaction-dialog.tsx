@@ -65,7 +65,11 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
   });
 
   useEffect(() => {
-    form.reset(transaction ? { ...transaction, date: new Date(transaction.date) } : defaultValues);
+    if (!transaction) {
+      form.reset(defaultValues);
+    } else {
+      form.reset({ ...transaction, date: new Date(transaction.date) });
+    }
   }, [transaction, form]);
 
 

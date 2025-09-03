@@ -12,10 +12,6 @@ import {
   LayoutDashboard,
   ArrowRightLeft,
   PiggyBank,
-  BarChart,
-  Wallet as WalletIcon,
-  Settings,
-  PlusCircle,
   LayoutGrid,
 } from 'lucide-react';
 import type { Transaction, Category, Budget, Wallet, Bill, NavItem } from './types';
@@ -58,7 +54,7 @@ export const budgets: Budget[] = [
   { category: 'Hiburan', limit: 500000, spent: 300000 },
 ];
 
-export const wallets: Wallet[] = [
+export let wallets: Wallet[] = [
   { id: '1', name: 'Rekening Bank Utama', balance: 10580000 },
   { id: '2', name: 'Kartu Kredit', balance: -2500000 },
   { id: '3', name: 'Kartu Debit', balance: 3200000 },
@@ -76,10 +72,7 @@ export const bills: Bill[] = [
 
 export const navItems: NavItem[] = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/transactions', label: 'Transactions', icon: ArrowRightLeft },
-  { href: '/add', label: 'Add', icon: PlusCircle },
-  { href: '/budgets', label: 'Budgets', icon: PiggyBank },
-  { href: '/reports', label: 'Reports', icon: BarChart },
-  { href: '/settings', label: 'Settings', icon: Settings },
-  { href: '/more', label: 'More', icon: LayoutGrid },
+  { href: '/transactions', label: 'Transaksi', icon: ArrowRightLeft },
+  { href: '/budgets', label: 'Anggaran', icon: PiggyBank },
+  { href: '/more', label: 'Lainnya', icon: LayoutGrid },
 ];
