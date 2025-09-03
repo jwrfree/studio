@@ -14,6 +14,8 @@ const badgeVariants = cva(
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
           "border-transparent bg-destructive/10 text-destructive hover:bg-destructive/20",
+        success:
+          "border-transparent bg-success-background text-success hover:bg-success-background/80",
         outline: "text-foreground",
         warning: "border-transparent bg-yellow-100 text-yellow-900 dark:bg-yellow-900/50 dark:text-yellow-200"
       },
