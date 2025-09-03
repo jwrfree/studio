@@ -19,6 +19,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Timestamp } from 'firebase/firestore';
+import { DrawerFooter } from '@/components/ui/drawer';
 
 
 const transactionFormSchema = z.object({
@@ -102,8 +103,8 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
   };
 
   return (
-     <form onSubmit={form.handleSubmit(handleFormSubmit)} className="flex flex-col h-full">
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+     <form onSubmit={form.handleSubmit(handleFormSubmit)}>
+        <div className="p-4 space-y-4">
             <Controller
                 control={form.control}
                 name="type"
@@ -239,9 +240,9 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 />
             </div>
         </div>
-        <div className="p-4 mt-auto border-t">
-            <Button type="submit" className="w-full" size="lg">Simpan Transaksi</Button>
-        </div>
+        <DrawerFooter>
+          <Button type="submit" size="lg">Simpan Transaksi</Button>
+        </DrawerFooter>
     </form>
   );
 }
