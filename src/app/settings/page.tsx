@@ -135,10 +135,28 @@ export default function SettingsPage() {
                     <CardDescription>Anda masuk sebagai {currentUser.email}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                     <Button variant="outline" className="w-full" onClick={handleLogout}>
-                        <LogOut className="mr-2 h-4 w-4" />
-                        Keluar
-                    </Button>
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline" className="w-full">
+                                <LogOut className="mr-2 h-4 w-4" />
+                                Keluar
+                            </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                            <AlertDialogTitle>Anda yakin ingin keluar?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                Anda harus masuk kembali untuk mengakses data keuangan Anda lagi.
+                            </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                            <AlertDialogCancel>Batal</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleLogout}>
+                                Ya, Keluar
+                            </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
                 </CardContent>
             </Card>
          )}
