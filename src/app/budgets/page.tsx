@@ -52,7 +52,7 @@ const BudgetForm = ({
   };
   
   const availableCategories = Object.values(categories)
-    .filter(cat => !existingCategories.includes(cat.name) || cat.name === budget?.category);
+    .filter(cat => !existingCategories.includes(cat.name) || (budget && cat.name === budget.category));
 
 
   return (
@@ -70,7 +70,6 @@ const BudgetForm = ({
                     <SelectValue placeholder="Pilih Kategori Anggaran" />
                     </SelectTrigger>
                     <SelectContent>
-                    {budget && <SelectItem value={budget.category}>{budget.category}</SelectItem>}
                     {availableCategories.map((cat) => (
                         <SelectItem key={cat.name} value={cat.name}>
                         {cat.name}
