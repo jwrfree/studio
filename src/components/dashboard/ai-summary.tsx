@@ -44,7 +44,7 @@ export function AISummary() {
             <Sparkles className="h-5 w-5 text-primary" />
         </div>
         <div className="flex-1">
-            <CardTitle className="text-base">Ringkasan AI</CardTitle>
+            <CardTitle>Ringkasan AI</CardTitle>
             <CardDescription>Analisis cerdas dari asisten keuangan Anda.</CardDescription>
         </div>
       </CardHeader>
@@ -56,7 +56,7 @@ export function AISummary() {
                 <Skeleton className="h-4 w-full" />
             </div>
         ) : (
-            <div className="space-y-2 text-sm">
+            <div className="space-y-2 text-body-sm">
                 <p>{summary?.summary}</p>
                 <p className="text-muted-foreground">
                     <span className="font-semibold text-foreground">Kategori Terbesar:</span> {summary?.topCategory}

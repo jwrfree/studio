@@ -166,21 +166,21 @@ export default function BudgetsPage() {
                         </div>
                     )}
                     <div className="flex-1">
-                        <CardTitle className="text-base">{budget.category}</CardTitle>
+                        <CardTitle>{budget.category}</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent>
                     <div className="mb-2">
                         <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
                     </div>
-                    <div className="text-sm text-muted-foreground">
+                    <div className="text-body-sm text-muted-foreground">
                         <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
                             Rp{budget.spent.toLocaleString('id-ID')}
                         </span>
                         <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
                     </div>
                     {isOverBudget && (
-                    <p className="text-xs text-destructive mt-1">Anda telah melebihi anggaran!</p>
+                    <p className="text-caption text-destructive mt-1">Anda telah melebihi anggaran!</p>
                     )}
                 </CardContent>
                 </Card>

@@ -156,7 +156,7 @@ export default function WalletsPage() {
       <div className="space-y-4 p-4">
         <Card>
             <CardHeader>
-                <CardTitle className="text-sm font-medium text-muted-foreground">Total Saldo</CardTitle>
+                <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Saldo</CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-3xl font-bold">Rp{totalBalance.toLocaleString('id-ID')}</p>

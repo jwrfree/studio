@@ -37,7 +37,7 @@ const calculateMetrics = (range: DateRange) => {
 const ComparisonIndicator = ({ current, previous, invertedColors = false }: { current: number, previous: number, invertedColors?: boolean }) => {
     if (previous === 0 && current > 0) {
         return (
-            <span className="flex items-center text-xs text-muted-foreground">
+            <span className="flex items-center text-caption text-muted-foreground">
                 <ArrowUpRight className="h-4 w-4 mr-1 text-green-500 dark:text-green-400" />
                 <span>Baru</span>
             </span>
@@ -48,7 +48,7 @@ const ComparisonIndicator = ({ current, previous, invertedColors = false }: { cu
     }
      if (previous === current) {
          return (
-            <span className="flex items-center text-xs text-muted-foreground">
+            <span className="flex items-center text-caption text-muted-foreground">
                 <Minus className="h-4 w-4 mr-1" />
                 <span>Tidak berubah</span>
             </span>
@@ -67,7 +67,7 @@ const ComparisonIndicator = ({ current, previous, invertedColors = false }: { cu
     }
 
     return (
-        <span className={cn("flex items-center text-xs", colorClass)}>
+        <span className={cn("flex items-center text-caption", colorClass)}>
             <Icon className="h-4 w-4 mr-1" />
             <span>{Math.abs(percentageChange).toFixed(0)}% vs periode lalu</span>
         </span>
@@ -91,7 +91,7 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
             <TrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
           </div>
           <div className="flex-1">
-            <p className="text-sm text-muted-foreground">Total Pemasukan</p>
+            <p className="text-body-sm text-muted-foreground">Total Pemasukan</p>
             <p className="text-lg font-semibold">Rp{income.toLocaleString('id-ID')}</p>
             <ComparisonIndicator current={income} previous={prevIncome} invertedColors />
           </div>
@@ -102,7 +102,7 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
                 <TrendingDown className="h-5 w-5 text-red-600 dark:text-red-400" />
             </div>
             <div className="flex-1">
-                <p className="text-sm text-muted-foreground">Total Pengeluaran</p>
+                <p className="text-body-sm text-muted-foreground">Total Pengeluaran</p>
                 <p className="text-lg font-semibold">Rp{expenses.toLocaleString('id-ID')}</p>
                 <ComparisonIndicator current={expenses} previous={prevExpenses} />
             </div>
@@ -115,7 +115,7 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
                  <Wallet className="h-5 w-5 text-primary" />
             </div>
             <div className="flex-1">
-                <p className="text-sm text-muted-foreground">Pendapatan Bersih</p>
+                <p className="text-body-sm text-muted-foreground">Pendapatan Bersih</p>
                 <p className={cn("text-lg font-bold", netIncome >= 0 ? 'text-primary' : 'text-destructive')}>
                     Rp{netIncome.toLocaleString('id-ID')}
                 </p>

@@ -188,7 +188,7 @@ export default function AssetsPage() {
       <div className="space-y-4 p-4">
         <Card>
             <CardHeader>
-                <CardTitle className="text-sm font-medium text-muted-foreground">Total Nilai Aset</CardTitle>
+                <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Nilai Aset</CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-3xl font-bold">Rp{totalValue.toLocaleString('id-ID')}</p>
@@ -206,7 +206,7 @@ export default function AssetsPage() {
                   </div>
                   <div>
                     <p className="font-semibold">{asset.name}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-body-sm text-muted-foreground">
                       Rp{asset.currentValue.toLocaleString('id-ID')}
                     </p>
                   </div>

@@ -211,7 +211,7 @@ export default function LiabilitiesPage() {
       <div className="space-y-4 p-4">
         <Card>
             <CardHeader>
-                <CardTitle className="text-sm font-medium text-muted-foreground">Total Sisa Utang</CardTitle>
+                <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Sisa Utang</CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-3xl font-bold">Rp{totalOutstanding.toLocaleString('id-ID')}</p>
@@ -232,7 +232,7 @@ export default function LiabilitiesPage() {
                     <p className="font-semibold">{liability.name}</p>
                     <div className="mt-2 space-y-1">
                         <Progress value={progress} className="h-2" />
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                             Rp{liability.paidAmount.toLocaleString('id-ID')} / {' '}
                             <span className="font-medium text-foreground">Rp{liability.totalAmount.toLocaleString('id-ID')}</span>
                         </p>

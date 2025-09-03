@@ -45,8 +45,8 @@ export function BillReminders() {
                       <Bell className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium">{bill.name}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-body-sm font-medium">{bill.name}</p>
+                    <p className="text-body-sm text-muted-foreground">
                       Rp{bill.amount.toLocaleString('id-ID')}
                     </p>
                   </div>

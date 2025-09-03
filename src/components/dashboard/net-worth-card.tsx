@@ -38,7 +38,7 @@ export function NetWorthCard() {
       </CardHeader>
       <CardContent>
         <div className="text-center mb-4">
-            <p className="text-sm text-muted-foreground">Total Kekayaan Bersih</p>
+            <p className="text-body-sm text-muted-foreground">Total Kekayaan Bersih</p>
             <p className="text-3xl font-bold text-primary">Rp{netWorth.toLocaleString('id-ID')}</p>
         </div>
         <Separator />

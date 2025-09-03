@@ -62,11 +62,11 @@ export function RecentTransactions({ limit }: { limit?: number }) {
                   <div className="flex items-center gap-3">
                     <CategoryIcon categoryName={transaction.category} />
                     <div className="flex-1">
-                      <p className="font-semibold text-sm truncate">{transaction.description}</p>
+                      <p className="text-body-sm font-semibold truncate">{transaction.description}</p>
                       <p className="text-xs text-muted-foreground">{format(new Date(transaction.date), 'dd MMM, HH:mm', { locale: id })}</p>
                     </div>
                      <div className={cn(
-                      'font-semibold text-sm flex items-center justify-end gap-1',
+                      'text-body-sm font-semibold flex items-center justify-end gap-1',
                       transaction.type === 'income' ? 'text-success' : 'text-foreground'
                   )}>
                       {transaction.type === 'income' ? 

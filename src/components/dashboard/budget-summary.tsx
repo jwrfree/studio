@@ -40,8 +40,8 @@ export function BudgetSummary() {
             return (
               <div key={budget.category}>
                 <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-sm">{budget.category}</span>
-                    <span className={cn("text-sm font-medium", isOverBudget ? 'text-destructive' : 'text-muted-foreground')}>
+                    <span className="text-body-sm font-medium">{budget.category}</span>
+                    <span className={cn("text-body-sm font-medium", isOverBudget ? 'text-destructive' : 'text-muted-foreground')}>
                         Rp{budget.spent.toLocaleString('id-ID')} / Rp{budget.limit.toLocaleString('id-ID')}
                     </span>
                 </div>

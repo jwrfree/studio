@@ -132,13 +132,13 @@ export default function TransactionsPage() {
                           <div className="flex items-center gap-3">
                             <CategoryIcon categoryName={transaction.category} />
                             <div className="flex-1">
-                              <p className="font-semibold text-sm">{transaction.description}</p>
-                              <p className="text-xs text-muted-foreground">
+                              <p className="text-body-sm font-semibold">{transaction.description}</p>
+                              <p className="text-caption text-muted-foreground">
                                 {format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}
                               </p>
                             </div>
                             <div className={cn(
-                                'font-semibold text-sm flex items-center justify-end gap-1',
+                                'text-body-sm font-semibold flex items-center justify-end gap-1',
                                 transaction.type === 'income' ? 'text-success' : 'text-foreground'
                             )}>
                               {transaction.type === 'income' ? (
@@ -158,8 +158,8 @@ export default function TransactionsPage() {
             </Card>
           ) : (
             <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-48">
-              <p className="font-semibold">Tidak Ada Transaksi</p>
-              <p className="text-sm">Tidak ada transaksi yang cocok dengan filter yang diterapkan.</p>
+              <p className="text-heading-3">Tidak Ada Transaksi</p>
+              <p className="text-body-sm">Tidak ada transaksi yang cocok dengan filter yang diterapkan.</p>
             </div>
           )}
       </div>
