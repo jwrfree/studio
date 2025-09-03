@@ -22,7 +22,6 @@ export default function LoginPage() {
     try {
       await login(email, password);
       // The redirect is handled by the root page/auth context automatically.
-      // We don't need to push the router here.
       toast({ title: 'Login Berhasil', description: 'Selamat datang kembali!' });
     } catch (err: any) {
        toast({
@@ -33,12 +32,10 @@ export default function LoginPage() {
     }
   };
 
-  const handleRegister = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleRegister = async () => {
      try {
       await register(email, password);
-      // We don't need to redirect here. The AuthProvider and root page.tsx
-      // will handle the state change and show the dashboard automatically.
+      // The redirect is handled by the root page/auth context automatically.
       toast({ title: 'Pendaftaran Berhasil', description: 'Selamat datang di Verde! Anda akan diarahkan secara otomatis.' });
     } catch (err: any) {
       toast({
@@ -61,7 +58,7 @@ export default function LoginPage() {
           <CardTitle className="text-heading-1">Selamat Datang di Verde</CardTitle>
           <CardDescription>Masuk atau buat akun untuk melanjutkan</CardDescription>
         </CardHeader>
-        <form>
+        <form onSubmit={handleLogin}>
             <CardContent className="space-y-4">
                 <div className="space-y-1">
                     <Label htmlFor="email">Alamat Email</Label>
@@ -94,10 +91,10 @@ export default function LoginPage() {
                  {error && <p className="text-sm text-destructive">{error}</p>}
             </CardContent>
             <CardFooter className="flex flex-col gap-2">
-                <Button onClick={handleLogin} className="w-full" disabled={loading}>
+                <Button type="submit" className="w-full" disabled={loading}>
                     {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Masuk'}
                 </Button>
-                 <Button onClick={handleRegister} variant="outline" className="w-full" disabled={loading}>
+                 <Button type="button" onClick={handleRegister} variant="outline" className="w-full" disabled={loading}>
                     {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Buat Akun Baru'}
                 </Button>
             </CardFooter>
