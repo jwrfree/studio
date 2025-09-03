@@ -4,14 +4,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Home, ArrowRightLeft, PlusCircle, BarChart, Settings, Wallet, Landmark, ShieldAlert } from 'lucide-react';
+import { Home, ArrowRightLeft, PlusCircle, LayoutGrid } from 'lucide-react';
 
 const mainNavItems = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/transactions', label: 'Transaksi', icon: ArrowRightLeft },
   { href: '/add', label: 'Tambah', icon: PlusCircle },
-  { href: '/reports', label: 'Laporan', icon: BarChart },
-  { href: '/wallets', label: 'Dompet', icon: Wallet },
+  { href: '/more', label: 'Lainnya', icon: LayoutGrid },
 ];
 
 export function BottomNavbar() {
@@ -20,7 +19,7 @@ export function BottomNavbar() {
   return (
     <div className="fixed bottom-0 left-0 z-50 w-full bg-card/95 backdrop-blur-sm"
          style={{ paddingBottom: 'env(safe-area-inset-bottom)'}}>
-      <div className="grid h-16 max-w-lg grid-cols-5 mx-auto">
+      <div className="grid h-16 max-w-lg grid-cols-4 mx-auto">
         {mainNavItems.map((item) => {
           const isActive = (pathname === '/' && item.href === '/') || (item.href !== '/' && pathname.startsWith(item.href));
           return (
