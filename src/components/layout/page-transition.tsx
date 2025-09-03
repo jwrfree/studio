@@ -22,7 +22,7 @@ const PageTransition = ({ children }: { children: ReactNode }) => {
         initial="hidden"
         animate="enter"
         exit="exit"
-        transition={{ type: 'linear', duration: 0.15 }}
+        transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
       >
         {children}
       </motion.div>
