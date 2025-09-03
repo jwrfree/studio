@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Moon, Sun, ArrowLeft, Upload, Download, Trash2, TestTube2, ChevronRight } from 'lucide-react';
+import { Moon, Sun, ArrowLeft, Upload, Download, Trash2, TestTube2, ChevronRight, LogOut } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -23,16 +23,23 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { data, getInitialData } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/context/auth-context';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
     const router = useRouter();
     const { toast } = useToast();
+    const { logout, currentUser } = useAuth();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
     }, []);
+
+    const handleLogout = async () => {
+        await logout();
+        router.push('/login');
+    };
 
     const handleLoadDemoData = () => {
         const demoData = getInitialData();
@@ -44,7 +51,8 @@ export default function SettingsPage() {
         data.liabilities = demoData.liabilities;
         data.goals = demoData.goals;
         toast({ title: 'Data Demo Dimuat', description: 'Data contoh telah dimuat ulang di aplikasi.' });
-        router.refresh();
+        // Instead of router.refresh(), we might need a more robust state update in a real app
+        window.location.reload(); 
     };
 
     const handleDeleteAllData = () => {
@@ -56,7 +64,8 @@ export default function SettingsPage() {
         data.liabilities = [];
         data.goals = [];
         toast({ title: 'Data Dihapus', description: 'Semua data Anda telah berhasil dihapus.' });
-        router.refresh();
+        // Instead of router.refresh(), we might need a more robust state update in a real app
+        window.location.reload();
     };
     
     const handleExportData = () => {
@@ -119,6 +128,20 @@ export default function SettingsPage() {
         <h1 className="text-heading-2">Pengaturan</h1>
       </header>
       <div className="p-4 space-y-4">
+         {currentUser && (
+            <Card>
+                <CardHeader>
+                    <CardTitle>Akun</CardTitle>
+                    <CardDescription>Anda sedang masuk sebagai {currentUser.email}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                     <Button variant="outline" className="w-full" onClick={handleLogout}>
+                        <LogOut className="mr-2 h-4 w-4" />
+                        Keluar
+                    </Button>
+                </CardContent>
+            </Card>
+         )}
         <Card>
           <CardHeader>
             <CardTitle>Tampilan</CardTitle>
