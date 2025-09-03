@@ -44,7 +44,7 @@ export function BillReminders() {
             {upcomingBills.map((bill: Bill) => (
               <div key={bill.id} className="flex items-center justify-between p-2 -m-2 rounded-lg transition-colors hover:bg-muted/50">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                       <Bell className="h-5 w-5 text-primary" />
                   </div>
                   <div>

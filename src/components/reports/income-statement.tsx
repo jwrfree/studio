@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { transactions } from '@/lib/data';
 import { TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 export function IncomeStatement() {
   const { income, expenses, netIncome } = useMemo(() => {
@@ -65,7 +66,7 @@ export function IncomeStatement() {
             </div>
             <div className="flex-1">
                 <p className="text-sm text-muted-foreground">Pendapatan Bersih</p>
-                <p className={`text-lg font-bold ${netIncome >= 0 ? 'text-primary' : 'text-destructive'}`}>
+                <p className={cn("text-lg font-bold", netIncome >= 0 ? 'text-primary' : 'text-destructive')}>
                     Rp{netIncome.toLocaleString('id-ID')}
                 </p>
             </div>
