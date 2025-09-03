@@ -155,5 +155,3 @@ export function useBiometricAuth() {
 
   return { loading, registerBiometrics, signInWithBiometrics };
 }
-
-    

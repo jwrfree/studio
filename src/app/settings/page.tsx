@@ -192,7 +192,7 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        {isPasskeySupported && currentUser && (
+        {/* {isPasskeySupported && currentUser && (
             <Card>
                 <CardHeader>
                     <CardTitle>Keamanan</CardTitle>
@@ -209,7 +209,7 @@ export default function SettingsPage() {
                     </Button>
                 </CardContent>
             </Card>
-        )}
+        )} */}
 
         <Card>
             <CardHeader>
