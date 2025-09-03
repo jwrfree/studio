@@ -4,7 +4,7 @@
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -65,12 +65,23 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
   });
   
   const [formattedAmount, setFormattedAmount] = useState('');
+  
+  const transactionType = form.watch('type');
+
+  const availableCategories = useMemo(() => {
+    return Object.values(categories).filter(cat => cat.type === transactionType);
+  }, [transactionType]);
 
   useEffect(() => {
       const initialValues = getInitialFormValues(transaction);
       form.reset(initialValues);
       setFormattedAmount(formatCurrency(initialValues.amount));
   }, [transaction, form]);
+  
+  // Effect to reset category if type changes
+  useEffect(() => {
+    form.setValue('category', '');
+  }, [transactionType, form.setValue]);
 
 
   function handleFormSubmit(data: TransactionFormValues) {
@@ -145,7 +156,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                                     <SelectValue placeholder="Pilih Kategori" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                {Object.values(categories).map((cat) => (
+                                {availableCategories.map((cat) => (
                                     <SelectItem key={cat.name} value={cat.name}>
                                     {cat.name}
                                     </SelectItem>

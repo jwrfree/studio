@@ -21,18 +21,18 @@ import {
 import type { Transaction, Category, Budget, Wallet, Bill, Asset, Liability, WalletType, Goal } from './types';
 
 export const categories: { [key: string]: Category } = {
-  salary: { name: 'Gaji', icon: Briefcase, color: 'text-category-green', bgColor: 'bg-category-bg-green' },
-  freelance: { name: 'Freelance', icon: Laptop, color: 'text-category-blue', bgColor: 'bg-category-bg-blue' },
-  investments: { name: 'Investasi', icon: TrendingUp, color: 'text-category-purple', bgColor: 'bg-category-bg-purple' },
-  'food-drink': { name: 'Makanan & Minuman', icon: UtensilsCrossed, color: 'text-category-orange', bgColor: 'bg-category-bg-orange' },
-  shopping: { name: 'Belanja', icon: ShoppingBag, color: 'text-category-pink', bgColor: 'bg-category-bg-pink' },
-  housing: { name: 'Tempat Tinggal', icon: Home, color: 'text-category-indigo', bgColor: 'bg-category-bg-indigo' },
-  transport: { name: 'Transportasi', icon: Car, color: 'text-category-yellow', bgColor: 'bg-category-bg-yellow' },
-  bills: { name: 'Tagihan', icon: Receipt, color: 'text-category-red', bgColor: 'bg-category-bg-red' },
-  entertainment: { name: 'Hiburan', icon: Ticket, color: 'text-category-cyan', bgColor: 'bg-category-bg-cyan' },
-  gifts: { name: 'Hadiah', icon: Gift, color: 'text-category-rose', bgColor: 'bg-category-bg-rose' },
-  health: { name: 'Kesehatan', icon: Heart, color: 'text-category-red', bgColor: 'bg-category-bg-red' },
-  education: { name: 'Pendidikan', icon: BookOpen, color: 'text-category-teal', bgColor: 'bg-category-bg-teal' },
+  salary: { name: 'Gaji', icon: Briefcase, color: 'text-category-green', bgColor: 'bg-category-bg-green', type: 'income' },
+  freelance: { name: 'Freelance', icon: Laptop, color: 'text-category-blue', bgColor: 'bg-category-bg-blue', type: 'income' },
+  investments: { name: 'Investasi', icon: TrendingUp, color: 'text-category-purple', bgColor: 'bg-category-bg-purple', type: 'income' },
+  'food-drink': { name: 'Makanan & Minuman', icon: UtensilsCrossed, color: 'text-category-orange', bgColor: 'bg-category-bg-orange', type: 'expense' },
+  shopping: { name: 'Belanja', icon: ShoppingBag, color: 'text-category-pink', bgColor: 'bg-category-bg-pink', type: 'expense' },
+  housing: { name: 'Tempat Tinggal', icon: Home, color: 'text-category-indigo', bgColor: 'bg-category-bg-indigo', type: 'expense' },
+  transport: { name: 'Transportasi', icon: Car, color: 'text-category-yellow', bgColor: 'bg-category-bg-yellow', type: 'expense' },
+  bills: { name: 'Tagihan', icon: Receipt, color: 'text-category-red', bgColor: 'bg-category-bg-red', type: 'expense' },
+  entertainment: { name: 'Hiburan', icon: Ticket, color: 'text-category-cyan', bgColor: 'bg-category-bg-cyan', type: 'expense' },
+  gifts: { name: 'Hadiah', icon: Gift, color: 'text-category-rose', bgColor: 'bg-category-bg-rose', type: 'expense' },
+  health: { name: 'Kesehatan', icon: Heart, color: 'text-category-red', bgColor: 'bg-category-bg-red', type: 'expense' },
+  education: { name: 'Pendidikan', icon: BookOpen, color: 'text-category-teal', bgColor: 'bg-category-bg-teal', type: 'expense' },
 };
 
 

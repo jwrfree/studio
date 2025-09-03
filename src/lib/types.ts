@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 import { z } from 'zod';
 import type { Timestamp } from 'firebase/firestore';
@@ -19,6 +20,7 @@ export type Category = {
   icon: LucideIcon;
   color: string;
   bgColor: string;
+  type: 'income' | 'expense';
 };
 
 export type Budget = {
