@@ -25,7 +25,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased">
+      <body className="antialiased">
         <SidebarProvider>
           <div className="flex min-h-screen w-full bg-background dark:bg-muted/40">
             <AppSidebar />
