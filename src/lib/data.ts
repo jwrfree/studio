@@ -23,16 +23,18 @@ export const categories: { [key: string]: Category } = {
   entertainment: { name: 'Hiburan', icon: Ticket, color: 'text-cyan-600', bgColor: 'bg-cyan-100 dark:bg-cyan-900/50' },
 };
 
+export type WalletType = 'bank' | 'credit-card' | 'cash' | 'investment';
+
 // Use static date strings to prevent hydration errors
 export let transactions: Transaction[] = [
   { id: '1', date: new Date('2024-07-29T10:00:00'), amount: 5000000, category: 'Gaji', type: 'income', description: 'Gaji Bulanan', wallet: 'Rekening Bank Utama' },
   { id: '2', date: new Date('2024-07-28T11:30:00'), amount: 155600, category: 'Makanan & Minuman', type: 'expense', description: 'Belanja Bulanan Supermarket', wallet: 'Kartu Kredit' },
   { id: '3', date: new Date('2024-07-28T19:00:00'), amount: 820000, category: 'Belanja', type: 'expense', description: 'Sepatu Lari Baru', wallet: 'Kartu Kredit' },
   { id: '4', date: new Date('2024-07-27T12:00:00'), amount: 2750000, category: 'Tempat Tinggal', type: 'expense', description: 'Sewa Apartemen Bulan Ini', wallet: 'Rekening Bank Utama' },
-  { id: '5', date: new Date('2024-07-26T08:00:00'), amount: 250000, category: 'Transportasi', type: 'expense', description: 'Bensin Mobil', wallet: 'Kartu Debit' },
+  { id: '5', date: new Date('2024-07-26T08:00:00'), amount: 250000, category: 'Transportasi', type: 'expense', description: 'Bensin Mobil', wallet: 'Rekening Bank Utama' },
   { id: '6', date: new Date('2024-07-25T14:00:00'), amount: 1500000, category: 'Freelance', type: 'income', description: 'Proyek Desain Web Klien A', wallet: 'Rekening Bank Utama' },
   { id: '7', date: new Date('2024-07-24T09:00:00'), amount: 480000, category: 'Tagihan', type: 'expense', description: 'Tagihan Listrik & Air', wallet: 'Rekening Bank Utama' },
-  { id: '8', date: new Date('2024-07-23T20:00:00'), amount: 150000, category: 'Hiburan', type: 'expense', description: 'Tiket Nonton Bioskop', wallet: 'Kartu Debit' },
+  { id: '8', date: new Date('2024-07-23T20:00:00'), amount: 150000, category: 'Hiburan', type: 'expense', description: 'Tiket Nonton Bioskop', wallet: 'Rekening Bank Utama' },
   { id: '9', date: new Date('2024-07-22T16:00:00'), amount: 65000, category: 'Makanan & Minuman', type: 'expense', description: 'Kopi dengan teman', wallet: 'Tunai' },
   { id: '10', date: new Date('2024-07-20T10:00:00'), amount: 750000, category: 'Investasi', type: 'income', description: 'Dividen Saham BBCA', wallet: 'Akun Investasi' },
   { id: '11', date: new Date('2024-07-18T13:45:00'), amount: 950000, category: 'Belanja', type: 'expense', description: 'Jaket Tahan Air', wallet: 'Kartu Kredit' },
@@ -48,11 +50,11 @@ export const budgets: Budget[] = [
 ];
 
 export let wallets: Wallet[] = [
-  { id: '1', name: 'Rekening Bank Utama', balance: 10580000 },
-  { id: '2', name: 'Kartu Kredit', balance: -2500000 },
-  { id: '3', name: 'Kartu Debit', balance: 3200000 },
-  { id: '4', name: 'Tunai', balance: 500000 },
-  { id: '5', name: 'Akun Investasi', balance: 25000000 },
+  { id: '1', name: 'Rekening Bank Utama', balance: 10580000, type: 'bank' },
+  { id: '2', name: 'Kartu Kredit', balance: -2500000, type: 'credit-card' },
+  { id: '3', name: 'Dompet Digital', balance: 3200000, type: 'bank' },
+  { id: '4', name: 'Uang Tunai', balance: 500000, type: 'cash' },
+  { id: '5', name: 'Akun Investasi', balance: 25000000, type: 'investment' },
 ];
 
 export const bills: Bill[] = [

@@ -24,10 +24,13 @@ export type Budget = {
   spent: number;
 };
 
+export type WalletType = 'bank' | 'credit-card' | 'cash' | 'investment';
+
 export type Wallet = {
   id: string;
   name: string;
   balance: number;
+  type: WalletType;
 };
 
 export type Bill = {
