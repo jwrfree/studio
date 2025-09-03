@@ -32,6 +32,12 @@ const AppContent = ({ children }: { children: React.ReactNode }) => {
     return (
         <AddTransactionDrawer>
           <div className="relative flex h-dvh w-screen flex-col bg-background">
+             {/* Abstract background shapes */}
+            <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+                <div className="absolute left-[20%] top-[-20%] h-[40rem] w-[40rem] rounded-full bg-gradient-to-br from-primary/20 to-chart-2/20 blur-3xl" />
+                <div className="absolute right-[-10%] top-[40%] h-[30rem] w-[30rem] rounded-full bg-gradient-to-tr from-primary/10 to-chart-3/10 blur-3xl" />
+            </div>
+
             <div className="mx-auto flex h-full w-full max-w-lg flex-col">
                 <MainHeader />
                 <main className="flex-1 overflow-y-auto pb-28 pt-16">
