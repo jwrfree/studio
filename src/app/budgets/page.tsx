@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/drawer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/componentsui/label';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -254,3 +254,5 @@ export default function BudgetsPage() {
     </>
   );
 }
+
+    
