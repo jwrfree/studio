@@ -37,7 +37,8 @@ export function StatsCards() {
             }
         });
 
-        // Simple net worth calculation for demonstration
+        // Simple net worth calculation for demonstration (Assets - Liabilities)
+        // In our mock data, credit card has a negative balance, acting as a liability.
         const netWorth = totalWalletBalance;
 
         return { netWorth, income, expenses };
