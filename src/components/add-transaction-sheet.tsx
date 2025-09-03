@@ -38,12 +38,12 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
 const transactionFormSchema = z.object({
-  amount: z.coerce.number().positive('Amount must be positive'),
-  category: z.string().min(1, 'Category is required'),
+  amount: z.coerce.number().positive('Jumlah harus positif'),
+  category: z.string().min(1, 'Kategori harus diisi'),
   type: z.enum(['income', 'expense']),
-  wallet: z.string().min(1, 'Wallet is required'),
+  wallet: z.string().min(1, 'Dompet harus diisi'),
   date: z.date(),
-  description: z.string().min(1, 'Description is required.'),
+  description: z.string().min(1, 'Deskripsi harus diisi.'),
 });
 
 type TransactionFormValues = z.infer<typeof transactionFormSchema>;
@@ -73,8 +73,8 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
     });
     
     toast({
-      title: 'Transaction Added',
-      description: `Successfully added ${data.type} of $${data.amount.toFixed(2)}.`,
+      title: 'Transaksi Ditambahkan',
+      description: `Berhasil menambahkan ${data.type === 'income' ? 'pemasukan' : 'pengeluaran'} sebesar Rp${data.amount.toLocaleString('id-ID')}.`,
     });
     onOpenChange(false);
     form.reset({
@@ -93,9 +93,9 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="overflow-y-auto">
         <SheetHeader>
-          <SheetTitle>Add New Transaction</SheetTitle>
+          <SheetTitle>Tambah Transaksi Baru</SheetTitle>
           <SheetDescription>
-            Fill in the details below to record a new financial transaction.
+            Isi detail di bawah ini untuk mencatat transaksi keuangan baru.
           </SheetDescription>
         </SheetHeader>
         <Form {...form}>
@@ -105,9 +105,9 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
               name="amount"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Amount</FormLabel>
+                  <FormLabel>Jumlah</FormLabel>
                   <FormControl>
-                    <Input type="number" placeholder="0.00" {...field} />
+                    <Input type="number" placeholder="0" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -118,16 +118,16 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Type</FormLabel>
+                  <FormLabel>Tipe</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select transaction type" />
+                        <SelectValue placeholder="Pilih tipe transaksi" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="income">Income</SelectItem>
-                      <SelectItem value="expense">Expense</SelectItem>
+                      <SelectItem value="income">Pemasukan</SelectItem>
+                      <SelectItem value="expense">Pengeluaran</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -139,11 +139,11 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
               name="category"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Category</FormLabel>
+                  <FormLabel>Kategori</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a category" />
+                        <SelectValue placeholder="Pilih kategori" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -163,11 +163,11 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
               name="wallet"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Wallet</FormLabel>
+                  <FormLabel>Dompet</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a wallet" />
+                        <SelectValue placeholder="Pilih dompet" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -187,7 +187,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
               name="date"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Transaction Date</FormLabel>
+                  <FormLabel>Tanggal Transaksi</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -201,7 +201,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
                           {field.value ? (
                             format(field.value, 'PPP')
                           ) : (
-                            <span>Pick a date</span>
+                            <span>Pilih tanggal</span>
                           )}
                           <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                         </Button>
@@ -228,16 +228,16 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>Deskripsi</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="e.g. Dinner with colleagues" {...field} />
+                    <Textarea placeholder="cth. Makan malam dengan rekan kerja" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
             <Button type="submit" className="w-full">
-              Add Transaction
+              Tambah Transaksi
             </Button>
           </form>
         </Form>

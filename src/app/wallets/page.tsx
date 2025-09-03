@@ -3,13 +3,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 export default function WalletsPage() {
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Wallets</h1>
+      <h1 className="text-2xl font-semibold">Dompet</h1>
       <Card>
         <CardHeader>
-          <CardTitle>Coming Soon</CardTitle>
+          <CardTitle>Segera Hadir</CardTitle>
         </CardHeader>
         <CardContent>
-          <p>This page is under construction.</p>
+          <p>Halaman ini sedang dalam pengembangan.</p>
         </CardContent>
       </Card>
     </div>

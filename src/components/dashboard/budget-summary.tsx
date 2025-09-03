@@ -10,8 +10,8 @@ export function BudgetSummary() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Budget Summary</CardTitle>
-        <CardDescription>Your spending against your monthly goals.</CardDescription>
+        <CardTitle>Ringkasan Anggaran</CardTitle>
+        <CardDescription>Pengeluaran Anda terhadap target bulanan.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-6">
@@ -36,12 +36,12 @@ export function BudgetSummary() {
                     <span className="font-medium">{budget.category}</span>
                   </div>
                   <span className={cn("text-sm font-semibold", isOverBudget ? 'text-destructive' : 'text-muted-foreground')}>
-                    ${budget.spent} / ${budget.limit}
+                    Rp{budget.spent.toLocaleString('id-ID')} / Rp{budget.limit.toLocaleString('id-ID')}
                   </span>
                 </div>
                 <Progress value={Math.min(percentage, 100)} className={cn(isOverBudget && '[&>div]:bg-destructive')} />
                 {isOverBudget && (
-                  <p className="text-xs text-destructive mt-1">You've exceeded your budget!</p>
+                  <p className="text-xs text-destructive mt-1">Anda telah melebihi anggaran!</p>
                 )}
               </div>
             );

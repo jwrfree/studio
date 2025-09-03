@@ -16,11 +16,10 @@ import {
   ChartTooltipContent,
   ChartLegend,
   ChartLegendContent,
-  ChartConfig,
 } from '@/components/ui/chart';
 import { transactions, categories } from '@/lib/data';
 
-const chartConfig = {} as ChartConfig;
+const chartConfig = {} as { [key: string]: { label: string; color: string; icon: React.ElementType }};
 Object.values(categories).forEach((category, index) => {
     chartConfig[category.name] = {
         label: category.name,
@@ -50,8 +49,8 @@ export function ExpenseChart() {
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
-        <CardTitle>Expense Breakdown</CardTitle>
-        <CardDescription>Your spending by category this month</CardDescription>
+        <CardTitle>Rincian Pengeluaran</CardTitle>
+        <CardDescription>Pengeluaran Anda berdasarkan kategori bulan ini</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -61,7 +60,7 @@ export function ExpenseChart() {
           <PieChart>
              <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent hideLabel />}
+              content={<ChartTooltipContent hideLabel formatter={(value, name, props) => [ `Rp${Number(value).toLocaleString('id-ID')}`, name ]} />}
             />
             <Pie
               data={expenseData}
@@ -71,7 +70,7 @@ export function ExpenseChart() {
               strokeWidth={5}
             >
                {expenseData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.fill} />
+                    <Cell key={`cell-${index}`} fill={chartConfig[entry.name]?.color} />
                 ))}
             </Pie>
             <ChartLegend content={<ChartLegendContent nameKey="name" />} />

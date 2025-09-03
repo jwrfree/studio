@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { transactions, categories, Category } from '@/lib/data';
 import {
   Table,
@@ -13,6 +14,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import { TransactionFilters } from './transaction-filters';
+import type { DateRange } from "react-day-picker"
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -27,30 +30,51 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
 }
 
 export function RecentTransactions({ limit }: { limit?: number }) {
+  const [typeFilter, setTypeFilter] = useState<string>('all');
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [dateFilter, setDateFilter] = useState<DateRange | undefined>(undefined);
+
   const sortedTransactions = transactions
     .sort((a, b) => b.date.getTime() - a.date.getTime());
   
-  const transactionsToShow = limit ? sortedTransactions.slice(0, limit) : sortedTransactions;
+  const filteredTransactions = sortedTransactions.filter(transaction => {
+    const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
+    const categoryMatch = categoryFilter === 'all' || transaction.category === categoryFilter;
+    const dateMatch = !dateFilter || (
+      (!dateFilter.from || transaction.date >= dateFilter.from) &&
+      (!dateFilter.to || transaction.date <= dateFilter.to)
+    );
+    return typeMatch && categoryMatch && dateMatch;
+  });
+  
+  const transactionsToShow = limit ? filteredTransactions.slice(0, limit) : filteredTransactions;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{limit ? 'Recent Transactions' : 'All Transactions'}</CardTitle>
+        <CardTitle>{limit ? 'Transaksi Terkini' : 'Semua Transaksi'}</CardTitle>
         <CardDescription>
-          {limit ? 'Your last 5 financial activities.' : 'A complete record of your financial activities.'}
+          {limit ? '5 aktivitas keuangan terakhir Anda.' : 'Catatan lengkap aktivitas keuangan Anda.'}
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {!limit && (
+            <TransactionFilters 
+                onTypeChange={setTypeFilter}
+                onCategoryChange={setCategoryFilter}
+                onDateChange={setDateFilter}
+            />
+        )}
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Description</TableHead>
-              <TableHead className="hidden sm:table-cell">Date</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
+              <TableHead>Deskripsi</TableHead>
+              <TableHead className="hidden sm:table-cell">Tanggal</TableHead>
+              <TableHead className="text-right">Jumlah</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {transactionsToShow.map((transaction) => (
+            {transactionsToShow.length > 0 ? transactionsToShow.map((transaction) => (
               <TableRow key={transaction.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
@@ -71,11 +95,17 @@ export function RecentTransactions({ limit }: { limit?: number }) {
                         <ArrowUpRight className="h-4 w-4" /> : 
                         <ArrowDownLeft className="h-4 w-4" />
                       }
-                      <span>${transaction.amount.toFixed(2)}</span>
+                      <span>Rp{transaction.amount.toLocaleString('id-ID')}</span>
                   </div>
                 </TableCell>
               </TableRow>
-            ))}
+            )) : (
+              <TableRow>
+                <TableCell colSpan={3} className="text-center h-24">
+                  Tidak ada transaksi yang cocok.
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </CardContent>

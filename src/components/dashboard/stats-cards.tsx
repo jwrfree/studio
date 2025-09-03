@@ -38,16 +38,16 @@ export function StatsCards() {
         });
 
         // Simple net worth calculation for demonstration
-        const netWorth = totalWalletBalance + income - expenses;
+        const netWorth = totalWalletBalance;
 
         return { netWorth, income, expenses };
     }, []);
 
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <StatCard title="Net Worth" value={`$${netWorth.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={Wallet} />
-        <StatCard title="Monthly Income" value={`$${income.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={TrendingUp} />
-        <StatCard title="Monthly Expenses" value={`$${expenses.toLocaleString('en-US', {minimumFractionDigits: 2})}`} icon={TrendingDown} />
+        <StatCard title="Kekayaan Bersih" value={`Rp${netWorth.toLocaleString('id-ID')}`} icon={Wallet} />
+        <StatCard title="Pemasukan Bulanan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} />
+        <StatCard title="Pengeluaran Bulanan" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} />
     </div>
   );
 }

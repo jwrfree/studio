@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Bell, CheckCircle2 } from 'lucide-react';
 import { format, differenceInDays } from 'date-fns';
+import { id } from 'date-fns/locale';
 
 const DueDateBadge = ({ dueDate }: { dueDate: Date }) => {
     const today = new Date();
@@ -13,15 +14,15 @@ const DueDateBadge = ({ dueDate }: { dueDate: Date }) => {
     const daysUntilDue = differenceInDays(dueDate, today);
 
     if (daysUntilDue < 0) {
-        return <Badge variant="destructive">Overdue by {-daysUntilDue} days</Badge>;
+        return <Badge variant="destructive">Terlambat {-daysUntilDue} hari</Badge>;
     }
     if (daysUntilDue === 0) {
-        return <Badge variant="destructive">Due Today</Badge>;
+        return <Badge variant="destructive">Jatuh Tempo Hari Ini</Badge>;
     }
     if (daysUntilDue <= 3) {
-        return <Badge variant="secondary" className="bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300">Due in {daysUntilDue} days</Badge>;
+        return <Badge variant="secondary" className="bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300">Jatuh tempo dalam {daysUntilDue} hari</Badge>;
     }
-    return <Badge variant="outline">Due in {daysUntilDue} days</Badge>;
+    return <Badge variant="outline">Jatuh tempo dalam {daysUntilDue} hari</Badge>;
 }
 
 export function BillReminders() {
@@ -31,8 +32,8 @@ export function BillReminders() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Bill Reminders</CardTitle>
-          <CardDescription>Upcoming payments you need to make.</CardDescription>
+          <CardTitle>Pengingat Tagihan</CardTitle>
+          <CardDescription>Pembayaran mendatang yang perlu Anda lakukan.</CardDescription>
         </div>
          <Button variant="ghost" size="icon">
           <Bell className="h-5 w-5 text-primary" />
@@ -52,13 +53,13 @@ export function BillReminders() {
                 <div>
                   <p className="font-medium">{bill.name}</p>
                   <p className="text-sm text-muted-foreground">
-                    Due on {format(bill.dueDate, 'MMM dd, yyyy')}
+                    Jatuh tempo pada {format(bill.dueDate, 'dd MMM yyyy', { locale: id })}
                   </p>
                 </div>
               </div>
               <div className="text-right">
-                <p className="font-semibold text-lg">${bill.amount.toFixed(2)}</p>
-                {bill.isPaid ? <Badge variant="outline" className="border-green-500 text-green-600 dark:text-green-400">Paid</Badge> : <DueDateBadge dueDate={bill.dueDate} />}
+                <p className="font-semibold text-lg">Rp{bill.amount.toLocaleString('id-ID')}</p>
+                {bill.isPaid ? <Badge variant="outline" className="border-green-500 text-green-600 dark:text-green-400">Lunas</Badge> : <DueDateBadge dueDate={bill.dueDate} />}
               </div>
             </div>
           ))}
