@@ -1,3 +1,4 @@
+
 import type {NextConfig} from 'next';
 
 const withPWA = require('next-pwa')({
@@ -34,4 +35,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPWA(nextConfig);
+// Disable PWA when using Turbopack, as it's not yet fully compatible.
+const isTurbopack = !!process.env.TURBOPACK;
+
+export default isTurbopack ? nextConfig : withPWA(nextConfig);
