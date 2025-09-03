@@ -10,7 +10,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
@@ -27,16 +26,19 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   )
 }
 
-export function RecentTransactions() {
-  const recentTransactions = transactions
-    .sort((a, b) => b.date.getTime() - a.date.getTime())
-    .slice(0, 5);
+export function RecentTransactions({ limit }: { limit?: number }) {
+  const sortedTransactions = transactions
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
+  
+  const transactionsToShow = limit ? sortedTransactions.slice(0, limit) : sortedTransactions;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Transactions</CardTitle>
-        <CardDescription>Your last 5 financial activities.</CardDescription>
+        <CardTitle>{limit ? 'Recent Transactions' : 'All Transactions'}</CardTitle>
+        <CardDescription>
+          {limit ? 'Your last 5 financial activities.' : 'A complete record of your financial activities.'}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
@@ -48,7 +50,7 @@ export function RecentTransactions() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {recentTransactions.map((transaction) => (
+            {transactionsToShow.map((transaction) => (
               <TableRow key={transaction.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
@@ -61,13 +63,16 @@ export function RecentTransactions() {
                 </TableCell>
                 <TableCell className="hidden sm:table-cell">{format(transaction.date, 'MMM dd, yyyy')}</TableCell>
                 <TableCell className="text-right">
-                  <span className={cn(
-                      'font-semibold',
+                  <div className={cn(
+                      'font-semibold flex items-center justify-end gap-1',
                       transaction.type === 'income' ? 'text-green-600 dark:text-green-400' : 'text-foreground'
                   )}>
-                      {transaction.type === 'income' ? '+' : '-'}
-                      ${transaction.amount.toFixed(2)}
-                  </span>
+                      {transaction.type === 'income' ? 
+                        <ArrowUpRight className="h-4 w-4" /> : 
+                        <ArrowDownLeft className="h-4 w-4" />
+                      }
+                      <span>${transaction.amount.toFixed(2)}</span>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
