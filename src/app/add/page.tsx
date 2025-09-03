@@ -1,11 +1,13 @@
 
 'use client';
 
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { transactions, Transaction } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft } from 'lucide-react';
 
 export default function AddTransactionPage() {
     const { toast } = useToast();
@@ -19,14 +21,19 @@ export default function AddTransactionPage() {
           description: `Transaksi baru telah ditambahkan.`,
         });
         
-        router.push('/');
+        router.push('/transactions');
       }
 
     return (
         <div className="flex flex-col gap-6">
-            <header>
-                <h1 className="text-2xl font-bold tracking-tight">Tambah Transaksi</h1>
-                <p className="text-muted-foreground">Catat pemasukan atau pengeluaran baru.</p>
+            <header className="flex items-center gap-4">
+                 <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                    <ArrowLeft />
+                </Button>
+                <div>
+                    <h1 className="text-2xl font-bold tracking-tight">Tambah Transaksi</h1>
+                    <p className="text-muted-foreground">Catat pemasukan atau pengeluaran baru.</p>
+                </div>
             </header>
             <Card>
                 <CardContent className="pt-6">

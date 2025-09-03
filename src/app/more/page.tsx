@@ -1,11 +1,10 @@
 
 import { Card, CardContent } from '@/components/ui/card';
-import { ChevronRight, BarChart, PiggyBank, Landmark, ShieldAlert, Wallet, Settings } from 'lucide-react';
+import { ChevronRight, BarChart, Landmark, ShieldAlert, Wallet, Settings } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
     { href: '/reports', label: 'Laporan', icon: BarChart },
-    { href: '/budgets', label: 'Anggaran', icon: PiggyBank },
     { href: '/assets', label: 'Aset', icon: Landmark },
     { href: '/liabilities', label: 'Liabilitas', icon: ShieldAlert },
     { href: '/wallets', label: 'Dompet', icon: Wallet },

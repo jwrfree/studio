@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -36,10 +36,11 @@ import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp, Trash2, Pencil } from 'lucide-react';
+import { ArrowDown, ArrowUp, Trash2, Pencil, Plus } from 'lucide-react';
 import { TransactionFilters } from '@/components/dashboard/transaction-filters';
 import type { DateRange } from "react-day-picker"
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -103,9 +104,16 @@ export default function TransactionsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-        <header>
-            <h1 className="text-2xl font-bold tracking-tight">Semua Transaksi</h1>
-            <p className="text-muted-foreground">Lihat dan kelola semua catatan keuangan Anda.</p>
+        <header className="flex items-center justify-between">
+            <div>
+                <h1 className="text-2xl font-bold tracking-tight">Semua Transaksi</h1>
+                <p className="text-muted-foreground">Lihat dan kelola semua catatan keuangan Anda.</p>
+            </div>
+             <Button asChild size="icon">
+                <Link href="/add">
+                    <Plus />
+                </Link>
+            </Button>
         </header>
         <Card>
         <CardContent className="pt-6">
