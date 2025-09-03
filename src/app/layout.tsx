@@ -58,6 +58,8 @@ export default function RootLayout({
         <title>Verde 2.0</title>
         <meta name="description" content="Your personal finance companion, redesigned." />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#FFFFFF" />
       </head>
       <body className="antialiased font-sans">
         <ThemeProvider
