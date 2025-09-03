@@ -39,6 +39,7 @@ import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
 import { useTransactions } from '@/context/transaction-context';
 import { Timestamp } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -57,6 +58,23 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
     </div>
   )
 }
+
+const TransactionRowSkeleton = () => (
+    <TableRow>
+        <TableCell className="p-3">
+            <div className="flex items-center gap-3">
+                <Skeleton className="h-10 w-10 rounded-lg" />
+                <div className="flex-1 space-y-2">
+                    <Skeleton className="h-4 w-3/4" />
+                    <Skeleton className="h-3 w-1/2" />
+                </div>
+                <Skeleton className="h-5 w-20" />
+            </div>
+        </TableCell>
+        <TableCell className="p-0 pr-3 w-20"></TableCell>
+    </TableRow>
+);
+
 
 export default function TransactionsPage() {
   const { transactions, updateTransaction, deleteTransaction, loading } = useTransactions();
@@ -99,7 +117,7 @@ export default function TransactionsPage() {
     return transactions
     .filter(transaction => {
       const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
-      const categoryMatch = categoryFilter === 'all' || transaction.category === categoryFilter;
+      const categoryMatch = categoryFilter === 'all' || transaction.category === categoryMatch;
       const dateMatch = !dateFilter || (
         (!dateFilter.from || getDate(transaction.date) >= dateFilter.from) &&
         (!dateFilter.to || getDate(transaction.date) <= dateFilter.to)
@@ -118,9 +136,15 @@ export default function TransactionsPage() {
     <>
       <div className="px-4">
           {loading ? (
-             <div className="flex items-center justify-center h-48">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-             </div>
+             <Card>
+                <CardContent className="p-0">
+                    <Table>
+                        <TableBody>
+                            {Array.from({ length: 5 }).map((_, i) => <TransactionRowSkeleton key={i} />)}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+             </Card>
           ) : filteredTransactions.length > 0 ? (
             <Card>
               <CardContent className="p-0">
