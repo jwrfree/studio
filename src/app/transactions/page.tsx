@@ -55,9 +55,6 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
 }
 
 export default function TransactionsPage() {
-  // We use the initialTransactions as the source of truth,
-  // but in a real app, this would come from a state management library or an API call.
-  // For this prototype, we re-assign to a new variable to satisfy React's rules.
   const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -86,7 +83,7 @@ export default function TransactionsPage() {
     return transactions
     .filter(transaction => {
       const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
-      const categoryMatch = categoryFilter === 'all' || transaction.category === categoryMatch;
+      const categoryMatch = categoryFilter === 'all' || transaction.category === categoryFilter;
       const dateMatch = !dateFilter || (
         (!dateFilter.from || new Date(transaction.date) >= dateFilter.from) &&
         (!dateFilter.to || new Date(transaction.date) <= dateFilter.to)
@@ -224,3 +221,5 @@ export default function TransactionsPage() {
     </div>
   );
 }
+
+    
