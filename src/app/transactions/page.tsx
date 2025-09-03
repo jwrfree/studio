@@ -70,24 +70,24 @@ export default function TransactionsPage() {
   const handleTransactionUpdate = async (updatedTransaction: Transaction) => {
     try {
       await updateTransaction(updatedTransaction);
-      toast({ title: "Sukses", description: "Transaksi berhasil diperbarui." });
+      toast({ title: "Transaksi diperbarui" });
       setIsEditOpen(false);
     } catch (error) {
         console.error("Failed to update transaction:", error);
-        toast({ title: "Gagal", description: "Tidak dapat memperbarui transaksi.", variant: 'destructive' });
+        toast({ title: "Gagal memperbarui transaksi", variant: 'destructive' });
     }
   };
 
   const handleTransactionDelete = async (transactionId: string) => {
     try {
         await deleteTransaction(transactionId);
-        toast({ title: "Sukses", description: "Transaksi berhasil dihapus." });
+        toast({ title: "Transaksi dihapus" });
         if (isEditOpen) {
           setIsEditOpen(false);
         }
     } catch (error) {
         console.error("Failed to delete transaction:", error);
-        toast({ title: "Gagal", description: "Tidak dapat menghapus transaksi.", variant: 'destructive' });
+        toast({ title: "Gagal menghapus transaksi", variant: 'destructive' });
     }
   };
   
@@ -117,7 +117,7 @@ export default function TransactionsPage() {
   return (
     <>
       <header className="flex items-center justify-between p-4">
-        <h1 className="text-heading-2">Semua Transaksi</h1>
+        <h1 className="text-heading-2">Riwayat Transaksi</h1>
         <TransactionFilterDrawer
           onTypeChange={setTypeFilter}
           onCategoryChange={setCategoryFilter}
@@ -181,21 +181,21 @@ export default function TransactionsPage() {
                                     </AlertDialogTrigger>
                                     <AlertDialogContent>
                                         <AlertDialogHeader>
-                                        <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                                        <AlertDialogTitle>Hapus transaksi ini?</AlertDialogTitle>
                                         <AlertDialogDescription>
-                                            Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
+                                            Tindakan ini tidak dapat diurungkan dan akan menghapus data transaksi secara permanen.
                                         </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
                                         <AlertDialogCancel>Batal</AlertDialogCancel>
                                         <AlertDialogAction onClick={() => handleTransactionDelete(transaction.id)}>
-                                            Hapus
+                                            Ya, Hapus
                                         </AlertDialogAction>
                                         </AlertDialogFooter>
                                     </AlertDialogContent>
                                 </AlertDialog>
                             </div>
-                        </TableCell>
+                        </TableCell>                      
                       </TableRow>
                     ))}
                   </TableBody>
@@ -204,8 +204,8 @@ export default function TransactionsPage() {
             </Card>
           ) : (
             <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-48">
-              <p className="text-heading-3">Tidak Ada Transaksi</p>
-              <p className="text-body-sm">Belum ada data transaksi, atau tidak ada yang cocok dengan filter.</p>
+              <p className="text-heading-3">Transaksi Tidak Ditemukan</p>
+              <p className="text-body-sm">Coba sesuaikan filter Anda atau catat transaksi baru.</p>
             </div>
           )}
       </div>

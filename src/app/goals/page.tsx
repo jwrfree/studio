@@ -133,7 +133,7 @@ const GoalForm = ({
                 />
             </div>
             <div className="space-y-2">
-                <Label htmlFor="saved-amount">Sudah Tersimpan</Label>
+                <Label htmlFor="saved-amount">Sudah Terkumpul</Label>
                 <Input
                     id="saved-amount"
                     type="text"
@@ -157,9 +157,9 @@ const EmptyState = ({ onAddClick }: { onAddClick: () => void }) => (
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-4">
             <Target className="h-10 w-10 text-primary" />
         </div>
-        <h2 className="text-heading-2">Belum Ada Tujuan</h2>
+        <h2 className="text-heading-2">Rencanakan Tujuan Finansial Anda</h2>
         <p className="text-muted-foreground mt-2 mb-6 max-w-sm">
-            Mulai rencanakan masa depan finansial Anda dengan menetapkan tujuan tabungan. Apa yang ingin Anda capai?
+            Apa impian Anda? Mulai tetapkan tujuan tabungan, lacak progresnya, dan wujudkan satu per satu.
         </p>
         <Button onClick={onAddClick}>
             <Plus className="mr-2 h-4 w-4" />
@@ -185,11 +185,11 @@ export default function GoalsPage() {
 
     if (currentGoal) {
       newGoalList = goalList.map((g) => (g.id === currentGoal.id ? { ...currentGoal, ...data, icon } : g));
-       toast({ title: 'Sukses', description: 'Tujuan berhasil diperbarui.' });
+       toast({ title: 'Tujuan diperbarui' });
     } else {
       const newGoal = { id: new Date().toISOString(), ...data, icon };
       newGoalList = [newGoal, ...goalList];
-      toast({ title: 'Sukses', description: 'Tujuan berhasil ditambahkan.' });
+      toast({ title: 'Tujuan baru ditambahkan' });
     }
 
     setGoalList(newGoalList);
@@ -201,7 +201,7 @@ export default function GoalsPage() {
     const newGoalList = goalList.filter((g) => g.id !== goalId);
     setGoalList(newGoalList);
     initialGoals.splice(0, initialGoals.length, ...newGoalList);
-    toast({ title: 'Sukses', description: 'Tujuan berhasil dihapus.' });
+    toast({ title: 'Tujuan dihapus' });
   };
 
   const openDrawer = (goal: Goal | null) => {
@@ -216,7 +216,7 @@ export default function GoalsPage() {
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
-          <h1 className="text-heading-2">Tujuan</h1>
+          <h1 className="text-heading-2">Tujuan Finansial</h1>
         </div>
         {goalList.length > 0 && (
             <DrawerTrigger asChild>
@@ -233,12 +233,12 @@ export default function GoalsPage() {
         <div className="space-y-4 p-4">
             <Card>
                 <CardHeader>
-                    <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Progres</CardTitle>
+                    <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Progres Semua Tujuan</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="text-3xl font-bold mb-2">Rp{totalSaved.toLocaleString('id-ID')}</p>
                     <Progress value={overallProgress} className="h-2 mb-1" />
-                    <p className="text-caption text-muted-foreground">dari target Rp{totalTarget.toLocaleString('id-ID')}</p>
+                    <p className="text-caption text-muted-foreground">dari total target Rp{totalTarget.toLocaleString('id-ID')}</p>
                 </CardContent>
             </Card>
 
@@ -285,15 +285,15 @@ export default function GoalsPage() {
                                 </AlertDialogTrigger>
                                 <AlertDialogContent>
                                     <AlertDialogHeader>
-                                    <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                                    <AlertDialogTitle>Hapus tujuan ini?</AlertDialogTitle>
                                     <AlertDialogDescription>
-                                        Tindakan ini akan menghapus data tujuan ini secara permanen.
+                                        Progres tabungan untuk tujuan ini akan hilang. Tindakan ini tidak bisa dibatalkan.
                                     </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>
                                     <AlertDialogCancel>Batal</AlertDialogCancel>
                                     <AlertDialogAction onClick={() => handleDeleteGoal(goal.id)}>
-                                        Hapus
+                                        Ya, Hapus Tujuan
                                     </AlertDialogAction>
                                     </AlertDialogFooter>
                                 </AlertDialogContent>
@@ -309,8 +309,8 @@ export default function GoalsPage() {
 
       <DrawerContent className="max-w-lg mx-auto">
         <DrawerHeader className="text-left">
-          <DrawerTitle>{currentGoal ? 'Ubah Tujuan' : 'Tambah Tujuan Baru'}</DrawerTitle>
-          <DrawerDescription>Apa impian finansial yang ingin Anda capai?</DrawerDescription>
+          <DrawerTitle>{currentGoal ? 'Ubah Tujuan' : 'Tujuan Finansial Baru'}</DrawerTitle>
+          <DrawerDescription>Apa impian finansial yang ingin Anda wujudkan?</DrawerDescription>
            <DrawerClose asChild>
             <Button variant="ghost" size="icon" className="absolute right-4 top-3">
               <X className="h-4 w-4" />

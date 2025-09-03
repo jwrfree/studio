@@ -157,7 +157,7 @@ export function TransactionFilterDrawer({
                                 format(date.from, 'd LLL y')
                                 )
                             ) : (
-                                <span>Pilih rentang tanggal</span>
+                                <span>Pilih rentang custom</span>
                             )}
                         </Button>
                     </PopoverTrigger>
@@ -188,10 +188,10 @@ export function TransactionFilterDrawer({
         <DrawerFooter className="flex-row gap-2 pt-4">
             <Button variant="outline" className="w-full" onClick={handleReset}>
                 <FilterX className="mr-2 h-4 w-4" />
-                Reset Semua
+                Reset Filter
             </Button>
             <Button className="w-full" onClick={handleApply} disabled={!isFiltered}>
-                Terapkan Filter
+                Terapkan
             </Button>
         </DrawerFooter>
       </DrawerContent>

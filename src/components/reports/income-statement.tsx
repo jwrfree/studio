@@ -77,7 +77,7 @@ const ComparisonIndicator = ({ current, previous, invertedColors = false }: { cu
     return (
         <span className={cn("flex items-center text-caption", colorClass)}>
             <Icon className="h-4 w-4 mr-1" />
-            <span>{Math.abs(percentageChange).toFixed(0)}% vs periode lalu</span>
+            <span>{Math.abs(percentageChange).toFixed(0)}% vs periode sebelumnya</span>
         </span>
     );
 };
@@ -92,7 +92,7 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
     <Card>
       <CardHeader>
         <CardTitle>Laporan Laba Rugi</CardTitle>
-        <CardDescription>Ringkasan pendapatan dan pengeluaran.</CardDescription>
+        <CardDescription>Ringkasan pendapatan dan pengeluaran Anda.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-start">

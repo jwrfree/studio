@@ -31,15 +31,14 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
     try {
       await addTransaction(data);
       toast({
-        title: 'Sukses',
-        description: `Transaksi baru telah berhasil ditambahkan.`,
+        title: 'Transaksi berhasil ditambahkan',
       });
       setIsOpen(false);
     } catch (error) {
       console.error("Failed to add transaction:", error);
       toast({
-        title: 'Gagal',
-        description: 'Tidak dapat menambahkan transaksi. Coba lagi.',
+        title: 'Gagal menambahkan transaksi',
+        description: 'Terjadi kesalahan. Silakan coba lagi.',
         variant: 'destructive',
       });
     }
@@ -51,8 +50,8 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
             {children}
             <DrawerContent className="max-w-lg mx-auto">
                 <DrawerHeader className="text-left">
-                    <DrawerTitle>Catat Transaksi Baru</DrawerTitle>
-                    <DrawerDescription>Isi detail transaksi di bawah ini.</DrawerDescription>
+                    <DrawerTitle>Catat Transaksi</DrawerTitle>
+                    <DrawerDescription>Isi detail pemasukan atau pengeluaran Anda.</DrawerDescription>
                     <DrawerClose asChild>
                         <Button variant="ghost" size="icon" className="absolute right-4 top-3">
                         <X className="h-4 w-4" />

@@ -25,8 +25,8 @@ export function BudgetSummary() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Anggaran Bulanan</CardTitle>
-          <CardDescription>Lacak pengeluaran Anda terhadap target.</CardDescription>
+          <CardTitle>Progres Anggaran</CardTitle>
+          <CardDescription>Lacak pengeluaran Anda bulan ini.</CardDescription>
         </div>
         <Button asChild variant="link" size="sm" className="text-primary">
           <Link href="/budgets">

@@ -52,10 +52,10 @@ const CategorySelector = ({ value, onChange }: { value: string; onChange: (value
 
 
 const transactionFormSchema = z.object({
-  amount: z.coerce.number().positive('Jumlah harus positif'),
-  category: z.string().min(1, 'Kategori harus diisi'),
+  amount: z.coerce.number().positive('Jumlah harus lebih dari nol'),
+  category: z.string().min(1, 'Kategori harus dipilih'),
   type: z.enum(['income', 'expense']),
-  wallet: z.string().min(1, 'Dompet harus diisi'),
+  wallet: z.string().min(1, 'Dompet harus dipilih'),
   date: z.date({ required_error: 'Tanggal harus diisi' }),
   description: z.string().min(3, 'Deskripsi minimal 3 karakter').max(100, 'Deskripsi maksimal 100 karakter'),
 });
@@ -172,7 +172,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
             />
 
             <div className="space-y-2">
-                 <Label>Dompet</Label>
+                 <Label>Sumber/Tujuan Dana</Label>
                 <Controller
                 control={form.control}
                 name="wallet"

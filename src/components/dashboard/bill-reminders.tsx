@@ -19,7 +19,7 @@ const DueDateBadge = ({ dueDate }: { dueDate: Date }) => {
         return <Badge variant="destructive">Jatuh Tempo Hari Ini</Badge>;
     }
     if (daysUntilDue <= 3) {
-        return <Badge variant="warning">Jatuh tempo {daysUntilDue} hari lagi</Badge>;
+        return <Badge variant="warning">Jatuh tempo dalam {daysUntilDue} hari</Badge>;
     }
     return <Badge variant="outline">Jatuh tempo {daysUntilDue} hari lagi</Badge>;
 }
@@ -34,7 +34,7 @@ export function BillReminders() {
     <Card>
       <CardHeader>
         <CardTitle>Pengingat Tagihan</CardTitle>
-        <CardDescription>Jangan lewatkan pembayaran tagihan Anda berikutnya.</CardDescription>
+        <CardDescription>Jangan sampai ada tagihan yang terlewat.</CardDescription>
       </CardHeader>
       <CardContent>
         {upcomingBills.length > 0 ? (
@@ -61,7 +61,8 @@ export function BillReminders() {
         ) : (
           <div className="text-center text-muted-foreground py-8">
             <CheckCircle2 className="mx-auto h-12 w-12 text-success" />
-            <p className="mt-4 text-body">Semua tagihan sudah lunas!</p>
+            <p className="mt-4 text-body">Semua tagihan lunas!</p>
+            <p className="text-body-sm">Tidak ada tagihan yang akan jatuh tempo.</p>
           </div>
         )}
       </CardContent>

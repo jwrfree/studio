@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/drawer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Label } from '@/componentsui/label';
 import {
   Select,
   SelectContent,
@@ -107,13 +107,13 @@ const BudgetForm = ({
                     pattern="[0-9]*"
                     value={formattedLimit}
                     onChange={handleLimitChange}
-                    placeholder="cth. 2.000.000"
+                    placeholder="cth. Rp 2.000.000"
                     required
                 />
             </div>
         </div>
         <DrawerFooter className="mt-auto">
-            <Button type="submit" size="lg">Simpan</Button>
+            <Button type="submit" size="lg">Simpan Anggaran</Button>
         </DrawerFooter>
     </form>
   );
@@ -124,13 +124,13 @@ const EmptyState = ({ onAddClick }: { onAddClick: () => void }) => (
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-4">
             <PiggyBank className="h-10 w-10 text-primary" />
         </div>
-        <h2 className="text-heading-2">Belum Ada Anggaran</h2>
+        <h2 className="text-heading-2">Buat Anggaran Pertama Anda</h2>
         <p className="text-muted-foreground mt-2 mb-6 max-w-sm">
-            Buat anggaran untuk melacak pengeluaran Anda berdasarkan kategori dan mencapai tujuan finansial Anda.
+            Mulai lacak pengeluaran Anda berdasarkan kategori untuk mengontrol keuangan dan mencapai tujuan finansial.
         </p>
         <Button onClick={onAddClick}>
             <Plus className="mr-2 h-4 w-4" />
-            Buat Anggaran Pertama
+            Buat Anggaran
         </Button>
     </div>
 );
@@ -154,10 +154,10 @@ export default function BudgetsPage() {
     let newBudgetList;
     if (isEditing) {
         newBudgetList = budgetList.map(b => b.category === data.category ? { ...b, ...data } : b);
-        toast({ title: 'Sukses', description: 'Anggaran berhasil diperbarui.' });
+        toast({ title: 'Anggaran diperbarui' });
     } else {
         newBudgetList = [data, ...budgetList];
-        toast({ title: 'Sukses', description: 'Anggaran berhasil dibuat.' });
+        toast({ title: 'Anggaran berhasil dibuat' });
     }
 
     setBudgetList(newBudgetList);
@@ -180,7 +180,7 @@ export default function BudgetsPage() {
     <>
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
         <header className="flex items-center justify-between p-4">
-            <h1 className="text-heading-2">Anggaran</h1>
+            <h1 className="text-heading-2">Anggaran Anda</h1>
             {budgetData.length > 0 && (
                 <DrawerTrigger asChild>
                     <Button size="icon" onClick={() => openDrawer()}>
@@ -199,9 +199,9 @@ export default function BudgetsPage() {
                 const isOverBudget = percentage > 100;
 
                 return (
-                    <Card key={budget.category} className="relative cursor-pointer hover:bg-muted/50" onClick={() => openDrawer(budget)}>
-                         <div className="absolute top-2 right-2">
-                            <Pencil className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100" />
+                    <Card key={budget.category} className="relative cursor-pointer hover:bg-muted/50 group" onClick={() => openDrawer(budget)}>
+                         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Pencil className="h-4 w-4 text-muted-foreground" />
                         </div>
                         <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2 pr-12">
                             {category ? (

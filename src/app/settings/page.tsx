@@ -50,7 +50,7 @@ export default function SettingsPage() {
         data.assets = demoData.assets;
         data.liabilities = demoData.liabilities;
         data.goals = demoData.goals;
-        toast({ title: 'Data Demo Dimuat', description: 'Data contoh telah dimuat ulang di aplikasi.' });
+        toast({ title: 'Data Demo Dimuat', description: 'Data contoh telah dimuat ulang. Segarkan halaman jika perlu.' });
         // Instead of router.refresh(), we might need a more robust state update in a real app
         window.location.reload(); 
     };
@@ -63,7 +63,7 @@ export default function SettingsPage() {
         data.assets = [];
         data.liabilities = [];
         data.goals = [];
-        toast({ title: 'Data Dihapus', description: 'Semua data Anda telah berhasil dihapus.' });
+        toast({ title: 'Semua Data Dihapus', description: 'Semua data Anda telah berhasil dihapus dari perangkat ini.' });
         // Instead of router.refresh(), we might need a more robust state update in a real app
         window.location.reload();
     };
@@ -72,7 +72,7 @@ export default function SettingsPage() {
         try {
             const jsonString = JSON.stringify(data, null, 2);
             navigator.clipboard.writeText(jsonString);
-            toast({ title: 'Data Diekspor', description: 'Data Anda telah berhasil disalin ke clipboard.' });
+            toast({ title: 'Data Disalin ke Clipboard', description: 'Data Anda dalam format JSON telah berhasil disalin.' });
         } catch (error) {
             console.error('Failed to export data:', error);
             toast({ title: 'Gagal Mengekspor', description: 'Tidak dapat menyalin data ke clipboard.', variant: 'destructive' });
@@ -80,7 +80,7 @@ export default function SettingsPage() {
     };
 
     const handleComingSoon = () => {
-        toast({ title: 'Fitur Segera Hadir', description: 'Fungsionalitas ini akan segera tersedia.' });
+        toast({ title: 'Fitur Segera Hadir', description: 'Nantikan pembaruan selanjutnya!' });
     };
 
     if (!mounted) {
@@ -132,7 +132,7 @@ export default function SettingsPage() {
             <Card>
                 <CardHeader>
                     <CardTitle>Akun</CardTitle>
-                    <CardDescription>Anda sedang masuk sebagai {currentUser.email}</CardDescription>
+                    <CardDescription>Anda masuk sebagai {currentUser.email}</CardDescription>
                 </CardHeader>
                 <CardContent>
                      <Button variant="outline" className="w-full" onClick={handleLogout}>
@@ -145,7 +145,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Tampilan</CardTitle>
-            <CardDescription>Pilih tema terang atau gelap untuk antarmuka.</CardDescription>
+            <CardDescription>Sesuaikan tampilan aplikasi dengan preferensi Anda.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between p-2 -m-2 rounded-lg transition-colors hover:bg-muted/50">
@@ -169,7 +169,7 @@ export default function SettingsPage() {
         <Card>
             <CardHeader>
                 <CardTitle>Manajemen Data</CardTitle>
-                <CardDescription>Impor, ekspor, atau hapus data finansial Anda.</CardDescription>
+                <CardDescription>Impor, ekspor, atau atur ulang data aplikasi Anda.</CardDescription>
             </CardHeader>
             <CardContent className="p-1">
                 <div className="space-y-1">
@@ -191,7 +191,7 @@ export default function SettingsPage() {
                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                             <TestTube2 className="h-5 w-5 text-primary" />
                         </div>
-                        <span className="text-heading-3">Muat Data Demo</span>
+                        <span className="text-heading-3">Muat Ulang Data Demo</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
                     </Button>
                     <AlertDialog>
@@ -206,15 +206,15 @@ export default function SettingsPage() {
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                             <AlertDialogHeader>
-                            <AlertDialogTitle>Anda benar-benar yakin?</AlertDialogTitle>
+                            <AlertDialogTitle>Anda yakin ingin menghapus semua data?</AlertDialogTitle>
                             <AlertDialogDescription>
-                                Tindakan ini tidak dapat diurungkan. Semua data transaksi, anggaran, dompet, aset, dan liabilitas Anda akan dihapus secara permanen.
+                                Tindakan ini tidak dapat diurungkan. Semua data transaksi, anggaran, dompet, dan tujuan Anda akan dihapus secara permanen.
                             </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                             <AlertDialogCancel>Batal</AlertDialogCancel>
                             <AlertDialogAction onClick={handleDeleteAllData}>
-                                Ya, Hapus Semua Data
+                                Ya, Hapus Semua
                             </AlertDialogAction>
                             </AlertDialogFooter>
                         </AlertDialogContent>

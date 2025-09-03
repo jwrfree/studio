@@ -34,7 +34,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const getFriendlyErrorMessage = (error: AuthError): string => {
     switch (error.code) {
         case 'auth/invalid-email':
-            return 'Alamat email tidak valid.';
+            return 'Format email tidak valid.';
         case 'auth/user-not-found':
             return 'Pengguna dengan email ini tidak ditemukan.';
         case 'auth/wrong-password':
@@ -44,11 +44,11 @@ const getFriendlyErrorMessage = (error: AuthError): string => {
         case 'auth/weak-password':
             return 'Password terlalu lemah. Gunakan minimal 6 karakter.';
         case 'auth/popup-closed-by-user':
-            return 'Jendela login ditutup sebelum otentikasi selesai.';
+            return 'Jendela login ditutup sebelum selesai. Silakan coba lagi.';
         case 'auth/cancelled-popup-request':
-            return 'Beberapa jendela login dibuka. Harap selesaikan di jendela yang sudah ada.';
+            return 'Permintaan login dibatalkan.';
         default:
-            return 'Terjadi kesalahan. Silakan coba lagi.';
+            return 'Terjadi kesalahan otentikasi. Silakan coba lagi.';
     }
 };
 
@@ -145,5 +145,3 @@ export function useAuth() {
   }
   return context;
 }
-
-    

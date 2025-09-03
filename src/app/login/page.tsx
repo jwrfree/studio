@@ -42,12 +42,12 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       await login(email, password);
-      toast({ title: 'Login Berhasil', description: 'Selamat datang kembali!' });
+      toast({ title: 'Login berhasil', description: 'Mengarahkan Anda ke dashboard...' });
       // Redirect is handled by the useEffect above
     } catch (err: any) {
        toast({
         title: 'Login Gagal',
-        description: err.message || 'Silakan periksa kembali email dan password Anda.',
+        description: err.message || 'Periksa kembali email dan password Anda.',
         variant: 'destructive',
       });
     }
@@ -56,13 +56,13 @@ export default function LoginPage() {
   const handleRegister = async () => {
      try {
       await register(email, password);
-      toast({ title: 'Pendaftaran Berhasil', description: 'Selamat datang di Verde! Anda akan diarahkan secara otomatis.' });
+      toast({ title: 'Pendaftaran berhasil', description: 'Selamat datang! Akun Anda sudah dibuat.' });
       // Redirect is handled by the useEffect above
     } catch (err: any)
 {
       toast({
         title: 'Pendaftaran Gagal',
-        description: err.message || 'Tidak dapat mendaftarkan akun. Coba lagi nanti.',
+        description: err.message || 'Tidak dapat mendaftarkan akun. Coba lagi.',
         variant: 'destructive',
       });
     }
@@ -71,12 +71,12 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     try {
       await signInWithGoogle();
-      toast({ title: 'Login Google Berhasil', description: 'Selamat datang!' });
+      toast({ title: 'Login Google berhasil', description: 'Selamat datang kembali!' });
       // Redirect is handled by the useEffect above
     } catch (err: any) {
        toast({
         title: 'Login Google Gagal',
-        description: err.message || 'Tidak dapat masuk dengan Google. Coba lagi nanti.',
+        description: err.message || 'Tidak dapat masuk dengan Google. Coba lagi.',
         variant: 'destructive',
       });
     }
@@ -92,7 +92,7 @@ export default function LoginPage() {
                 </div>
             </div>
           <CardTitle className="text-heading-1">Selamat Datang di Verde</CardTitle>
-          <CardDescription>Masuk atau buat akun untuk melanjutkan</CardDescription>
+          <CardDescription>Masuk atau buat akun untuk mulai kelola keuangan.</CardDescription>
         </CardHeader>
         <form onSubmit={handleLogin}>
             <CardContent className="space-y-4">
@@ -146,7 +146,7 @@ export default function LoginPage() {
                     ) : (
                        <GoogleIcon className="mr-2 h-4 w-4" />
                     )}
-                    Masuk dengan Google
+                    Lanjutkan dengan Google
                 </Button>
             </CardFooter>
         </form>
@@ -154,5 +154,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    

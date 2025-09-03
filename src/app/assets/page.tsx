@@ -99,7 +99,7 @@ const AssetForm = ({
                     id="asset-name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="cth. MacBook Pro"
+                    placeholder="cth. MacBook Pro 16 inci"
                     required
                 />
             </div>
@@ -163,11 +163,11 @@ export default function AssetsPage() {
     let newAssetList;
     if (currentAsset) {
       newAssetList = assetList.map((a) => (a.id === currentAsset.id ? { ...currentAsset, ...data } : a));
-       toast({ title: 'Sukses', description: 'Aset berhasil diperbarui.' });
+       toast({ title: 'Aset diperbarui' });
     } else {
       const newAsset = { id: new Date().toISOString(), ...data };
       newAssetList = [newAsset, ...assetList];
-      toast({ title: 'Sukses', description: 'Aset berhasil ditambahkan.' });
+      toast({ title: 'Aset ditambahkan' });
     }
 
     setAssetList(newAssetList);
@@ -179,7 +179,7 @@ export default function AssetsPage() {
     const newAssetList = assetList.filter((a) => a.id !== assetId);
     setAssetList(newAssetList);
     initialAssets.splice(0, initialAssets.length, ...newAssetList);
-    toast({ title: 'Sukses', description: 'Aset berhasil dihapus.' });
+    toast({ title: 'Aset dihapus' });
   };
 
   const openDrawer = (asset: Asset | null) => {
@@ -202,7 +202,7 @@ export default function AssetsPage() {
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
-          <h1 className="text-heading-2">Aset</h1>
+          <h1 className="text-heading-2">Aset Anda</h1>
         </div>
         <DrawerTrigger asChild>
           <Button size="icon" onClick={() => openDrawer(null)}>
@@ -258,15 +258,15 @@ export default function AssetsPage() {
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                                 <AlertDialogHeader>
-                                <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                                <AlertDialogTitle>Hapus aset ini?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Tindakan ini akan menghapus data aset secara permanen.
+                                    Tindakan ini tidak dapat diurungkan. Aset akan dihapus secara permanen dari daftar Anda.
                                 </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
                                 <AlertDialogCancel>Batal</AlertDialogCancel>
                                 <AlertDialogAction onClick={() => handleDeleteAsset(asset.id)}>
-                                    Hapus
+                                    Ya, Hapus
                                 </AlertDialogAction>
                                 </AlertDialogFooter>
                             </AlertDialogContent>
@@ -281,7 +281,7 @@ export default function AssetsPage() {
 
       <DrawerContent className="max-w-lg mx-auto">
         <DrawerHeader className="text-left">
-          <DrawerTitle>{currentAsset ? 'Ubah Aset' : 'Tambah Aset Baru'}</DrawerTitle>
+          <DrawerTitle>{currentAsset ? 'Ubah Detail Aset' : 'Tambah Aset Baru'}</DrawerTitle>
            <DrawerClose asChild>
             <Button variant="ghost" size="icon" className="absolute right-4 top-3">
               <X className="h-4 w-4" />

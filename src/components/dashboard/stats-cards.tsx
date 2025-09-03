@@ -57,10 +57,10 @@ export function StatsCards() {
 
   return (
     <div className="flex flex-col gap-4">
-        <StatCard title="Total Saldo" value={`Rp${totalBalance.toLocaleString('id-ID')}`} icon={Wallet} description="Gabungan semua dompet Anda" />
+        <StatCard title="Total Saldo" value={`Rp${totalBalance.toLocaleString('id-ID')}`} icon={Wallet} description="Gabungan saldo dari semua dompet" />
         <div className="grid grid-cols-2 gap-4">
-            <StatCard title="Pemasukan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} description="Dalam 30 hari terakhir" />
-            <StatCard title="Pengeluaran" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} description="Dalam 30 hari terakhir" />
+            <StatCard title="Pemasukan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} description="30 hari terakhir" />
+            <StatCard title="Pengeluaran" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} description="30 hari terakhir" />
         </div>
     </div>
   );

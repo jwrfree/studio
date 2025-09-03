@@ -206,11 +206,11 @@ export default function LiabilitiesPage() {
 
     if (currentLiability) {
       newLiabilityList = liabilityList.map((l) => (l.id === currentLiability.id ? { ...currentLiability, ...data, icon } : l));
-       toast({ title: 'Sukses', description: 'Liabilitas berhasil diperbarui.' });
+       toast({ title: 'Liabilitas diperbarui' });
     } else {
       const newLiability = { id: new Date().toISOString(), ...data, icon };
       newLiabilityList = [newLiability, ...liabilityList];
-      toast({ title: 'Sukses', description: 'Liabilitas berhasil ditambahkan.' });
+      toast({ title: 'Liabilitas ditambahkan' });
     }
 
     setLiabilityList(newLiabilityList);
@@ -222,7 +222,7 @@ export default function LiabilitiesPage() {
     const newLiabilityList = liabilityList.filter((l) => l.id !== liabilityId);
     setLiabilityList(newLiabilityList);
     initialLiabilities.splice(0, initialLiabilities.length, ...newLiabilityList);
-    toast({ title: 'Sukses', description: 'Liabilitas berhasil dihapus.' });
+    toast({ title: 'Liabilitas dihapus' });
   };
 
   const openDrawer = (liability: Liability | null) => {
@@ -237,7 +237,7 @@ export default function LiabilitiesPage() {
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
-          <h1 className="text-heading-2">Liabilitas</h1>
+          <h1 className="text-heading-2">Liabilitas Anda</h1>
         </div>
         <DrawerTrigger asChild>
           <Button size="icon" onClick={() => openDrawer(null)}>
@@ -257,7 +257,7 @@ export default function LiabilitiesPage() {
 
         {liabilityList.map((liability) => {
           const Icon = liability.icon;
-          const progress = (liability.paidAmount / liability.totalAmount) * 100;
+          const progress = (liability.totalAmount / liability.totalAmount) * 100;
           return (
             <Card key={liability.id}>
               <CardContent className="flex items-start justify-between p-4">
@@ -270,7 +270,7 @@ export default function LiabilitiesPage() {
                     <div className="mt-2 space-y-1">
                         <Progress value={progress} className="h-2" />
                         <p className="text-caption text-muted-foreground">
-                            Rp{liability.paidAmount.toLocaleString('id-ID')} / {' '}
+                            Terbayar Rp{liability.paidAmount.toLocaleString('id-ID')} dari {' '}
                             <span className="font-medium text-foreground">Rp{liability.totalAmount.toLocaleString('id-ID')}</span>
                         </p>
                     </div>
@@ -298,15 +298,15 @@ export default function LiabilitiesPage() {
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                                 <AlertDialogHeader>
-                                <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                                <AlertDialogTitle>Hapus liabilitas ini?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Tindakan ini akan menghapus data liabilitas secara permanen.
+                                    Tindakan ini akan menghapus data liabilitas secara permanen. Pastikan semua cicilan sudah lunas.
                                 </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
                                 <AlertDialogCancel>Batal</AlertDialogCancel>
                                 <AlertDialogAction onClick={() => handleDeleteLiability(liability.id)}>
-                                    Hapus
+                                    Ya, Hapus
                                 </AlertDialogAction>
                                 </AlertDialogFooter>
                             </AlertDialogContent>

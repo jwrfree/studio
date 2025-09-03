@@ -71,8 +71,8 @@ export function ExpenseChart({ dateRange }: { dateRange?: DateRange }) {
     return (
         <Card className="flex flex-col h-full">
             <CardHeader>
-                <CardTitle>Rincian Pengeluaran</CardTitle>
-                <CardDescription>Pengeluaran Anda berdasarkan kategori</CardDescription>
+                <CardTitle>Distribusi Pengeluaran</CardTitle>
+                <CardDescription>Alokasi dana Anda berdasarkan kategori.</CardDescription>
             </CardHeader>
             <CardContent className="flex-1 flex items-center justify-center text-muted-foreground">
                 <p>Tidak ada data pengeluaran pada periode ini.</p>
@@ -84,8 +84,8 @@ export function ExpenseChart({ dateRange }: { dateRange?: DateRange }) {
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
-        <CardTitle>Rincian Pengeluaran</CardTitle>
-        <CardDescription>Pengeluaran Anda berdasarkan kategori</CardDescription>
+        <CardTitle>Distribusi Pengeluaran</CardTitle>
+        <CardDescription>Alokasi dana Anda berdasarkan kategori.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer

@@ -55,7 +55,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
       <CardHeader className="flex flex-row items-center justify-between px-4">
         <div>
           <CardTitle>Transaksi Terkini</CardTitle>
-          <CardDescription>Catatan aktivitas keuangan terakhir Anda.</CardDescription>
+          <CardDescription>Aktivitas keuangan terakhir Anda.</CardDescription>
         </div>
         {limit && (
             <Button asChild variant="link" size="sm" className="text-primary">
@@ -91,7 +91,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
             )) : (
               <TableRow>
                 <TableCell colSpan={2} className="text-center h-24">
-                  Belum ada transaksi.
+                  Belum ada transaksi yang dicatat.
                 </TableCell>
               </TableRow>
             )}

@@ -120,8 +120,7 @@ export default function WalletsPage() {
   const handleSaveWallet = () => {
     if (!walletName) {
       toast({
-        title: 'Error',
-        description: 'Nama dompet harus diisi.',
+        title: 'Nama dompet wajib diisi',
         variant: 'destructive',
       });
       return;
@@ -138,7 +137,7 @@ export default function WalletsPage() {
     initialWallets.splice(0, initialWallets.length, ...newWallets);
     setWalletList(newWallets);
 
-    toast({ title: 'Sukses', description: `Dompet berhasil ${currentWallet ? 'diperbarui' : 'ditambahkan'}.` });
+    toast({ title: `Dompet berhasil ${currentWallet ? 'diperbarui' : 'ditambahkan'}.` });
     
     setIsDrawerOpen(false);
   };
@@ -147,7 +146,7 @@ export default function WalletsPage() {
     const newWallets = initialWallets.filter((w) => w.id !== walletId);
     initialWallets.splice(0, initialWallets.length, ...newWallets);
     setWalletList(newWallets);
-    toast({ title: 'Sukses', description: 'Dompet berhasil dihapus.' });
+    toast({ title: 'Dompet berhasil dihapus' });
   };
 
   const openDrawer = (wallet: Wallet | null) => {
@@ -162,7 +161,7 @@ export default function WalletsPage() {
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
           </Button>
-          <h1 className="text-heading-2">Dompet</h1>
+          <h1 className="text-heading-2">Dompet Anda</h1>
         </div>
         <DrawerTrigger asChild>
           <Button size="icon" onClick={() => openDrawer(null)}>
@@ -173,7 +172,7 @@ export default function WalletsPage() {
       <div className="space-y-4 p-4">
         <Card>
             <CardHeader>
-                <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Saldo</CardTitle>
+                <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Saldo Semua Dompet</CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-3xl font-bold">Rp{totalBalance.toLocaleString('id-ID')}</p>
@@ -220,15 +219,15 @@ export default function WalletsPage() {
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                                 <AlertDialogHeader>
-                                <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                                <AlertDialogTitle>Hapus dompet ini?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Tindakan ini akan menghapus dompet secara permanen.
+                                    Tindakan ini akan menghapus dompet dan semua transaksi terkait secara permanen.
                                 </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
                                 <AlertDialogCancel>Batal</AlertDialogCancel>
                                 <AlertDialogAction onClick={() => handleDeleteWallet(wallet.id)}>
-                                    Hapus
+                                    Ya, Hapus
                                 </AlertDialogAction>
                                 </AlertDialogFooter>
                             </AlertDialogContent>
@@ -257,7 +256,7 @@ export default function WalletsPage() {
               id="wallet-name"
               value={walletName}
               onChange={(e) => setWalletName(e.target.value)}
-              placeholder="cth. Rekening Bank"
+              placeholder="cth. Rekening BCA"
             />
           </div>
            <div className="space-y-2">
@@ -295,7 +294,7 @@ export default function WalletsPage() {
           </div>
         </div>
         <DrawerFooter>
-          <Button onClick={handleSaveWallet} size="lg">Simpan</Button>
+          <Button onClick={handleSaveWallet} size="lg">Simpan Dompet</Button>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

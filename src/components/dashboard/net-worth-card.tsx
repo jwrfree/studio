@@ -35,12 +35,12 @@ export function NetWorthCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Kekayaan Bersih</CardTitle>
-        <CardDescription>Aset Anda dikurangi liabilitas Anda.</CardDescription>
+        <CardTitle>Total Kekayaan Bersih</CardTitle>
+        <CardDescription>Selisih antara total aset dan liabilitas Anda.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="text-center mb-4">
-            <p className="text-body-sm text-muted-foreground">Total Kekayaan Bersih</p>
+            <p className="text-body-sm text-muted-foreground">Kekayaan Bersih Anda</p>
             <p className="text-3xl font-bold text-primary">Rp{netWorth.toLocaleString('id-ID')}</p>
         </div>
         <Separator />
