@@ -14,6 +14,7 @@ import {
   BarChart,
   Wallet as WalletIcon,
   Settings,
+  PlusCircle,
 } from 'lucide-react';
 import type { Transaction, Category, Budget, Wallet, Bill, NavItem } from './types';
 
@@ -72,10 +73,10 @@ export const bills: Bill[] = [
 
 
 export const navItems: NavItem[] = [
-  { href: '/', label: 'Dasbor', icon: LayoutDashboard },
-  { href: '/transactions', label: 'Transaksi', icon: ArrowRightLeft },
-  { href: '/budgets', label: 'Anggaran', icon: PiggyBank },
-  { href: '/reports', label: 'Laporan', icon: BarChart },
-  { href: '/wallets', label: 'Dompet', icon: WalletIcon },
-  { href: '/settings', label: 'Pengaturan', icon: Settings },
+  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/transactions', label: 'Transactions', icon: ArrowRightLeft },
+  { href: '/add', label: 'Add', icon: PlusCircle },
+  { href: '/budgets', label: 'Budgets', icon: PiggyBank },
+  { href: '/reports', label: 'Reports', icon: BarChart },
+  { href: '/settings', label: 'Settings', icon: Settings },
 ];

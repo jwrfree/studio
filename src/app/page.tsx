@@ -9,8 +9,8 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight">Dasbor</h1>
-        <p className="text-muted-foreground">Selamat datang kembali! Ini ringkasan keuangan Anda.</p>
+        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+        <p className="text-muted-foreground">Welcome back! Here's your financial summary.</p>
       </header>
       <StatsCards />
       <div className="grid gap-6 lg:grid-cols-2">

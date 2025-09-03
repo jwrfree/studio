@@ -16,9 +16,22 @@ export function BalanceChart() {
   const [lineColor, setLineColor] = useState('hsl(var(--primary))');
 
   useEffect(() => {
+    // We need to use a MutationObserver to detect changes in the theme
+    // and update the line color accordingly.
+    const observer = new MutationObserver(() => {
+        const style = getComputedStyle(document.documentElement);
+        const primaryColor = style.getPropertyValue('--primary').trim();
+        setLineColor(`hsl(${primaryColor})`);
+    });
+
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    // Initial color set
     const style = getComputedStyle(document.documentElement);
     const primaryColor = style.getPropertyValue('--primary').trim();
     setLineColor(`hsl(${primaryColor})`);
+
+    return () => observer.disconnect();
   }, []);
 
   const chartData = useMemo(() => {
@@ -71,8 +84,8 @@ export function BalanceChart() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Perkembangan Saldo</CardTitle>
-        <CardDescription>Pergerakan saldo Anda dalam 30 hari terakhir.</CardDescription>
+        <CardTitle>Balance Trend</CardTitle>
+        <CardDescription>Your balance movement in the last 30 days.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={{}} className="h-[250px] w-full">

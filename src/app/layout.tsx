@@ -25,7 +25,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <div className="flex min-h-screen w-full flex-col bg-background">
-          <main className="flex-1 p-4 sm:p-6 mb-16">{children}</main>
+          <main className="flex-1 p-4 sm:p-6 mb-20">{children}</main>
           <BottomNavbar />
         </div>
         <Toaster />

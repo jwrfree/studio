@@ -44,9 +44,9 @@ export function StatsCards() {
 
   return (
     <div className="grid gap-4 md:grid-cols-3">
-        <StatCard title="Total Saldo" value={`Rp${totalBalance.toLocaleString('id-ID')}`} icon={Wallet} description="Gabungan dari semua dompet" />
-        <StatCard title="Pemasukan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} description="Dalam 30 hari terakhir" />
-        <StatCard title="Pengeluaran" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} description="Dalam 30 hari terakhir" />
+        <StatCard title="Total Balance" value={`Rp${totalBalance.toLocaleString('id-ID')}`} icon={Wallet} description="Across all wallets" />
+        <StatCard title="Income" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} description="Last 30 days" />
+        <StatCard title="Expenses" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} description="Last 30 days" />
     </div>
   );
 }
