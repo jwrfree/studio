@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { BottomNavbar } from '@/components/layout/bottom-navbar';
 
 export const metadata: Metadata = {
-  title: 'VerdeCap',
-  description: 'Your personal finance companion.',
+  title: 'Verde 2.0',
+  description: 'Your personal finance companion, redesigned.',
 };
 
 export default function RootLayout({
@@ -24,8 +24,8 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <div className="flex min-h-screen w-full flex-col bg-background dark:bg-muted/40">
-          <main className="flex-1 p-4 mb-16">{children}</main>
+        <div className="flex min-h-screen w-full flex-col bg-background">
+          <main className="flex-1 p-4 sm:p-6 mb-16">{children}</main>
           <BottomNavbar />
         </div>
         <Toaster />

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -9,105 +10,107 @@ import {
 import { transactions } from '@/lib/data';
 import { subDays, format } from 'date-fns';
 import { useMemo, useState, useEffect } from 'react';
-import { Line, LineChart, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
-
-const chartConfig = {
-  balance: {
-    label: 'Saldo',
-    color: 'hsl(var(--primary))',
-  },
-};
+import { Area, AreaChart, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 
 export function BalanceChart() {
-  const [chartColors, setChartColors] = useState({
-    lineColor: 'hsl(var(--primary))',
-    gridColor: 'rgba(0, 0, 0, 0.1)',
-  });
+  const [lineColor, setLineColor] = useState('hsl(var(--primary))');
 
   useEffect(() => {
-    // This code now runs only on the client
     const style = getComputedStyle(document.documentElement);
     const primaryColor = style.getPropertyValue('--primary').trim();
-    // Foreground comes as HSL values, so we just need the numbers
-    const foregroundColor = style.getPropertyValue('--foreground').trim().split(' ').join(',');
-
-    setChartColors({
-      lineColor: `hsl(${primaryColor})`,
-      gridColor: `rgba(${foregroundColor}, 0.1)`,
-    });
+    setLineColor(`hsl(${primaryColor})`);
   }, []);
 
   const chartData = useMemo(() => {
     const sortedTransactions = [...transactions].sort(
-      (a, b) => a.date.getTime() - b.date.getTime()
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
     );
 
-    const startingBalance = 5000;
-    const datePoints = Array.from({ length: 31 }, (_, i) => subDays(new Date(), 30 - i));
-    
+    const startingBalance = 5000000; // Starting balance for the chart
     let currentBalance = startingBalance;
-    const balanceByDate: {[key: string]: number} = {};
-
+    
+    // Aggregate transactions to get daily balances
+    const balances: { [key: string]: number } = {};
     sortedTransactions.forEach(t => {
-      // Initialize balance for all dates up to the transaction date
-      let day = new Date(t.date);
-      day.setHours(0,0,0,0);
-
-      while(Object.keys(balanceByDate).length < 31 && !balanceByDate[format(day, 'yyyy-MM-dd')]) {
-        balanceByDate[format(day, 'yyyy-MM-dd')] = currentBalance;
-        day = subDays(day, 1);
+      const date = format(new Date(t.date), 'yyyy-MM-dd');
+      if (t.type === 'income') {
+        currentBalance += t.amount;
+      } else {
+        currentBalance -= t.amount;
       }
-    })
-
-
-    return datePoints.map(date => {
-        let balance = startingBalance;
-        for (const t of sortedTransactions) {
-            if (t.date <= date) {
-                balance += t.type === 'income' ? t.amount : -t.amount;
-            }
-        }
-        return {
-            date: format(date, 'MMM d'),
-            balance: balance,
-        };
+      balances[date] = currentBalance;
     });
+
+    const data = Array.from({ length: 30 }, (_, i) => {
+      const date = subDays(new Date(), 29 - i);
+      const dateString = format(date, 'yyyy-MM-dd');
+      
+      // Find the last known balance on or before this date
+      let balance = startingBalance;
+      let tempDate = date;
+      while (tempDate >= subDays(new Date(), 30)) {
+        const tempDateString = format(tempDate, 'yyyy-MM-dd');
+        const sortedDates = Object.keys(balances).sort();
+        const relevantDates = sortedDates.filter(d => d <= tempDateString);
+        if (relevantDates.length > 0) {
+            balance = balances[relevantDates[relevantDates.length - 1]];
+            break;
+        }
+        tempDate = subDays(tempDate, 1);
+      }
+
+      return {
+        date: format(date, 'MMM d'),
+        balance,
+      };
+    });
+
+    return data;
   }, []);
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Saldo dari Waktu ke Waktu</CardTitle>
-        <CardDescription>Saldo akun Anda selama 30 hari terakhir.</CardDescription>
+        <CardTitle>Perkembangan Saldo</CardTitle>
+        <CardDescription>Pergerakan saldo Anda dalam 30 hari terakhir.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="h-[300px] w-full">
-          <LineChart data={chartData}>
-            <CartesianGrid vertical={false} stroke={chartColors.gridColor} />
+        <ChartContainer config={{}} className="h-[250px] w-full">
+          <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+            <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
             <XAxis
               dataKey="date"
               tickLine={false}
               axisLine={false}
               tickMargin={8}
+              fontSize={12}
             />
             <YAxis
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickFormatter={(value) => `Rp${value / 1000}k`}
+              fontSize={12}
+              tickFormatter={(value) => `Rp${Number(value) / 1000000}jt`}
             />
              <Tooltip
-              cursor={false}
-              content={<ChartTooltipContent indicator="line" formatter={(value, name, props) => [ `Rp${Number(value).toLocaleString('id-ID')}`, 'Saldo' ]}/>}
+              cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: "3 3" }}
+              content={<ChartTooltipContent indicator="dot" formatter={(value) => `Rp${Number(value).toLocaleString('id-ID')}`}/>}
             />
-            <Line
+            <defs>
+                <linearGradient id="fillBalance" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor={lineColor} stopOpacity={0.8}/>
+                    <stop offset="95%" stopColor={lineColor} stopOpacity={0.1}/>
+                </linearGradient>
+            </defs>
+            <Area
               dataKey="balance"
               type="monotone"
-              stroke={chartColors.lineColor}
+              stroke={lineColor}
+              fill="url(#fillBalance)"
               strokeWidth={2}
               dot={false}
             />
-          </LineChart>
+          </AreaChart>
         </ChartContainer>
       </CardContent>
     </Card>

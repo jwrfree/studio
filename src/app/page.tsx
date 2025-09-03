@@ -6,12 +6,20 @@ import { BillReminders } from '@/components/dashboard/bill-reminders';
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-bold tracking-tight">Dasbor</h1>
+        <p className="text-muted-foreground">Selamat datang kembali! Ini ringkasan keuangan Anda.</p>
+      </header>
       <StatsCards />
-      <BalanceChart />
-      <BudgetSummary />
-      <BillReminders />
-      <RecentTransactions limit={5} />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <BalanceChart />
+        <RecentTransactions limit={5} />
+      </div>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <BudgetSummary />
+        <BillReminders />
+      </div>
     </div>
   );
 }

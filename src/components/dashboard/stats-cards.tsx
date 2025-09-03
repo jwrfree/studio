@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -5,23 +6,24 @@ import { transactions, wallets } from '@/lib/data';
 import { DollarSign, TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { useMemo } from 'react';
 
-const StatCard = ({ title, value, icon: Icon }: { title: string; value: string; icon: React.ElementType; }) => {
+const StatCard = ({ title, value, icon: Icon, description }: { title: string; value: string; icon: React.ElementType; description: string; }) => {
     return (
         <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">{title}</CardTitle>
-                <Icon className="h-5 w-5 text-muted-foreground text-primary" />
+                <Icon className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
                 <div className="text-2xl font-bold">{value}</div>
+                <p className="text-xs text-muted-foreground">{description}</p>
             </CardContent>
         </Card>
     );
 };
 
 export function StatsCards() {
-    const { netWorth, income, expenses } = useMemo(() => {
-        const totalWalletBalance = wallets.reduce((sum, wallet) => sum + wallet.balance, 0);
+    const { totalBalance, income, expenses } = useMemo(() => {
+        const totalBalance = wallets.reduce((sum, wallet) => sum + wallet.balance, 0);
         
         let income = 0;
         let expenses = 0;
@@ -29,26 +31,22 @@ export function StatsCards() {
         const oneMonthAgo = new Date();
         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
 
-        transactions.filter(t => t.date > oneMonthAgo).forEach(t => {
+        transactions.filter(t => new Date(t.date) > oneMonthAgo).forEach(t => {
             if (t.type === 'income') {
                 income += t.amount;
             } else {
                 expenses += t.amount;
             }
         });
-
-        // Simple net worth calculation for demonstration (Assets - Liabilities)
-        // In our mock data, credit card has a negative balance, acting as a liability.
-        const netWorth = totalWalletBalance;
-
-        return { netWorth, income, expenses };
+        
+        return { totalBalance, income, expenses };
     }, []);
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <StatCard title="Kekayaan Bersih" value={`Rp${netWorth.toLocaleString('id-ID')}`} icon={Wallet} />
-        <StatCard title="Pemasukan Bulanan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} />
-        <StatCard title="Pengeluaran Bulanan" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} />
+    <div className="grid gap-4 md:grid-cols-3">
+        <StatCard title="Total Saldo" value={`Rp${totalBalance.toLocaleString('id-ID')}`} icon={Wallet} description="Gabungan dari semua dompet" />
+        <StatCard title="Pemasukan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} description="Dalam 30 hari terakhir" />
+        <StatCard title="Pengeluaran" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} description="Dalam 30 hari terakhir" />
     </div>
   );
 }

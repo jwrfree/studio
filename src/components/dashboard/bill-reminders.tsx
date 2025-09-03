@@ -1,3 +1,4 @@
+
 'use client';
 
 import { bills, Bill } from '@/lib/data';
@@ -20,50 +21,51 @@ const DueDateBadge = ({ dueDate }: { dueDate: Date }) => {
         return <Badge variant="destructive">Jatuh Tempo Hari Ini</Badge>;
     }
     if (daysUntilDue <= 3) {
-        return <Badge variant="secondary" className="bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300">Jatuh tempo dalam {daysUntilDue} hari</Badge>;
+        return <Badge variant="secondary" className="bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300">Jatuh tempo {daysUntilDue} hari lagi</Badge>;
     }
-    return <Badge variant="outline">Jatuh tempo dalam {daysUntilDue} hari</Badge>;
+    return <Badge variant="outline">Jatuh tempo {daysUntilDue} hari lagi</Badge>;
 }
 
 export function BillReminders() {
-  const upcomingBills = bills.sort((a,b) => a.dueDate.getTime() - b.dueDate.getTime());
+  const upcomingBills = bills
+    .filter(b => !b.isPaid)
+    .sort((a,b) => a.dueDate.getTime() - b.dueDate.getTime())
+    .slice(0, 4);
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <div>
-          <CardTitle>Pengingat Tagihan</CardTitle>
-          <CardDescription>Pembayaran mendatang yang perlu Anda lakukan.</CardDescription>
-        </div>
-         <Button variant="ghost" size="icon">
-          <Bell className="h-5 w-5 text-primary" />
-        </Button>
+      <CardHeader>
+        <CardTitle>Pengingat Tagihan</CardTitle>
+        <CardDescription>Tagihan yang akan datang dalam waktu dekat.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
-          {upcomingBills.map((bill: Bill) => (
-            <div key={bill.id} className="flex items-center justify-between p-2 rounded-lg transition-colors hover:bg-muted/50">
-              <div className="flex items-center gap-4">
-                 <div className={`flex h-10 w-10 items-center justify-center rounded-full ${bill.isPaid ? 'bg-green-100' : 'bg-red-100'} dark:bg-opacity-20`}>
-                    {bill.isPaid ? 
-                        <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400" /> : 
-                        <Bell className="h-5 w-5 text-red-600 dark:text-red-400" />
-                    }
+        {upcomingBills.length > 0 ? (
+          <div className="space-y-4">
+            {upcomingBills.map((bill: Bill) => (
+              <div key={bill.id} className="flex items-center justify-between p-2 -m-2 rounded-lg transition-colors hover:bg-muted/50">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                      <Bell className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-medium">{bill.name}</p>
+                    <p className="text-sm text-muted-foreground">
+                      Rp{bill.amount.toLocaleString('id-ID')}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-medium">{bill.name}</p>
-                  <p className="text-sm text-muted-foreground">
-                    Jatuh tempo pada {format(bill.dueDate, 'dd MMM yyyy', { locale: id })}
-                  </p>
+                <div className="text-right shrink-0">
+                  <DueDateBadge dueDate={bill.dueDate} />
                 </div>
               </div>
-              <div className="text-right">
-                <p className="font-semibold text-lg">Rp{bill.amount.toLocaleString('id-ID')}</p>
-                {bill.isPaid ? <Badge variant="outline" className="border-green-500 text-green-600 dark:text-green-400">Lunas</Badge> : <DueDateBadge dueDate={bill.dueDate} />}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center text-muted-foreground py-8">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-green-500" />
+            <p className="mt-4">Semua tagihan sudah lunas!</p>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

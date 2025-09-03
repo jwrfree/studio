@@ -1,7 +1,8 @@
+
 'use client';
 
 import * as React from 'react';
-import { Pie, PieChart, Cell } from 'recharts';
+import { Pie, PieChart, Cell, Tooltip } from 'recharts';
 
 import {
   Card,
@@ -58,22 +59,23 @@ export function ExpenseChart() {
           className="mx-auto aspect-square max-h-[300px]"
         >
           <PieChart>
-             <ChartTooltip
+             <Tooltip
               cursor={false}
-              content={<ChartTooltipContent hideLabel formatter={(value, name, props) => [ `Rp${Number(value).toLocaleString('id-ID')}`, name ]} />}
+              content={<ChartTooltipContent hideLabel formatter={(value, name) => [ `Rp${Number(value).toLocaleString('id-ID')}`, name ]} />}
             />
             <Pie
               data={expenseData}
               dataKey="value"
               nameKey="name"
               innerRadius={60}
-              strokeWidth={5}
+              strokeWidth={2}
+              activeIndex={0}
             >
                {expenseData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={chartConfig[entry.name]?.color} />
                 ))}
             </Pie>
-            <ChartLegend content={<ChartLegendContent nameKey="name" />} />
+            <ChartLegend content={<ChartLegendContent nameKey="name" className="text-xs" />} />
           </PieChart>
         </ChartContainer>
       </CardContent>

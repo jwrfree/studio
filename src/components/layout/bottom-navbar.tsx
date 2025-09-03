@@ -7,46 +7,50 @@ import { navItems } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { AddTransactionDialog } from '@/components/add-transaction-dialog';
 import { useState } from 'react';
-import { PlusCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Plus } from 'lucide-react';
 
 export function BottomNavbar() {
   const pathname = usePathname();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   
-  const mainNavItems = navItems.filter(item => ['Dasbor', 'Transaksi', 'Anggaran', 'Laporan'].includes(item.label));
-  const middleIndex = Math.floor(mainNavItems.length / 2);
-  
-  const navLinks = mainNavItems.map((item, index) => (
-     <Link
-        key={item.label}
-        href={item.href}
-        className={cn(
-          'inline-flex flex-col items-center justify-center px-5 hover:bg-muted dark:hover:bg-muted/50 group',
-          pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-        )}
-      >
-        <item.icon className="w-5 h-5 mb-1" />
-        <span className="text-xs">{item.label}</span>
-      </Link>
-  ));
-  
-  navLinks.splice(middleIndex, 0, (
-      <button
-        key="add-transaction"
-        onClick={() => setIsDialogOpen(true)}
-        className="inline-flex flex-col items-center justify-center px-5 text-primary group"
-      >
-        <PlusCircle className="w-8 h-8 mb-1" />
-        <span className="text-xs text-muted-foreground">Tambah</span>
-      </button>
-  ));
-
+  const mainNavItems = navItems.filter(item => !['Dompet', 'Pengaturan'].includes(item.label));
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-card border-t border-border">
-        <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
-          {navLinks}
+      <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-card border-t">
+        <div className="grid h-full grid-cols-5 max-w-lg mx-auto">
+          {mainNavItems.slice(0, 2).map((item) => (
+             <Link
+                key={item.label}
+                href={item.href}
+                className={cn(
+                  'inline-flex flex-col items-center justify-center font-medium px-2 group',
+                   pathname === item.href ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <item.icon className="w-5 h-5 mb-1" />
+                <span className="text-xs">{item.label}</span>
+              </Link>
+          ))}
+          <div className="flex items-center justify-center">
+            <Button size="icon" className="w-14 h-14 rounded-full shadow-lg -translate-y-4" onClick={() => setIsDialogOpen(true)}>
+                <Plus className="w-6 h-6" />
+            </Button>
+          </div>
+          {mainNavItems.slice(2).map((item) => (
+             <Link
+                key={item.label}
+                href={item.href}
+                className={cn(
+                  'inline-flex flex-col items-center justify-center font-medium px-2 group',
+                   pathname === item.href ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                <item.icon className="w-5 h-5 mb-1" />
+                <span className="text-xs">{item.label}</span>
+              </Link>
+          ))}
         </div>
       </div>
       <AddTransactionDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
