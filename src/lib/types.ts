@@ -76,3 +76,10 @@ export type Goal = {
   savedAmount: number;
   icon: LucideIcon;
 };
+
+export const FinancialSummaryOutputSchema = z.object({
+  summary: z.string().describe('A one or two sentence summary of the user\'s financial activity.'),
+  topCategory: z.string().describe('The spending category with the highest total amount.'),
+  suggestion: z.string().describe('A smart, actionable suggestion for the user based on their spending.'),
+});
+export type FinancialSummaryOutput = z.infer<typeof FinancialSummaryOutputSchema>;

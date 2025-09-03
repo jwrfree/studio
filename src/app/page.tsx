@@ -11,6 +11,7 @@ import { BudgetSummary } from '@/components/dashboard/budget-summary';
 import { BillReminders } from '@/components/dashboard/bill-reminders';
 import { NetWorthCard } from '@/components/dashboard/net-worth-card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { AISummary } from '@/components/dashboard/ai-summary';
 
 
 export default function DashboardPage() {
@@ -54,6 +55,7 @@ export default function DashboardPage() {
       </header>
       <div className="space-y-4 p-4">
         <StatsCards />
+        <AISummary />
         <NetWorthCard />
         <RecentTransactions limit={6} />
         <BalanceChart />
