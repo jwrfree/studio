@@ -149,15 +149,15 @@ export default function WalletsPage() {
           const styles = walletStyles[wallet.type];
 
           return (
-            <Card key={wallet.id} className={cn("overflow-hidden border-2", styles.bg)}>
-              <CardContent className="flex items-start justify-between p-4">
+            <Card key={wallet.id} className={cn("overflow-hidden", styles.bg)}>
+              <CardContent className="flex items-center justify-between p-4">
                 <div className="flex items-center gap-4">
                   <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", styles.iconBg)}>
                      <Icon className={cn("h-5 w-5", styles.text)} />
                   </div>
-                  <div className={styles.text}>
-                    <p className="font-semibold">{wallet.name}</p>
-                    <p className="text-2xl font-bold tracking-tight">
+                  <div>
+                    <p className={cn("font-semibold", styles.text)}>{wallet.name}</p>
+                    <p className={cn("text-2xl font-bold tracking-tight", styles.text)}>
                       Rp{wallet.balance.toLocaleString('id-ID')}
                     </p>
                   </div>
@@ -171,14 +171,14 @@ export default function WalletsPage() {
                     <DropdownMenuContent align="end">
                         <DrawerTrigger asChild>
                          <DropdownMenuItem onClick={() => openDrawer(wallet)}>
-                            <Pencil className="mr-2"/>
+                            <Pencil className="mr-2 h-4 w-4"/>
                             <span>Ubah</span>
                          </DropdownMenuItem>
                         </DrawerTrigger>
                          <AlertDialog>
                             <AlertDialogTrigger asChild>
                                 <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
-                                    <Trash2 className="mr-2"/>
+                                    <Trash2 className="mr-2 h-4 w-4"/>
                                     <span>Hapus</span>
                                 </DropdownMenuItem>
                             </AlertDialogTrigger>
@@ -208,9 +208,9 @@ export default function WalletsPage() {
       <DrawerContent className="max-w-lg mx-auto">
         <DrawerHeader className="text-left">
           <DrawerTitle>{currentWallet ? 'Ubah Dompet' : 'Tambah Dompet Baru'}</DrawerTitle>
-          <DrawerClose asChild>
+           <DrawerClose asChild>
             <Button variant="ghost" size="icon" className="absolute right-4 top-3">
-              <X />
+              <X className="h-4 w-4" />
             </Button>
           </DrawerClose>
         </DrawerHeader>
@@ -247,7 +247,7 @@ export default function WalletsPage() {
               </Select>
            </div>
           <div className="space-y-2">
-            <Label htmlFor="wallet-balance">Saldo</Label>
+            <Label htmlFor="wallet-balance">Saldo Awal</Label>
             <Input
               id="wallet-balance"
               type="number"
