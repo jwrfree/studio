@@ -34,7 +34,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { goals as initialGoals, Goal } from '@/lib/data';
-import { Plus, ArrowLeft, MoreVertical, X, LucideIcon, Plane, Camera, GraduationCap, Home, Car, Target } from 'lucide-react';
+import { Plus, ArrowLeft, MoreVertical, X, LucideIcon, Plane, Camera, GraduationCap, Home, Car, Target, Pencil, Trash2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import {
@@ -237,12 +237,14 @@ export default function GoalsPage() {
                         <DropdownMenuContent align="end">
                             <DrawerTrigger asChild>
                             <DropdownMenuItem onClick={() => openDrawer(goal)}>
+                                <Pencil className="mr-2 h-4 w-4" />
                                 <span>Ubah</span>
                             </DropdownMenuItem>
                             </DrawerTrigger>
                             <AlertDialog>
                                 <AlertDialogTrigger asChild>
                                     <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                                        <Trash2 className="mr-2 h-4 w-4" />
                                         <span>Hapus</span>
                                     </DropdownMenuItem>
                                 </AlertDialogTrigger>

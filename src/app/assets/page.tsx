@@ -32,7 +32,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { assets as initialAssets, Asset } from '@/lib/data';
-import { Plus, Trash2, ArrowLeft, MoreVertical, Laptop, Car, Home, X, Calendar as CalendarIcon } from 'lucide-react';
+import { Plus, Trash2, ArrowLeft, MoreVertical, Laptop, Car, Home, X, Calendar as CalendarIcon, Pencil } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -221,12 +221,14 @@ export default function AssetsPage() {
                     <DropdownMenuContent align="end">
                         <DrawerTrigger asChild>
                          <DropdownMenuItem onClick={() => openDrawer(asset)}>
+                            <Pencil className="mr-2 h-4 w-4" />
                             <span>Ubah</span>
                          </DropdownMenuItem>
                         </DrawerTrigger>
                          <AlertDialog>
                             <AlertDialogTrigger asChild>
                                 <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                                    <Trash2 className="mr-2 h-4 w-4" />
                                     <span>Hapus</span>
                                 </DropdownMenuItem>
                             </AlertDialogTrigger>

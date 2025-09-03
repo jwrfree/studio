@@ -32,7 +32,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { liabilities as initialLiabilities, Liability } from '@/lib/data';
-import { Plus, Trash2, ArrowLeft, MoreVertical, X, Calendar as CalendarIcon, LucideIcon, Home, Car, BookOpen, CreditCard } from 'lucide-react';
+import { Plus, Trash2, ArrowLeft, MoreVertical, X, Calendar as CalendarIcon, LucideIcon, Home, Car, BookOpen, CreditCard, Pencil } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -249,12 +249,14 @@ export default function LiabilitiesPage() {
                     <DropdownMenuContent align="end">
                         <DrawerTrigger asChild>
                          <DropdownMenuItem onClick={() => openDrawer(liability)}>
+                            <Pencil className="mr-2 h-4 w-4" />
                             <span>Ubah</span>
                          </DropdownMenuItem>
                         </DrawerTrigger>
                          <AlertDialog>
                             <AlertDialogTrigger asChild>
                                 <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                                    <Trash2 className="mr-2 h-4 w-4" />
                                     <span>Hapus</span>
                                 </DropdownMenuItem>
                             </AlertDialogTrigger>

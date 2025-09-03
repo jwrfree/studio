@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -6,7 +7,7 @@ import type { Budget } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
-import { PiggyBank, Plus, X } from 'lucide-react';
+import { PiggyBank, Plus, X, Pencil } from 'lucide-react';
 import {
   Drawer,
   DrawerContent,
@@ -176,35 +177,38 @@ export default function BudgetsPage() {
                 const isOverBudget = percentage > 100;
 
                 return (
-                    <Card key={budget.category} className="cursor-pointer" onClick={() => openDrawer(budget)}>
-                    <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2">
-                        {category ? (
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                                <category.icon className={cn("h-5 w-5", category.color)} />
+                    <Card key={budget.category} className="relative">
+                        <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 text-muted-foreground" onClick={() => openDrawer(budget)}>
+                            <Pencil className="h-4 w-4" />
+                        </Button>
+                        <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2 pr-12">
+                            {category ? (
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                                    <category.icon className={cn("h-5 w-5", category.color)} />
+                                </div>
+                            ) : (
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                                <PiggyBank className="h-5 w-5 text-muted-foreground" />
+                                </div>
+                            )}
+                            <div className="flex-1">
+                                <CardTitle>{budget.category}</CardTitle>
                             </div>
-                        ) : (
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-                            <PiggyBank className="h-5 w-5 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="mb-2">
+                                <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
                             </div>
-                        )}
-                        <div className="flex-1">
-                            <CardTitle>{budget.category}</CardTitle>
-                        </div>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="mb-2">
-                            <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
-                        </div>
-                        <div className="text-body-sm text-muted-foreground">
-                            <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
-                                Rp{budget.spent.toLocaleString('id-ID')}
-                            </span>
-                            <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
-                        </div>
-                        {isOverBudget && (
-                        <p className="text-caption text-destructive mt-1">Anda telah melebihi anggaran!</p>
-                        )}
-                    </CardContent>
+                            <div className="text-body-sm text-muted-foreground">
+                                <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
+                                    Rp{budget.spent.toLocaleString('id-ID')}
+                                </span>
+                                <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
+                            </div>
+                            {isOverBudget && (
+                            <p className="text-caption text-destructive mt-1">Anda telah melebihi anggaran!</p>
+                            )}
+                        </CardContent>
                     </Card>
                 );
                 })}

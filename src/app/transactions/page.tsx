@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -33,7 +34,7 @@ import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp, Trash2, Filter, ArrowRightLeft } from 'lucide-react';
+import { ArrowDown, ArrowUp, Trash2, Filter, ArrowRightLeft, Pencil } from 'lucide-react';
 import { TransactionFilterDrawer } from '@/components/transactions/transaction-filter-drawer';
 import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
@@ -78,7 +79,9 @@ export default function TransactionsPage() {
       setTransactions(updatedTransactions);
       initialTransactions.splice(0, initialTransactions.length, ...updatedTransactions); // Update the source data
       toast({ title: "Sukses", description: "Transaksi berhasil dihapus." });
-      setIsEditOpen(false);
+      if (isEditOpen) {
+        setIsEditOpen(false);
+      }
   };
 
   const filteredTransactions = useMemo(() => {
@@ -127,18 +130,18 @@ export default function TransactionsPage() {
                 <Table>
                   <TableBody>
                     {filteredTransactions.map((transaction) => (
-                      <TableRow key={transaction.id} onClick={() => openEditDialog(transaction)} className="cursor-pointer">
-                        <TableCell className="p-3">
+                      <TableRow key={transaction.id} className="group">
+                        <TableCell className="p-3" onClick={() => openEditDialog(transaction)}>
                           <div className="flex items-center gap-3">
                             <CategoryIcon categoryName={transaction.category} />
-                            <div className="flex-1">
+                            <div className="flex-1 cursor-pointer">
                               <p className="text-body-sm font-semibold">{transaction.description}</p>
                               <p className="text-caption text-muted-foreground">
                                 {format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}
                               </p>
                             </div>
                             <div className={cn(
-                                'text-body-sm font-semibold flex items-center justify-end gap-1',
+                                'text-body-sm font-semibold flex items-center justify-end gap-1 cursor-pointer',
                                 transaction.type === 'income' ? 'text-success' : 'text-foreground'
                             )}>
                               {transaction.type === 'income' ? (
@@ -149,6 +152,34 @@ export default function TransactionsPage() {
                               <span>Rp{transaction.amount.toLocaleString('id-ID')}</span>
                             </div>
                           </div>
+                        </TableCell>
+                        <TableCell className="p-0 pr-3 w-20">
+                            <div className="flex items-center justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" onClick={() => openEditDialog(transaction)}>
+                                    <Pencil className="h-4 w-4" />
+                                </Button>
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive">
+                                            <Trash2 className="h-4 w-4" />
+                                        </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                        <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
+                                        </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                        <AlertDialogCancel>Batal</AlertDialogCancel>
+                                        <AlertDialogAction onClick={() => handleTransactionDelete(transaction.id)}>
+                                            Hapus
+                                        </AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                            </div>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -171,37 +202,11 @@ export default function TransactionsPage() {
             <DialogTitle>Ubah Transaksi</DialogTitle>
           </DialogHeader>
           {transactionToEdit && (
-            <>
-              <AddTransactionForm
+            <AddTransactionForm
                 transaction={transactionToEdit}
                 onSubmit={handleTransactionUpdate}
                 onCancel={() => setIsEditOpen(false)}
-              />
-              <DialogFooter className="sm:justify-start pt-4">
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="destructive" className="w-full sm:w-auto">
-                      <Trash2 className="mr-2 h-4 w-4" />
-                      Hapus Transaksi
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Batal</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => handleTransactionDelete(transactionToEdit.id)}>
-                        Hapus
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </DialogFooter>
-            </>
+            />
           )}
         </DialogContent>
       </Dialog>

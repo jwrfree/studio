@@ -229,7 +229,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 name="wallet"
                 render={({ field }) => (
                     <Select onValueChange={field.onChange} value={field.value}>
-                        <SelectTrigger variant="filled" className="w-full">
+                        <SelectTrigger className="w-full">
                             <SelectValue placeholder="Pilih dompet" />
                         </SelectTrigger>
                         <SelectContent>
@@ -250,7 +250,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                     control={form.control}
                     name="description"
                     render={({ field }) => (
-                        <Input variant="filled" placeholder="Tulis deskripsi singkat (opsional)" {...field} />
+                        <Input placeholder="Tulis deskripsi singkat (opsional)" {...field} />
                     )}
                     />
             </div>
@@ -264,7 +264,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                     <Popover>
                         <PopoverTrigger asChild>
                             <Button
-                            variant={'filled'}
+                            variant={'outline'}
                             className={cn(
                                 'w-full justify-start text-left font-normal',
                                 !field.value && 'text-muted-foreground'

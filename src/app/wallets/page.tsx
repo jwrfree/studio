@@ -241,12 +241,11 @@ export default function WalletsPage() {
               value={walletName}
               onChange={(e) => setWalletName(e.target.value)}
               placeholder="cth. Rekening Bank"
-              disabled={!!currentWallet}
             />
           </div>
            <div className="space-y-2">
               <Label htmlFor="wallet-type">Tipe Dompet</Label>
-              <Select value={walletType} onValueChange={(value) => setWalletType(value as WalletType)} disabled={!!currentWallet}>
+              <Select value={walletType} onValueChange={(value) => setWalletType(value as WalletType)}>
                   <SelectTrigger id="wallet-type">
                       <SelectValue placeholder="Pilih tipe dompet" />
                   </SelectTrigger>
