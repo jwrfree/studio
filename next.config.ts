@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    instrumentationHook: true,
+  },
 };
 
 // Disable PWA when using Turbopack, as it's not yet fully compatible.
