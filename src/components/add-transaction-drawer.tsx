@@ -48,12 +48,12 @@ const transactionFormSchema = z.object({
 
 type TransactionFormValues = z.infer<typeof transactionFormSchema>;
 
-interface AddTransactionSheetProps {
+interface AddTransactionDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetProps) {
+export function AddTransactionDrawer({ open, onOpenChange }: AddTransactionDrawerProps) {
   const { toast } = useToast();
   const router = useRouter();
   const form = useForm<TransactionFormValues>({
@@ -93,7 +93,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="overflow-y-auto">
+      <SheetContent side="bottom" className="overflow-y-auto h-[90vh]">
         <SheetHeader>
           <SheetTitle>Tambah Transaksi Baru</SheetTitle>
           <SheetDescription>
