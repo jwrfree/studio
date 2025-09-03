@@ -55,11 +55,11 @@ const walletIcons: { [key in WalletType]: React.ElementType } = {
   investment: TrendingUp,
 };
 
-const walletGradients: { [key in WalletType]: string } = {
-  bank: 'from-blue-500 to-blue-600',
-  'credit-card': 'from-slate-600 to-slate-800',
-  cash: 'from-green-500 to-green-600',
-  investment: 'from-purple-500 to-purple-600',
+const walletStyles: { [key in WalletType]: { bg: string, text: string, iconBg: string } } = {
+  bank: { bg: 'bg-blue-100/50 dark:bg-blue-900/30', text: 'text-blue-800 dark:text-blue-200', iconBg: 'bg-blue-200/80 dark:bg-blue-900/60' },
+  'credit-card': { bg: 'bg-slate-100 dark:bg-slate-800/50', text: 'text-slate-800 dark:text-slate-200', iconBg: 'bg-slate-200/80 dark:bg-slate-800/80' },
+  cash: { bg: 'bg-green-100/50 dark:bg-green-900/30', text: 'text-green-800 dark:text-green-200', iconBg: 'bg-green-200/80 dark:bg-green-900/60' },
+  investment: { bg: 'bg-purple-100/50 dark:bg-purple-900/30', text: 'text-purple-800 dark:text-purple-200', iconBg: 'bg-purple-200/80 dark:bg-purple-900/60' },
 };
 
 
@@ -151,16 +151,16 @@ export default function WalletsPage() {
 
         {walletList.map((wallet) => {
           const Icon = walletIcons[wallet.type];
-          const gradient = walletGradients[wallet.type];
+          const styles = walletStyles[wallet.type];
 
           return (
-            <Card key={wallet.id} className={cn("text-primary-foreground overflow-hidden", gradient)}>
+            <Card key={wallet.id} className={cn("overflow-hidden border-2", styles.bg)}>
               <CardContent className="flex items-start justify-between p-4">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/20">
-                     <Icon className="h-5 w-5" />
+                  <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", styles.iconBg)}>
+                     <Icon className={cn("h-5 w-5", styles.text)} />
                   </div>
-                  <div>
+                  <div className={styles.text}>
                     <p className="font-semibold">{wallet.name}</p>
                     <p className="text-2xl font-bold tracking-tight">
                       Rp{wallet.balance.toLocaleString('id-ID')}
@@ -169,7 +169,7 @@ export default function WalletsPage() {
                 </div>
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="-mr-2 h-8 w-8 hover:bg-white/20 focus-visible:ring-white/50">
+                        <Button variant="ghost" size="icon" className={cn("-mr-2 h-8 w-8", styles.text, "hover:bg-black/10 dark:hover:bg-white/10")}>
                             <MoreVertical className="h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
