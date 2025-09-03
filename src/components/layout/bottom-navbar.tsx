@@ -20,19 +20,10 @@ export function BottomNavbar() {
          style={{ paddingBottom: 'env(safe-area-inset-bottom)'}}>
       <div className="grid h-16 max-w-lg grid-cols-4 mx-auto font-medium">
         {navItems.map((item) => {
-            const isMoreItem = item.href === '/more';
             const isDashboard = item.href === '/';
-
-            const isActive = isDashboard 
-                ? pathname === '/' 
-                : (pathname.startsWith(item.href) && item.href !== '/') || (isMoreItem && (
-                    pathname === '/more' || 
-                    pathname === '/reports' || 
-                    pathname === '/assets' || 
-                    pathname === '/liabilities' || 
-                    pathname === '/wallets' || 
-                    pathname === '/settings'
-                ));
+            // A page is active if the current path is exactly the item's href,
+            // or if it's not the dashboard and the path starts with the item's href.
+            const isActive = isDashboard ? pathname === '/' : pathname.startsWith(item.href);
 
           return (
             <Link
