@@ -1,3 +1,4 @@
+
 'use client';
 
 import { IncomeStatement } from '@/components/reports/income-statement';
@@ -40,7 +41,7 @@ export default function ReportsPage() {
       <div className="space-y-4 p-4">
         <IncomeStatement dateRange={dateRange} comparisonRange={comparisonRange} />
         <CashFlowChart />
-        <ExpenseChart dateRange={{from: startOfMonth(new Date()), to: endOfMonth(new Date())}}/>
+        <ExpenseChart dateRange={dateRange}/>
       </div>
     </>
   );
