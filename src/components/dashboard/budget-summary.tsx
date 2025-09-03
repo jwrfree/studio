@@ -16,9 +16,9 @@ export function BudgetSummary() {
           <CardTitle>Ringkasan Anggaran</CardTitle>
           <CardDescription>Pengeluaran vs target bulanan.</CardDescription>
         </div>
-        <Button asChild variant="ghost" size="icon">
+        <Button asChild variant="link" size="sm" className="text-primary">
           <Link href="/budgets">
-            <MoreHorizontal className="h-5 w-5" />
+            Lihat Semua
           </Link>
         </Button>
       </CardHeader>

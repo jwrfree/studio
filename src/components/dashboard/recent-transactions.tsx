@@ -48,7 +48,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
           <CardDescription>Aktivitas keuangan terakhir Anda.</CardDescription>
         </div>
         {limit && (
-            <Button asChild variant="ghost" size="sm">
+            <Button asChild variant="link" size="sm" className="text-primary">
                 <Link href="/transactions">Lihat Semua</Link>
             </Button>
         )}
