@@ -90,7 +90,7 @@ export default function TransactionsPage() {
                                 </div>
                             </div>
                         </TableCell>
-                        <TableCell className="hidden sm:table-cell">{transaction.wallet}</TableCell>
+                        <TableCell className="hidden sm:table-cell p-2">{transaction.wallet}</TableCell>
                         <TableCell className="p-2 text-right">
                         <div className={cn(
                             'font-bold flex items-center justify-end gap-1',
