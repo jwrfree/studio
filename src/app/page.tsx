@@ -5,9 +5,6 @@ import { RecentTransactions } from '@/components/dashboard/recent-transactions';
 import { BudgetSummary } from '@/components/dashboard/budget-summary';
 import { BillReminders } from '@/components/dashboard/bill-reminders';
 import { AISummary } from '@/components/dashboard/ai-summary';
-import { Suspense } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
-
 
 export default function DashboardPage() {
   return (
@@ -18,9 +15,7 @@ export default function DashboardPage() {
       </header>
       <StatsCards />
       <RecentTransactions limit={6} />
-      <Suspense fallback={<Skeleton className="h-40 w-full" />}>
-        <AISummary />
-      </Suspense>
+      <AISummary />
       <BalanceChart />
       <BudgetSummary />
       <BillReminders />
