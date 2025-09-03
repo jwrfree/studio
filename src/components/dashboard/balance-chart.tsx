@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -84,8 +83,8 @@ export function BalanceChart() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Balance Trend</CardTitle>
-        <CardDescription>Your balance movement in the last 30 days.</CardDescription>
+        <CardTitle>Tren Saldo</CardTitle>
+        <CardDescription>Pergerakan saldo Anda dalam 30 hari terakhir.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={{}} className="h-[250px] w-full">

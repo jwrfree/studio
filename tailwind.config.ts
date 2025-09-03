@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 import plugin from 'tailwindcss/plugin';
 
@@ -100,13 +99,13 @@ export default {
           '@apply text-3xl font-bold tracking-tight lg:text-4xl': {},
         },
         '.text-heading-1': {
-          '@apply text-2xl font-bold tracking-tight': {},
-        },
-        '.text-heading-2': {
           '@apply text-xl font-bold tracking-tight': {},
         },
+        '.text-heading-2': {
+          '@apply text-lg font-bold tracking-tight': {},
+        },
         '.text-heading-3': {
-          '@apply text-lg font-semibold tracking-tight': {},
+          '@apply text-base font-semibold tracking-tight': {},
         },
         '.text-body': {
           '@apply text-base': {},

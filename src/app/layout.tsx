@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -34,7 +33,7 @@ export default function RootLayout({
           <AddTransactionDrawer>
             <div className="relative flex h-dvh w-screen flex-col bg-background">
               <div className="mx-auto flex h-full w-full max-w-lg flex-col">
-                  <main className="flex-1 overflow-y-auto">
+                  <main className="flex-1 overflow-y-auto pb-20">
                     {children}
                   </main>
                   <BottomNavbar />

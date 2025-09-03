@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useForm, Controller } from 'react-hook-form';
@@ -102,7 +101,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
 
   return (
      <form onSubmit={form.handleSubmit(handleFormSubmit)} className="flex flex-col h-full">
-        <header className="flex items-center justify-between p-4">
+        <header className="flex items-center justify-between p-4 border-b">
             <h2 className="text-lg font-semibold">Tambah Transaksi</h2>
             <Button type="button" variant="ghost" size="icon" onClick={onCancel}>
                 <X className="h-5 w-5" />
@@ -233,7 +232,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 />
             </div>
         </div>
-        <div className="p-4 mt-auto">
+        <div className="p-4 mt-auto border-t">
             <Button type="submit" className="w-full" size="lg">Simpan Transaksi</Button>
         </div>
     </form>

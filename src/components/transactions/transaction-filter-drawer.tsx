@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -9,7 +8,6 @@ import {
   DrawerTitle,
   DrawerTrigger,
   DrawerFooter,
-  DrawerClose,
 } from '@/components/ui/drawer';
 import {
   Select,
@@ -66,7 +64,7 @@ export function TransactionFilterDrawer({
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
       <DrawerTrigger asChild>{children}</DrawerTrigger>
-      <DrawerContent>
+      <DrawerContent className="max-w-lg mx-auto">
         <DrawerHeader>
           <DrawerTitle>Filter Transaksi</DrawerTitle>
         </DrawerHeader>
@@ -140,7 +138,7 @@ export function TransactionFilterDrawer({
             </Popover>
           </div>
         </div>
-        <DrawerFooter className="flex-row">
+        <DrawerFooter className="flex-row gap-2">
             <Button variant="ghost" className="w-full" onClick={handleReset}>
                 <FilterX className="mr-2 h-4 w-4" />
                 Reset

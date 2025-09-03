@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Drawer, DrawerContent } from '@/components/ui/drawer';
@@ -43,7 +42,7 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
         <Drawer open={isOpen} onOpenChange={setIsOpen} snapPoints={[0.9]} modal={false}>
             {children}
             <DrawerContent className="max-w-lg mx-auto">
-                <div className="h-[85dvh]">
+                <div className="h-[90dvh]">
                     <AddTransactionForm
                         onSubmit={handleAddTransaction}
                         onCancel={() => setIsOpen(false)}

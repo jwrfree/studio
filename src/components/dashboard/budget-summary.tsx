@@ -1,7 +1,6 @@
-
 'use client';
 
-import { budgets, categories, Category } from '@/lib/data';
+import { budgets, categories } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
@@ -26,7 +25,6 @@ export function BudgetSummary() {
       <CardContent>
         <div className="space-y-4">
           {budgets.slice(0, 4).map((budget) => {
-            const category = Object.values(categories).find(c => c.name === budget.category);
             const percentage = (budget.spent / budget.limit) * 100;
             const isOverBudget = percentage > 100;
 

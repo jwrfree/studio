@@ -1,9 +1,8 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { transactions, wallets } from '@/lib/data';
-import { DollarSign, TrendingUp, TrendingDown, Wallet } from 'lucide-react';
+import { TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { useMemo } from 'react';
 
 const StatCard = ({ title, value, icon: Icon, description, className }: { title: string; value: string; icon: React.ElementType; description: string; className?: string; }) => {

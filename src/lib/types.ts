@@ -1,4 +1,3 @@
-
 import type { LucideIcon } from 'lucide-react';
 import { z } from 'zod';
 
@@ -43,6 +42,7 @@ export type NavItem = {
   href: string;
   label: string;
   icon: LucideIcon;
+  isCentral?: boolean;
 };
 
 export type Liability = {

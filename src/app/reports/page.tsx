@@ -1,4 +1,3 @@
-
 'use client';
 
 import { IncomeStatement } from '@/components/reports/income-statement';
@@ -12,7 +11,7 @@ export default function ReportsPage() {
   
   return (
     <>
-      <header className="flex items-center gap-4 p-4">
+      <header className="flex items-center gap-2 p-4">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
           <ArrowLeft />
         </Button>

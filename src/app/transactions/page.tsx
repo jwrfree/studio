@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -38,13 +37,11 @@ import { ArrowDown, ArrowUp, Trash2, Filter, ArrowRightLeft } from 'lucide-react
 import { TransactionFilterDrawer } from '@/components/transactions/transaction-filter-drawer';
 import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
-import { Label } from '@/components/ui/label';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
   
   if (!category) {
-    // Return a default/fallback icon if category not found
     return (
       <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", "bg-muted")}>
         <ArrowRightLeft className={cn("h-5 w-5", "text-muted-foreground")} />
@@ -123,7 +120,7 @@ export default function TransactionsPage() {
           </Button>
         </TransactionFilterDrawer>
       </header>
-      <div className="flex-1 overflow-y-auto px-4">
+      <div className="px-4">
           {filteredTransactions.length > 0 ? (
             <Card>
               <CardContent className="p-0">
@@ -141,7 +138,7 @@ export default function TransactionsPage() {
                               </p>
                             </div>
                             <div className={cn(
-                                'font-bold text-sm flex items-center justify-end gap-1',
+                                'font-semibold text-sm flex items-center justify-end gap-1',
                                 transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
                             )}>
                               {transaction.type === 'income' ? (
@@ -160,7 +157,7 @@ export default function TransactionsPage() {
               </CardContent>
             </Card>
           ) : (
-            <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full">
+            <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-48">
               <p className="font-semibold">Tidak Ada Transaksi</p>
               <p className="text-sm">Tidak ada transaksi yang cocok dengan filter yang diterapkan.</p>
             </div>
@@ -211,5 +208,3 @@ export default function TransactionsPage() {
     </>
   );
 }
-
-    

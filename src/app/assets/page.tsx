@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,13 +10,13 @@ export default function AssetsPage() {
 
   return (
     <>
-      <header className="flex items-center gap-4 p-4">
+      <header className="flex items-center gap-2 p-4">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
           <ArrowLeft />
         </Button>
         <h1 className="text-heading-2">Aset</h1>
       </header>
-      <div className="p-4">
+      <div className="p-4 space-y-4">
         <Card>
           <CardHeader>
             <CardTitle>Segera Hadir</CardTitle>

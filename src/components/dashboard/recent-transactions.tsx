@@ -1,8 +1,7 @@
-
 'use client';
 
 import { transactions, categories } from '@/lib/data';
-import type { Category, Transaction } from '@/lib/types';
+import type { Category } from '@/lib/types';
 import {
   Table,
   TableBody,
@@ -13,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowRightLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 
@@ -21,7 +20,6 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
   
   if (!category) {
-    // Return a default/fallback icon if category not found
     return (
       <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", "bg-muted")}>
         <ArrowRightLeft className={cn("h-5 w-5", "text-muted-foreground")} />
@@ -60,18 +58,15 @@ export function RecentTransactions({ limit }: { limit?: number }) {
           <TableBody>
             {transactionsToShow.length > 0 ? transactionsToShow.map((transaction) => (
               <TableRow key={transaction.id}>
-                <TableCell className="p-2 px-4">
+                <TableCell className="p-3 px-4">
                   <div className="flex items-center gap-3">
                     <CategoryIcon categoryName={transaction.category} />
-                    <div>
-                      <p className="font-semibold text-sm">{transaction.description}</p>
+                    <div className="flex-1">
+                      <p className="font-semibold text-sm truncate">{transaction.description}</p>
                       <p className="text-xs text-muted-foreground">{format(new Date(transaction.date), 'dd MMM, HH:mm', { locale: id })}</p>
                     </div>
-                  </div>
-                </TableCell>
-                <TableCell className="p-2 px-4 text-right">
-                  <div className={cn(
-                      'font-bold text-sm flex items-center justify-end gap-1',
+                     <div className={cn(
+                      'font-semibold text-sm flex items-center justify-end gap-1',
                       transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
                   )}>
                       {transaction.type === 'income' ? 
@@ -79,6 +74,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
                         <ArrowDown className="h-4 w-4" />
                       }
                       <span>Rp{transaction.amount.toLocaleString('id-ID')}</span>
+                  </div>
                   </div>
                 </TableCell>
               </TableRow>
@@ -95,5 +91,3 @@ export function RecentTransactions({ limit }: { limit?: number }) {
     </Card>
   );
 }
-
-    

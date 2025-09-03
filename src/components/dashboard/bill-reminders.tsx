@@ -1,13 +1,10 @@
-
 'use client';
 
 import { bills, Bill } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Bell, CheckCircle2 } from 'lucide-react';
-import { format, differenceInDays } from 'date-fns';
-import { id } from 'date-fns/locale';
+import { differenceInDays } from 'date-fns';
 
 const DueDateBadge = ({ dueDate }: { dueDate: Date }) => {
     const today = new Date();
