@@ -15,8 +15,8 @@ body {
     --card-foreground: 224 71% 4%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71% 4%;
-    --muted: 215 20% 94%; /* Abu-abu terang */
-    --muted-foreground: 215 16% 47%; /* Abu-abu medium */
+    --muted: 215 20% 95%; /* Sedikit lebih terang dari sebelumnya */
+    --muted-foreground: 215 16% 40%; /* Lebih gelap untuk kontras lebih tinggi */
     --border: 215 20% 90%;
     --input: 215 20% 90%;
 
@@ -59,8 +59,8 @@ body {
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
-    --muted: 215 28% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 215 28% 15%; /* Sedikit lebih gelap */
+    --muted-foreground: 215 20% 75%; /* Lebih terang untuk kontras lebih tinggi */
     --border: 215 28% 17%;
     --input: 215 28% 17%;
 
