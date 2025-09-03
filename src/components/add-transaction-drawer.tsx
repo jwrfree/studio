@@ -146,7 +146,7 @@ export function AddTransactionDrawer({ open, onOpenChange }: AddTransactionDrawe
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Pilih kategori" />
-                      </SelectTrigger>
+                      </Trigger>
                     </FormControl>
                     <SelectContent>
                       {Object.values(categories).map((cat) => (
