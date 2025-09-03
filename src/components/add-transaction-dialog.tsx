@@ -259,7 +259,7 @@ export function AddTransactionDialog({ open, onOpenChange }: AddTransactionDialo
                 Isi detail di bawah ini untuk mencatat transaksi keuangan baru.
             </DrawerDescription>
           </DrawerHeader>
-          <div className="overflow-y-auto max-h-[70vh]">
+          <div className="overflow-y-auto max-h-[70vh] pb-4">
             <TransactionForm onFinished={onFinished} />
           </div>
         </DrawerContent>
