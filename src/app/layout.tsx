@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/layout/sidebar';
-import { AppHeader } from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
+import { BottomNavbar } from '@/components/layout/bottom-navbar';
 
 export const metadata: Metadata = {
   title: 'VerdeCap',
@@ -26,15 +24,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <SidebarProvider>
-          <div className="flex min-h-screen w-full bg-background dark:bg-muted/40">
-            <AppSidebar />
-            <div className="flex flex-1 flex-col">
-              <AppHeader />
-              <main className="flex-1 p-4 sm:p-6 md:p-8">{children}</main>
-            </div>
-          </div>
-        </SidebarProvider>
+        <div className="flex min-h-screen w-full flex-col bg-background dark:bg-muted/40">
+          <main className="flex-1 p-4 sm:p-6 md:p-8 mb-16">{children}</main>
+          <BottomNavbar />
+        </div>
         <Toaster />
       </body>
     </html>
