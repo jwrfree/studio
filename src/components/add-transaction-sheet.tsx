@@ -125,7 +125,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Pilih tipe transaksi" />
-                      </SelectTrigger>
+                      </Trigger>
                     </FormControl>
                     <SelectContent>
                       <SelectItem value="income">Pemasukan</SelectItem>
@@ -146,7 +146,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Pilih kategori" />
-                      </SelectTrigger>
+                      </Trigger>
                     </FormControl>
                     <SelectContent>
                       {Object.values(categories).map((cat) => (
