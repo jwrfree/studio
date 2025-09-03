@@ -69,7 +69,7 @@ export default function TransactionsPage() {
                 onDateChange={setDateFilter}
                 onReset={resetFilters}
             />
-            <div className="border rounded-md">
+            <div className="rounded-md">
                 <Table>
                 <TableHeader>
                     <TableRow>

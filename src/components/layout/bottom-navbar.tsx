@@ -18,7 +18,7 @@ export function BottomNavbar() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-0 left-0 z-50 w-full bg-card/95 backdrop-blur-sm border-t"
+    <div className="fixed bottom-0 left-0 z-50 w-full bg-card/95 backdrop-blur-sm"
          style={{ paddingBottom: 'env(safe-area-inset-bottom)'}}>
       <div className="grid h-16 max-w-lg grid-cols-5 mx-auto">
         {mainNavItems.map((item) => {
