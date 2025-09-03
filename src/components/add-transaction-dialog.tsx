@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Form,
   FormControl,
@@ -30,7 +30,34 @@ import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { Textarea } from '@/components/ui/textarea';
 import { categories, wallets } from '@/lib/data';
-import type { Transaction } from '@/lib/types';
+import type { Transaction, Category } from '@/lib/types';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { ScrollArea } from './ui/scroll-area';
+
+const CategorySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
+  return (
+    <ScrollArea className="h-48">
+      <RadioGroup value={value} onValueChange={onChange} className="grid grid-cols-3 gap-2">
+        {Object.values(categories).map((cat: Category) => (
+          <RadioGroupItem key={cat.name} value={cat.name} className="sr-only" id={`cat-${cat.name}`} />
+          <Label
+            htmlFor={`cat-${cat.name}`}
+            className={cn(
+                "flex flex-col items-center justify-center gap-2 rounded-lg p-2 border-2 border-muted bg-popover hover:bg-accent hover:text-accent-foreground cursor-pointer",
+                value === cat.name && "border-primary"
+            )}
+          >
+            <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", cat.bgColor)}>
+                <cat.icon className={cn("h-5 w-5", cat.color)} />
+            </div>
+            <span className="text-xs font-medium text-center">{cat.name}</span>
+          </Label>
+        ))}
+      </RadioGroup>
+    </ScrollArea>
+  );
+};
+
 
 const transactionFormSchema = z.object({
   amount: z.coerce.number().positive('Jumlah harus positif'),
@@ -64,11 +91,15 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
     defaultValues: transaction ? { ...transaction, date: new Date(transaction.date) } : defaultValues,
   });
 
+  const [transactionType, setTransactionType] = useState(form.getValues('type'));
+
   useEffect(() => {
     if (!transaction) {
       form.reset(defaultValues);
+      setTransactionType(defaultValues.type);
     } else {
       form.reset({ ...transaction, date: new Date(transaction.date) });
+      setTransactionType(transaction.type);
     }
   }, [transaction, form]);
 
@@ -90,22 +121,34 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 render={({ field }) => (
                     <FormItem>
                     <FormLabel>Tipe Transaksi</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Pilih tipe" />
-                        </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                        <SelectItem value="expense">Pengeluaran</SelectItem>
-                        <SelectItem value="income">Pemasukan</SelectItem>
-                        </SelectContent>
-                    </Select>
+                     <Controller
+                        control={form.control}
+                        name="type"
+                        render={({ field }) => (
+                            <RadioGroup 
+                                className="grid grid-cols-2 gap-2" 
+                                value={field.value} 
+                                onValueChange={(value) => {
+                                    field.onChange(value);
+                                    setTransactionType(value as 'income' | 'expense');
+                                }}
+                            >
+                                <RadioGroupItem value="expense" id="expense" className="peer sr-only" />
+                                <Label htmlFor="expense" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                    Pengeluaran
+                                </Label>
+                                <RadioGroupItem value="income" id="income" className="peer sr-only" />
+                                <Label htmlFor="income" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                    Pemasukan
+                                </Label>
+                            </RadioGroup>
+                        )}
+                    />
                     <FormMessage />
                     </FormItem>
                 )}
             />
-            <FormField
+             <FormField
               control={form.control}
               name="amount"
               render={({ field }) => (
@@ -119,28 +162,17 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
               )}
             />
             <FormField
-            control={form.control}
-            name="category"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>Kategori</FormLabel>
-                <Select onValueChange={field.onChange} value={field.value}>
-                    <FormControl>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Pilih kategori" />
-                    </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                    {Object.values(categories).map((cat) => (
-                        <SelectItem key={cat.name} value={cat.name}>
-                        {cat.name}
-                        </SelectItem>
-                    ))}
-                    </SelectContent>
-                </Select>
-                <FormMessage />
-                </FormItem>
-            )}
+                control={form.control}
+                name="category"
+                render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Kategori</FormLabel>
+                        <FormControl>
+                           <CategorySelector value={field.value} onChange={field.onChange} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )}
             />
             <FormField
             control={form.control}

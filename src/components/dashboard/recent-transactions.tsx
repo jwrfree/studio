@@ -1,7 +1,8 @@
 
 'use client';
 
-import { transactions, categories, Category } from '@/lib/data';
+import { transactions, categories } from '@/lib/data';
+import type { Category, Transaction } from '@/lib/types';
 import {
   Table,
   TableBody,
@@ -19,7 +20,14 @@ import { Button } from '../ui/button';
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
   
-  if (!category) return null;
+  if (!category) {
+    // Return a default/fallback icon if category not found
+    return (
+      <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", "bg-muted")}>
+        <ArrowRightLeft className={cn("h-5 w-5", "text-muted-foreground")} />
+      </div>
+    );
+  }
   
   return (
     <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", category.bgColor)}>
@@ -53,7 +61,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
             {transactionsToShow.length > 0 ? transactionsToShow.map((transaction) => (
               <TableRow key={transaction.id}>
                 <TableCell className="p-2 px-4">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-3">
                     <CategoryIcon categoryName={transaction.category} />
                     <div>
                       <p className="font-semibold text-sm">{transaction.description}</p>
@@ -87,3 +95,5 @@ export function RecentTransactions({ limit }: { limit?: number }) {
     </Card>
   );
 }
+
+    

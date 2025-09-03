@@ -34,15 +34,23 @@ import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp, Trash2, Filter } from 'lucide-react';
+import { ArrowDown, ArrowUp, Trash2, Filter, ArrowRightLeft } from 'lucide-react';
 import { TransactionFilterDrawer } from '@/components/transactions/transaction-filter-drawer';
 import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
+import { Label } from '@/components/ui/label';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
   
-  if (!category) return null;
+  if (!category) {
+    // Return a default/fallback icon if category not found
+    return (
+      <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", "bg-muted")}>
+        <ArrowRightLeft className={cn("h-5 w-5", "text-muted-foreground")} />
+      </div>
+    );
+  }
   
   return (
     <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", category.bgColor)}>
@@ -203,3 +211,5 @@ export default function TransactionsPage() {
     </>
   );
 }
+
+    
