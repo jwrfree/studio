@@ -1,4 +1,4 @@
-import { instrument } from '@genkit-ai/googleai/instrumentation';
+import { instrument } from '@genkit-ai/googleai';
 
 export async function register() {
   await instrument();
