@@ -175,7 +175,7 @@ export default function WalletsPage() {
                      <Icon className={cn("h-5 w-5", styles.text)} />
                   </div>
                   <div>
-                    <p className={cn("font-semibold", styles.text)}>{wallet.name}</p>
+                    <p className={cn("text-heading-3", styles.text)}>{wallet.name}</p>
                     <p className={cn("text-2xl font-bold tracking-tight", styles.text)}>
                       Rp{wallet.balance.toLocaleString('id-ID')}
                     </p>
