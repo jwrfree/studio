@@ -23,16 +23,17 @@ import {
   type AuthenticationResponseJSON,
 } from '@simplewebauthn/server';
 import { db } from '@/lib/firebase';
-import { collection, query, where, getDocs, addDoc, doc, updateDoc, setDoc, getDoc } from 'firebase/firestore';
+import { collection, query, where, getDocs, addDoc, doc, updateDoc, setDoc, getDoc, serverTimestamp, deleteDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import { initializeApp, getApps, App, credential } from 'firebase-admin/app';
+import base64url from 'base64url';
 
 // In a real app, use a unique identifier for the relying party (your website).
 const rpName = 'VerdeCap';
 // This should be your domain in production.
 const rpID = process.env.NODE_ENV === 'development' ? 'localhost' : (process.env.NEXT_PUBLIC_RP_ID || 'your-production-domain.com');
 // This should be your website's origin.
-const origin = process.env.NODE_ENV === 'development' ? 'http://localhost:9002' : (process.env.NEXT_PUBLIC_ORIGIN || 'https://your-production-domain.com');
+const origin = process.env.NODE_ENV === 'development' ? `http://${rpID}:9002` : (process.env.NEXT_PUBLIC_ORIGIN || `https://${rpID}`);
 
 
 // Helper to initialize Firebase Admin SDK, ensuring it's only done once.
@@ -40,10 +41,13 @@ function getFirebaseAdminApp(): App {
   if (getApps().length > 0) {
     return getApps()[0];
   }
-   // This expects the service account to be in a base64 encoded environment variable.
-   // This is a common practice for environments like Vercel or Firebase Cloud Functions.
+  
+  if (!process.env.FIREBASE_SERVICE_ACCOUNT_BASE64) {
+      throw new Error('FIREBASE_SERVICE_ACCOUNT_BASE64 environment variable is not set.');
+  }
+
   const serviceAccount = JSON.parse(
-    Buffer.from(process.env.FIREBASE_SERVICE_ACCOUNT_BASE64!, 'base64').toString('ascii')
+    Buffer.from(process.env.FIREBASE_SERVICE_ACCOUNT_BASE64, 'base64').toString('utf-8')
   );
 
   return initializeApp({
@@ -108,7 +112,7 @@ export const registerPasskey = ai.defineFlow(
             
             // Store the new authenticator in Firestore, associated with the user.
             await addDoc(userAuthenticatorsCollection, {
-                credentialID: Buffer.from(credentialID).toString('base64url'),
+                credentialID: base64url.encode(credentialID),
                 credentialPublicKey: Buffer.from(credentialPublicKey).toString('base64'),
                 counter,
                 transports: registration.response.transports,
@@ -127,7 +131,7 @@ export const registerPasskey = ai.defineFlow(
         const existingAuthenticators = querySnapshot.docs.map(doc => {
             const data = doc.data();
             return {
-                id: Buffer.from(data.credentialID, 'base64url'),
+                id: base64url.toBuffer(data.credentialID),
                 type: 'public-key',
                 transports: data.transports,
             };
@@ -139,22 +143,19 @@ export const registerPasskey = ai.defineFlow(
             userID: input.uid,
             userName: input.email,
             timeout: 60000,
-            attestationType: 'none', // 'none' is simplest, 'direct' or 'indirect' are more secure.
+            attestationType: 'none',
             excludeCredentials: existingAuthenticators,
             authenticatorSelection: {
-                residentKey: 'required', // 'residentKey' makes the passkey "discoverable"
-                userVerification: 'required', // Require fingerprint, face, or PIN
+                residentKey: 'required',
+                userVerification: 'required',
             },
         };
 
         const options = await generateRegistrationOptions(opts);
         
-        // Store the challenge temporarily for the user to be verified in the next step.
         const userDocRef = doc(db, 'users', input.uid);
         await setDoc(userDocRef, { currentChallenge: options.challenge }, { merge: true });
 
-        // The options need to be sent to the client as-is.
-        // We handle ArrayBuffer to base64 conversion on the client hook.
         return { options };
     }
   }
@@ -189,19 +190,20 @@ export const verifyPasskey = ai.defineFlow(
         if (input.authenticationResponse) {
             const response = input.authenticationResponse as AuthenticationResponseJSON;
             const userHandle = response.response.userHandle;
+            
+            if (!userHandle) throw new Error("User handle not found in response.");
 
-            if (!userHandle) {
-                throw new Error("User handle not found in response. Cannot perform login.");
+            const uid = userHandle; // In our client hook, we are encoding this as a raw string
+            const challengesCollection = collection(db, 'passkeyChallenges');
+            const challengeQuery = query(challengesCollection, where('uid', '==', uid));
+            const challengeSnapshot = await getDocs(challengeQuery);
+            
+            if (challengeSnapshot.empty) {
+                throw new Error("Challenge not found for this user. Please try again.");
             }
-            const uid = Buffer.from(userHandle, 'base64url').toString('utf-8');
-            const userDocRef = doc(db, 'users', uid);
-            const userDoc = await getDoc(userDocRef);
-
-            if (!userDoc.exists() || !userDoc.data()?.currentChallenge) {
-                throw new Error('User or challenge not found.');
-            }
-            const expectedChallenge = userDoc.data()?.currentChallenge;
-
+            const challengeDoc = challengeSnapshot.docs[0];
+            const expectedChallenge = challengeDoc.data().challenge;
+            
             // Find the authenticator that the user is trying to log in with.
             const authenticatorsCollection = collection(db, 'users', uid, 'authenticators');
             const q = query(authenticatorsCollection, where('credentialID', '==', response.id));
@@ -222,7 +224,7 @@ export const verifyPasskey = ai.defineFlow(
                     expectedOrigin: origin,
                     expectedRPID: rpID,
                     authenticator: {
-                        credentialID: Buffer.from(authenticator.credentialID, 'base64url'),
+                        credentialID: base64url.toBuffer(authenticator.credentialID),
                         credentialPublicKey: Buffer.from(authenticator.credentialPublicKey, 'base64'),
                         counter: authenticator.counter,
                         transports: authenticator.transports,
@@ -237,15 +239,9 @@ export const verifyPasskey = ai.defineFlow(
             const { verified, authenticationInfo } = verification;
 
             if (verified) {
-                // Update the authenticator's counter to prevent replay attacks.
-                await updateDoc(authenticatorDoc.ref, {
-                    counter: authenticationInfo.newCounter,
-                });
-                
-                // Clear the challenge.
-                await updateDoc(userDocRef, { currentChallenge: null });
+                await updateDoc(authenticatorDoc.ref, { counter: authenticationInfo.newCounter });
+                await deleteDoc(challengeDoc.ref); // Delete the used challenge
 
-                // If verification is successful, create a custom Firebase token for the user.
                 const customToken = await getAuth(adminApp).createCustomToken(uid);
                 return { verified: true, customToken };
             }
@@ -254,9 +250,6 @@ export const verifyPasskey = ai.defineFlow(
         } 
         // --- Step 1 of Login: Generating options for the browser ---
         else {
-             // For a "discoverable" credential (resident key), we don't know the user yet.
-             // We generate a challenge and let the browser/OS prompt the user to select a passkey.
-             // The response will contain the userHandle (our UID) which we use to look up the user.
             const opts: GenerateAuthenticationOptionsOpts = {
                 timeout: 60000,
                 userVerification: 'required',
@@ -264,37 +257,24 @@ export const verifyPasskey = ai.defineFlow(
             };
             const options = await generateAuthenticationOptions(opts);
             
-            // This is the tricky part of discoverable credentials. We need to store the challenge
-            // in a way that we can retrieve it after we know who the user is.
-            // A simple (but not perfectly scalable) approach is to store the challenge
-            // on the user's document once they are identified from the response.
-            // For this flow, we will assume a discoverable credential flow where the user
-            // will be identified by the `userHandle` in the response. We need to persist
-            // this challenge somewhere temporarily. Let's assume we get the email first.
-            //
-            // A simpler flow is to ask for email, find the user, get their credentials,
-            // and set `allowCredentials`. But for a true passwordless flow:
-            
-            // For now, we will assume we know the user. In the real app, the UI would
-            // ask for an email first if multiple users have passkeys on one device.
-            // Our current simplified implementation stores the challenge on the user doc,
-            // but we don't know the user yet.
-            // Let's modify the flow: The client must tell us the user who is trying to log in.
-            // This prompt is a simplification. The logic in the login page doesn't provide user id.
-            // So we will stick to a global challenge that is overwritten on each login attempt.
-            // This has security implications in a high-traffic production app, but is okay for this context.
-            // A better production system would use a temporary collection with TTLs for challenges.
-
-            // The login flow in the UI does not ask for user identifier first, so we have to use the userHandle from the response.
-            // This means we cannot store the challenge on the user document beforehand.
-            // Let's get ALL users and store the challenge on ALL of them. This is not ideal but will work for this demo.
+            // This is a temporary solution. In a production app, you would want a more robust
+            // way to associate this challenge with the user attempt, maybe via a temporary session ID.
+            // For now, we will store a challenge for each registered user.
             const usersCollection = collection(db, 'users');
             const allUsersSnapshot = await getDocs(usersCollection);
+            const challengesCollection = collection(db, 'passkeyChallenges');
+            
             for (const userDoc of allUsersSnapshot.docs) {
-                await updateDoc(userDoc.ref, { currentChallenge: options.challenge });
+                 await addDoc(challengesCollection, {
+                    challenge: options.challenge,
+                    uid: userDoc.id,
+                    createdAt: serverTimestamp() // Add a timestamp for TTL policy
+                });
             }
            
             return { options };
         }
     }
 );
+
+    

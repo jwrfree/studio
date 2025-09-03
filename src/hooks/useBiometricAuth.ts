@@ -12,26 +12,13 @@ import type {
     RegistrationResponseJSON,
     AuthenticationResponseJSON,
 } from '@simplewebauthn/server/script/deps';
+import base64url from 'base64url';
 
 
 export function useBiometricAuth() {
   const { currentUser, signInWithCustomToken } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-
-  // Helper function to convert base64url to ArrayBuffer
-  const bufferDecode = (value: string) => {
-    return Buffer.from(value, 'base64url');
-  }
-
-  // Helper function to convert ArrayBuffer to base64url
-  const bufferEncode = (value: ArrayBuffer): string => {
-    return Buffer.from(value)
-      .toString('base64')
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=/g, '');
-  }
 
   const registerBiometrics = async () => {
     if (!currentUser) {
@@ -52,14 +39,14 @@ export function useBiometricAuth() {
       });
        if (!options) throw new Error('Gagal mendapatkan opsi pendaftaran dari server.');
 
-      // 2. Convert challenge and user.id from base64url to ArrayBuffer
-      options.challenge = bufferDecode(options.challenge);
-      options.user.id = bufferDecode(options.user.id);
-      // Also decode any excludeCredentials if they exist
+      // 2. Convert challenge and user.id from base64url string to ArrayBuffer
+      options.challenge = base64url.toBuffer(options.challenge);
+      options.user.id = base64url.toBuffer(options.user.id);
+      
       if (options.excludeCredentials) {
         options.excludeCredentials = options.excludeCredentials.map((cred: any) => ({
           ...cred,
-          id: bufferDecode(cred.id),
+          id: base64url.toBuffer(cred.id),
         }));
       }
 
@@ -72,12 +59,10 @@ export function useBiometricAuth() {
 
       const registrationResponseJSON: RegistrationResponseJSON = {
         id: cred.id,
-        rawId: bufferEncode(cred.rawId),
+        rawId: base64url.encode(cred.rawId),
         response: {
-          clientDataJSON: bufferEncode(attestationResponse.clientDataJSON),
-          attestationObject: bufferEncode(attestationResponse.attestationObject),
-          // authenticatorData: bufferEncode(attestationResponse.getAuthenticatorData()),
-          // transports: attestationResponse.getTransports(),
+          clientDataJSON: base64url.encode(attestationResponse.clientDataJSON),
+          attestationObject: base64url.encode(attestationResponse.attestationObject),
         },
         type: cred.type,
         clientExtensionResults: cred.getClientExtensionResults(),
@@ -118,7 +103,7 @@ export function useBiometricAuth() {
       if (!options) throw new Error('Gagal mendapatkan opsi login dari server.');
       
       // 2. Convert challenge to ArrayBuffer
-      options.challenge = bufferDecode(options.challenge);
+      options.challenge = base64url.toBuffer(options.challenge);
 
       // 3. Get assertion from the browser
       const cred = await navigator.credentials.get({ publicKey: options });
@@ -126,14 +111,16 @@ export function useBiometricAuth() {
 
       // 4. Encode the response for the server
       const authenticationResponse = cred.response as AuthenticatorAssertionResponse;
+      const userHandle = authenticationResponse.userHandle;
+      
       const authenticationResponseJSON: AuthenticationResponseJSON = {
         id: cred.id,
-        rawId: bufferEncode(cred.rawId),
+        rawId: base64url.encode(cred.rawId),
         response: {
-          clientDataJSON: bufferEncode(authenticationResponse.clientDataJSON),
-          authenticatorData: bufferEncode(authenticationResponse.authenticatorData),
-          signature: bufferEncode(authenticationResponse.signature),
-          userHandle: authenticationResponse.userHandle ? bufferEncode(authenticationResponse.userHandle) : undefined,
+          clientDataJSON: base64url.encode(authenticationResponse.clientDataJSON),
+          authenticatorData: base64url.encode(authenticationResponse.authenticatorData),
+          signature: base64url.encode(authenticationResponse.signature),
+          userHandle: userHandle ? new TextDecoder().decode(userHandle) : undefined,
         },
         type: cred.type,
         clientExtensionResults: cred.getClientExtensionResults(),
@@ -149,8 +136,7 @@ export function useBiometricAuth() {
           title: 'Login Biometrik Berhasil',
           description: 'Selamat datang kembali!',
         });
-        // The router push will be handled by the LoginPage component
-        return true; // Indicate success
+        return true; 
       } else {
         throw new Error("Token otentikasi tidak diterima dari server.");
       }
@@ -161,7 +147,7 @@ export function useBiometricAuth() {
         description: err.message || 'Tidak dapat memverifikasi. Pastikan Anda sudah mendaftarkan perangkat ini.',
         variant: 'destructive',
       });
-      return false; // Indicate failure
+      return false; 
     } finally {
       setLoading(false);
     }
@@ -169,3 +155,5 @@ export function useBiometricAuth() {
 
   return { loading, registerBiometrics, signInWithBiometrics };
 }
+
+    
