@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -17,8 +18,9 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart';
-import { transactions, categories } from '@/lib/data';
+import { categories } from '@/lib/data';
 import type { DateRange } from 'react-day-picker';
+import { useTransactions } from '@/context/transaction-context';
 
 const chartConfig = {} as { [key: string]: { label: string; color: string; icon: React.ElementType }};
 Object.values(categories).forEach((category, index) => {
@@ -31,6 +33,7 @@ Object.values(categories).forEach((category, index) => {
 
 
 export function ExpenseChart({ dateRange }: { dateRange?: DateRange }) {
+    const { transactions } = useTransactions();
     const expenseData = React.useMemo(() => {
         const expenseByCategory: { [key: string]: number } = {};
 
@@ -58,7 +61,7 @@ export function ExpenseChart({ dateRange }: { dateRange?: DateRange }) {
 
         return sortedData;
 
-    }, [dateRange]);
+    }, [dateRange, transactions]);
 
   if (expenseData.length === 0) {
     return (

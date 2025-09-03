@@ -3,11 +3,13 @@
 
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { wallets, assets, liabilities, transactions } from '@/lib/data';
+import { wallets, assets, liabilities } from '@/lib/data';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { Separator } from '../ui/separator';
+import { useTransactions } from '@/context/transaction-context';
 
 export function NetWorthCard() {
+  const { transactions } = useTransactions();
   const { netWorth, totalAssets, totalLiabilities } = useMemo(() => {
     const calculatedWallets = wallets.map(wallet => {
         const balance = wallet.initialBalance +

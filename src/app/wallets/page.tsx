@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { wallets as initialWallets, Wallet, WalletType, transactions } from '@/lib/data';
+import { wallets as initialWallets, Wallet, WalletType } from '@/lib/data';
 import { Plus, Pencil, Trash2, ArrowLeft, MoreVertical, Landmark, CreditCard, Wallet as WalletIcon, TrendingUp, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -49,6 +49,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useTransactions } from '@/context/transaction-context';
 
 const walletIcons: { [key in WalletType]: React.ElementType } = {
   bank: Landmark,
@@ -76,6 +77,8 @@ export default function WalletsPage() {
   const [walletBalance, setWalletBalance] = useState<number>(0);
   const [formattedBalance, setFormattedBalance] = useState('');
   const [walletType, setWalletType] = useState<WalletType>('bank');
+
+  const { transactions } = useTransactions();
   
   useEffect(() => {
     if (currentWallet) {

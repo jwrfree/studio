@@ -1,7 +1,7 @@
 
 'use client';
 
-import { transactions, categories } from '@/lib/data';
+import { categories } from '@/lib/data';
 import type { Category } from '@/lib/types';
 import {
   Table,
@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { ArrowDown, ArrowUp, ArrowRightLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
+import { useTransactions } from '@/context/transaction-context';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -36,6 +37,7 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
 }
 
 export function RecentTransactions({ limit }: { limit?: number }) {
+  const { transactions } = useTransactions();
   const sortedTransactions = transactions
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   

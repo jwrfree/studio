@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { BottomNavbar } from '@/components/layout/bottom-navbar';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
+import { TransactionProvider } from '@/context/transaction-context';
 
 export const metadata: Metadata = {
   title: 'Verde 2.0',
@@ -31,16 +32,18 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-          <AddTransactionDrawer>
-            <div className="relative flex h-dvh w-screen flex-col bg-background">
-              <div className="mx-auto flex h-full w-full max-w-lg flex-col">
-                  <main className="flex-1 overflow-y-auto pb-20">
-                    {children}
-                  </main>
-                  <BottomNavbar />
+          <TransactionProvider>
+            <AddTransactionDrawer>
+              <div className="relative flex h-dvh w-screen flex-col bg-background">
+                <div className="mx-auto flex h-full w-full max-w-lg flex-col">
+                    <main className="flex-1 overflow-y-auto pb-20">
+                      {children}
+                    </main>
+                    <BottomNavbar />
+                </div>
               </div>
-            </div>
-          </AddTransactionDrawer>
+            </AddTransactionDrawer>
+          </TransactionProvider>
           <Toaster />
         </ThemeProvider>
       </body>

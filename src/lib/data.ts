@@ -113,9 +113,11 @@ export function getInitialData() {
 }
 
 // This is the mutable, in-memory state of the application.
+// NOTE: This will be refactored to use React Context for better state management.
 export let data = getInitialData();
 
 // For easier access in components
+// NOTE: These direct exports are being phased out in favor of context-based state management.
 export let transactions = data.transactions;
 export let budgets = data.budgets;
 export let wallets = data.wallets;

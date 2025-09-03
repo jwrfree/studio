@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -16,9 +17,9 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart';
-import { transactions } from '@/lib/data';
 import { subMonths, startOfMonth, format } from 'date-fns';
 import { id } from 'date-fns/locale';
+import { useTransactions } from '@/context/transaction-context';
 
 const chartConfig = {
   income: {
@@ -32,6 +33,7 @@ const chartConfig = {
 };
 
 export function CashFlowChart() {
+  const { transactions } = useTransactions();
   const chartData = React.useMemo(() => {
     const data: { month: string; income: number; expense: number }[] = [];
     const now = new Date();
@@ -62,7 +64,7 @@ export function CashFlowChart() {
     }
 
     return data;
-  }, []);
+  }, [transactions]);
 
   return (
     <Card>

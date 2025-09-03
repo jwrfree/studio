@@ -4,12 +4,13 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Sparkles } from 'lucide-react';
 import { financialSummary } from '@/ai/flows/financial-summary-flow';
-import { transactions } from '@/lib/data';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '../ui/skeleton';
 import type { FinancialSummaryOutput } from '@/lib/types';
+import { useTransactions } from '@/context/transaction-context';
 
 export function AISummary() {
+  const { transactions } = useTransactions();
   const [summary, setSummary] = useState<FinancialSummaryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -35,7 +36,7 @@ export function AISummary() {
     };
 
     getSummary();
-  }, []);
+  }, [transactions]);
 
 
   return (

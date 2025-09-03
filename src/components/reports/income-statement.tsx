@@ -3,18 +3,18 @@
 
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { transactions } from '@/lib/data';
 import { TrendingUp, TrendingDown, Wallet, ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import type { DateRange } from 'react-day-picker';
+import { useTransactions } from '@/context/transaction-context';
 
 type IncomeStatementProps = {
     dateRange: DateRange;
     comparisonRange: DateRange;
 };
 
-const calculateMetrics = (range: DateRange) => {
+const calculateMetrics = (range: DateRange, transactions: any[]) => {
     let income = 0;
     let expenses = 0;
     const { from, to } = range;
@@ -77,8 +77,9 @@ const ComparisonIndicator = ({ current, previous, invertedColors = false }: { cu
 
 
 export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementProps) {
-  const { income, expenses, netIncome } = useMemo(() => calculateMetrics(dateRange), [dateRange]);
-  const { income: prevIncome, expenses: prevExpenses, netIncome: prevNetIncome } = useMemo(() => calculateMetrics(comparisonRange), [comparisonRange]);
+  const { transactions } = useTransactions();
+  const { income, expenses, netIncome } = useMemo(() => calculateMetrics(dateRange, transactions), [dateRange, transactions]);
+  const { income: prevIncome, expenses: prevExpenses, netIncome: prevNetIncome } = useMemo(() => calculateMetrics(comparisonRange, transactions), [comparisonRange, transactions]);
 
   return (
     <Card>

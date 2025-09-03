@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { transactions as initialTransactions, categories } from '@/lib/data';
+import { categories } from '@/lib/data';
 import type { Category, Transaction } from '@/lib/types';
 import {
   Table,
@@ -38,6 +38,7 @@ import { ArrowDown, ArrowUp, Trash2, Filter, ArrowRightLeft, Pencil } from 'luci
 import { TransactionFilterDrawer } from '@/components/transactions/transaction-filter-drawer';
 import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
+import { useTransactions } from '@/context/transaction-context';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -58,7 +59,7 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
 }
 
 export default function TransactionsPage() {
-  const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
+  const { transactions, updateTransaction, deleteTransaction } = useTransactions();
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [dateFilter, setDateFilter] = useState<DateRange | undefined>(undefined);
@@ -67,17 +68,13 @@ export default function TransactionsPage() {
   const { toast } = useToast();
 
   const handleTransactionUpdate = (updatedTransaction: Transaction) => {
-    const updatedTransactions = transactions.map(t => t.id === updatedTransaction.id ? updatedTransaction : t);
-    setTransactions(updatedTransactions);
-    initialTransactions.splice(0, initialTransactions.length, ...updatedTransactions); // Update the source data
+    updateTransaction(updatedTransaction);
     toast({ title: "Sukses", description: "Transaksi berhasil diperbarui." });
     setIsEditOpen(false);
   };
 
   const handleTransactionDelete = (transactionId: string) => {
-      const updatedTransactions = transactions.filter(t => t.id !== transactionId);
-      setTransactions(updatedTransactions);
-      initialTransactions.splice(0, initialTransactions.length, ...updatedTransactions); // Update the source data
+      deleteTransaction(transactionId);
       toast({ title: "Sukses", description: "Transaksi berhasil dihapus." });
       if (isEditOpen) {
         setIsEditOpen(false);
@@ -203,7 +200,7 @@ export default function TransactionsPage() {
           </DialogHeader>
           {transactionToEdit && (
             <AddTransactionForm
-                transaction={transactionToEdit}
+                transaction={transactionToETDIT}
                 onSubmit={handleTransactionUpdate}
                 onCancel={() => setIsEditOpen(false)}
             />

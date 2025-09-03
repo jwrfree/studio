@@ -2,9 +2,10 @@
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { transactions, wallets } from '@/lib/data';
+import { wallets } from '@/lib/data';
 import { TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTransactions } from '@/context/transaction-context';
 
 const StatCard = ({ title, value, icon: Icon, description, className }: { title: string; value: string; icon: React.ElementType; description: string; className?: string; }) => {
     return (
@@ -22,6 +23,7 @@ const StatCard = ({ title, value, icon: Icon, description, className }: { title:
 };
 
 export function StatsCards() {
+    const { transactions } = useTransactions();
     const { totalBalance, income, expenses } = useMemo(() => {
         const calculatedWallets = wallets.map(wallet => {
             const balance = wallet.initialBalance +

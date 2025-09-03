@@ -7,12 +7,13 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { transactions } from '@/lib/data';
 import { subDays, format } from 'date-fns';
 import { useMemo, useState, useEffect } from 'react';
 import { Area, AreaChart, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+import { useTransactions } from '@/context/transaction-context';
 
 export function BalanceChart() {
+  const { transactions } = useTransactions();
   const [lineColor, setLineColor] = useState('hsl(var(--primary))');
 
   useEffect(() => {
@@ -79,7 +80,7 @@ export function BalanceChart() {
     });
 
     return data;
-  }, []);
+  }, [transactions]);
 
   return (
     <Card>

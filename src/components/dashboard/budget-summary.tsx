@@ -2,14 +2,16 @@
 'use client';
 
 import { useMemo } from 'react';
-import { budgets as initialBudgets, transactions } from '@/lib/data';
+import { budgets as initialBudgets } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 import Link from 'next/link';
+import { useTransactions } from '@/context/transaction-context';
 
 export function BudgetSummary() {
+  const { transactions } = useTransactions();
   const budgetData = useMemo(() => {
     return initialBudgets.map(budget => {
       const spent = transactions

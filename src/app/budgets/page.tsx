@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import { budgets as initialBudgets, categories, transactions } from '@/lib/data';
+import { budgets as initialBudgets, categories } from '@/lib/data';
 import type { Budget } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { useTransactions } from '@/context/transaction-context';
 
 const BudgetForm = ({
   budget,
@@ -140,6 +141,7 @@ export default function BudgetsPage() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [budgetToEdit, setBudgetToEdit] = useState<Omit<Budget, 'spent'> | undefined>(undefined);
   const { toast } = useToast();
+  const { transactions } = useTransactions();
 
   const openDrawer = (budget?: Omit<Budget, 'spent'>) => {
     setBudgetToEdit(budget);
@@ -197,10 +199,10 @@ export default function BudgetsPage() {
                 const isOverBudget = percentage > 100;
 
                 return (
-                    <Card key={budget.category} className="relative">
-                        <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 text-muted-foreground" onClick={() => openDrawer(budget)}>
-                            <Pencil className="h-4 w-4" />
-                        </Button>
+                    <Card key={budget.category} className="relative cursor-pointer hover:bg-muted/50" onClick={() => openDrawer(budget)}>
+                         <div className="absolute top-2 right-2">
+                            <Pencil className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100" />
+                        </div>
                         <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2 pr-12">
                             {category ? (
                                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">

@@ -3,12 +3,12 @@
 
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose } from '@/components/ui/drawer';
 import { AddTransactionForm } from '@/components/add-transaction-dialog';
-import { transactions } from '@/lib/data';
 import type { Transaction } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { createContext, useContext, useState, ReactNode } from 'react';
 import { Button } from '../ui/button';
 import { X } from 'lucide-react';
+import { useTransactions } from '@/context/transaction-context';
 
 const DrawerContext = createContext<{
   isOpen: boolean;
@@ -25,14 +25,10 @@ export function useAddTransactionDrawer() {
 export function AddTransactionDrawer({ children }: { children: ReactNode }) {
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
+  const { addTransaction } = useTransactions();
 
   const handleAddTransaction = (data: Omit<Transaction, 'id'>) => {
-    const newTransaction = {
-      id: new Date().toISOString(),
-      ...data,
-    };
-    transactions.unshift(newTransaction);
-    
+    addTransaction(data);
     toast({
       title: 'Sukses',
       description: `Transaksi baru telah berhasil ditambahkan.`,
