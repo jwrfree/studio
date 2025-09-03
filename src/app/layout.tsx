@@ -60,7 +60,6 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#FFFFFF" />
-        <link rel="apple-touch-icon" href="/icons/icon-192x192.png"></link>
       </head>
       <body className="antialiased font-sans">
         <ThemeProvider
