@@ -124,28 +124,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
 
-  // Show a full-page loader while we initially check for user authentication
-  if (loading && !currentUser) {
-    return (
-        <div className="flex h-dvh w-screen items-center justify-center">
-            <div className="p-4 space-y-4 max-w-lg w-full">
-                <header className="p-4 -mx-4">
-                    <h1 className="text-heading-2">Memuat...</h1>
-                </header>
-                <div className="flex flex-col gap-4">
-                <Skeleton className="h-[120px] w-full" />
-                <div className="grid grid-cols-2 gap-4">
-                    <Skeleton className="h-[100px] w-full" />
-                    <Skeleton className="h-[100px] w-full" />
-                </div>
-                </div>
-                <Skeleton className="h-[180px] w-full" />
-                <Skeleton className="h-[250px] w-full" />
-            </div>
-        </div>
-    );
-  }
-
   const value = {
     currentUser,
     loading,
@@ -167,3 +145,5 @@ export function useAuth() {
   }
   return context;
 }
+
+    

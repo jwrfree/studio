@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/auth-context';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Loader2, TrendingUp, Eye, EyeOff } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { useRouter } from 'next/navigation';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" {...props}>
@@ -25,15 +26,24 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const { login, register, signInWithGoogle, loading, error } = useAuth();
+  const { login, register, signInWithGoogle, loading, error, currentUser } = useAuth();
   const { toast } = useToast();
+  const router = useRouter();
+
+  // This useEffect will redirect the user if they are already logged in.
+  useEffect(() => {
+    if (currentUser) {
+      router.push('/');
+    }
+  }, [currentUser, router]);
+
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       await login(email, password);
-      // The redirect is handled by the root page/auth context automatically.
       toast({ title: 'Login Berhasil', description: 'Selamat datang kembali!' });
+      // Redirect is handled by the useEffect above
     } catch (err: any) {
        toast({
         title: 'Login Gagal',
@@ -46,9 +56,10 @@ export default function LoginPage() {
   const handleRegister = async () => {
      try {
       await register(email, password);
-      // The redirect is handled by the root page/auth context automatically.
       toast({ title: 'Pendaftaran Berhasil', description: 'Selamat datang di Verde! Anda akan diarahkan secara otomatis.' });
-    } catch (err: any) {
+      // Redirect is handled by the useEffect above
+    } catch (err: any)
+{
       toast({
         title: 'Pendaftaran Gagal',
         description: err.message || 'Tidak dapat mendaftarkan akun. Coba lagi nanti.',
@@ -61,6 +72,7 @@ export default function LoginPage() {
     try {
       await signInWithGoogle();
       toast({ title: 'Login Google Berhasil', description: 'Selamat datang!' });
+      // Redirect is handled by the useEffect above
     } catch (err: any) {
        toast({
         title: 'Login Google Gagal',
@@ -142,3 +154,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    
