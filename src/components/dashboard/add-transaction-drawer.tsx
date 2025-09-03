@@ -33,10 +33,10 @@ export function AddTransactionDrawer() {
       <DrawerTrigger asChild>
         <Button
           size="icon"
-          className="fixed bottom-24 right-6 h-16 w-16 rounded-full shadow-lg lg:hidden"
+          className="fixed bottom-24 right-6 h-16 w-16 rounded-full shadow-lg"
            style={{
                 right: 'calc(max(env(safe-area-inset-right), 1.5rem))',
-                bottom: 'calc(5rem + env(safe-area-inset-bottom))',
+                bottom: 'calc(6rem + env(safe-area-inset-bottom))',
               }}
         >
           <Plus className="h-8 w-8" />

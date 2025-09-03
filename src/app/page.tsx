@@ -7,7 +7,6 @@ import { BillReminders } from '@/components/dashboard/bill-reminders';
 import { AISummary } from '@/components/dashboard/ai-summary';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
 
 
 export default function DashboardPage() {
@@ -25,7 +24,6 @@ export default function DashboardPage() {
       <BalanceChart />
       <BudgetSummary />
       <BillReminders />
-      <AddTransactionDrawer />
     </div>
   );
 }
