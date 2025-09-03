@@ -1,22 +1,40 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Moon, Sun, ArrowLeft } from 'lucide-react';
+import { Moon, Sun, ArrowLeft, Upload, Download, Trash2, TestTube2, ChevronRight } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
     const router = useRouter();
+    const { toast } = useToast();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
     }, []);
+
+    const handleAction = (title: string, description: string) => {
+        toast({ title, description });
+    };
 
     if (!mounted) {
         return (
@@ -27,10 +45,15 @@ export default function SettingsPage() {
               </Button>
               <h1 className="text-heading-2">Pengaturan</h1>
             </header>
-            <div className="p-4">
+            <div className="p-4 space-y-4">
               <Card>
                   <CardContent className="pt-4">
                       <div className="h-10 w-full animate-pulse rounded-md bg-muted"></div>
+                  </CardContent>
+              </Card>
+               <Card>
+                  <CardContent className="pt-4">
+                      <div className="h-40 w-full animate-pulse rounded-md bg-muted"></div>
                   </CardContent>
               </Card>
             </div>
@@ -69,6 +92,63 @@ export default function SettingsPage() {
               />
             </div>
           </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Manajemen Data</CardTitle>
+                <CardDescription>Impor, ekspor, atau hapus data finansial Anda.</CardDescription>
+            </CardHeader>
+            <CardContent className="p-1">
+                <div className="space-y-1">
+                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={() => handleAction('Fitur Segera Hadir', 'Fungsionalitas impor data akan segera tersedia.')}>
+                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                            <Upload className="h-5 w-5 text-primary" />
+                        </div>
+                        <span className="font-medium text-base text-left">Impor Data</span>
+                        <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
+                    </Button>
+                    <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={() => handleAction('Fitur Segera Hadir', 'Fungsionalitas ekspor data akan segera tersedia.')}>
+                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                            <Download className="h-5 w-5 text-primary" />
+                        </div>
+                        <span className="font-medium text-base text-left">Ekspor Data</span>
+                        <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
+                    </Button>
+                     <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4" onClick={() => handleAction('Data Demo Dimuat', 'Data contoh telah dimuat ulang di aplikasi.')}>
+                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                            <TestTube2 className="h-5 w-5 text-primary" />
+                        </div>
+                        <span className="font-medium text-base text-left">Muat Data Demo</span>
+                        <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
+                    </Button>
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="ghost" className="w-full justify-start p-3 h-auto gap-4 text-destructive hover:text-destructive hover:bg-destructive/10">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-destructive/10">
+                                    <Trash2 className="h-5 w-5 text-destructive" />
+                                </div>
+                                <span className="font-medium text-base text-left">Hapus Semua Data</span>
+                                <ChevronRight className="h-5 w-5 text-muted-foreground ml-auto" />
+                            </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                            <AlertDialogTitle>Anda benar-benar yakin?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                Tindakan ini tidak dapat diurungkan. Semua data transaksi, anggaran, dompet, aset, dan liabilitas Anda akan dihapus secara permanen.
+                            </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                            <AlertDialogCancel>Batal</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => handleAction('Data Dihapus', 'Semua data Anda telah berhasil dihapus.')}>
+                                Ya, Hapus Semua Data
+                            </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                </div>
+            </CardContent>
         </Card>
       </div>
     </>
