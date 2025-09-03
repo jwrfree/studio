@@ -38,18 +38,18 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-            <div className="relative flex h-dvh w-screen flex-col overflow-hidden bg-background">
+            <div className="relative flex h-dvh w-screen flex-col overflow-y-hidden bg-background">
               <div className="mx-auto flex h-full w-full max-w-lg flex-col">
                   <main
-                  className="flex flex-1 flex-col p-6"
+                  className="flex-1 overflow-y-auto p-6"
                   style={{
                       paddingLeft: 'max(env(safe-area-inset-left), 1.5rem)',
                       paddingRight: 'max(env(safe-area-inset-right), 1.5rem)',
                       paddingTop: 'max(env(safe-area-inset-top), 1.5rem)',
-                      paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))',
+                      paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))',
                   }}
                   >
-                  {children}
+                    {children}
                   </main>
                   <BottomNavbar />
               </div>

@@ -121,7 +121,7 @@ export default function WalletsPage() {
   };
 
   return (
-    <div className="flex h-full flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
@@ -174,7 +174,7 @@ export default function WalletsPage() {
           </DialogContent>
         </Dialog>
       </header>
-      <div className="flex-1 space-y-4 overflow-y-auto">
+      <div className="space-y-4">
         {walletList.map((wallet) => (
           <Card key={wallet.id}>
             <CardContent className="flex items-center justify-between p-4">
