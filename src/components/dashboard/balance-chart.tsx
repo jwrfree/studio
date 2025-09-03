@@ -11,14 +11,17 @@ import { subDays, format } from 'date-fns';
 import { useMemo, useState, useEffect } from 'react';
 import { Area, AreaChart, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { useTransactions } from '@/context/transaction-context';
+import { Timestamp } from 'firebase/firestore';
+
+const getDate = (date: Date | Timestamp): Date => {
+    return date instanceof Timestamp ? date.toDate() : date;
+};
 
 export function BalanceChart() {
   const { transactions } = useTransactions();
   const [lineColor, setLineColor] = useState('hsl(var(--primary))');
 
   useEffect(() => {
-    // We need to use a MutationObserver to detect changes in the theme
-    // and update the line color accordingly.
     const observer = new MutationObserver(() => {
         const style = getComputedStyle(document.documentElement);
         const primaryColor = style.getPropertyValue('--primary').trim();
@@ -27,7 +30,6 @@ export function BalanceChart() {
 
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
-    // Initial color set
     const style = getComputedStyle(document.documentElement);
     const primaryColor = style.getPropertyValue('--primary').trim();
     setLineColor(`hsl(${primaryColor})`);
@@ -37,16 +39,15 @@ export function BalanceChart() {
 
   const chartData = useMemo(() => {
     const sortedTransactions = [...transactions].sort(
-      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+      (a, b) => getDate(a.date).getTime() - getDate(b.date).getTime()
     );
 
     const startingBalance = 5000000; // Starting balance for the chart
     let currentBalance = startingBalance;
     
-    // Aggregate transactions to get daily balances
     const balances: { [key: string]: number } = {};
     sortedTransactions.forEach(t => {
-      const date = format(new Date(t.date), 'yyyy-MM-dd');
+      const date = format(getDate(t.date), 'yyyy-MM-dd');
       if (t.type === 'income') {
         currentBalance += t.amount;
       } else {
@@ -59,7 +60,6 @@ export function BalanceChart() {
       const date = subDays(new Date(), 29 - i);
       const dateString = format(date, 'yyyy-MM-dd');
       
-      // Find the last known balance on or before this date
       let balance = startingBalance;
       let tempDate = date;
       while (tempDate >= subDays(new Date(), 30)) {

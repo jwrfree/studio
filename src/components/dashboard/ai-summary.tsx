@@ -6,8 +6,13 @@ import { Sparkles } from 'lucide-react';
 import { financialSummary } from '@/ai/flows/financial-summary-flow';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '../ui/skeleton';
-import type { FinancialSummaryOutput } from '@/lib/types';
+import type { FinancialSummaryOutput, Transaction } from '@/lib/types';
 import { useTransactions } from '@/context/transaction-context';
+import { Timestamp } from 'firebase/firestore';
+
+const getDate = (date: Date | Timestamp): Date => {
+    return date instanceof Timestamp ? date.toDate() : date;
+};
 
 export function AISummary() {
   const { transactions } = useTransactions();
@@ -16,12 +21,30 @@ export function AISummary() {
 
   useEffect(() => {
     const getSummary = async () => {
+      if (transactions.length === 0) {
+        setSummary({
+            summary: "Belum ada data untuk dianalisis.",
+            topCategory: "Tidak ada",
+            suggestion: "Mulai catat transaksi untuk mendapatkan ringkasan dari AI.",
+        });
+        setIsLoading(false);
+        return;
+      }
+      
       try {
         setIsLoading(true);
         const oneMonthAgo = new Date();
         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
-        const recentTransactions = transactions.filter(t => new Date(t.date) > oneMonthAgo);
-        const result = await financialSummary(recentTransactions);
+        
+        const recentTransactions = transactions.filter(t => getDate(t.date) > oneMonthAgo);
+
+        // Reformat for the AI flow
+        const formattedTransactions = recentTransactions.map(t => ({
+            ...t,
+            date: getDate(t.date).toISOString(),
+        }));
+
+        const result = await financialSummary(formattedTransactions as any);
         setSummary(result);
       } catch (error) {
         console.error('Failed to get AI summary:', error);

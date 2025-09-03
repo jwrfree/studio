@@ -20,6 +20,7 @@ import {
 import { subMonths, startOfMonth, format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { useTransactions } from '@/context/transaction-context';
+import { Timestamp } from 'firebase/firestore';
 
 const chartConfig = {
   income: {
@@ -30,6 +31,10 @@ const chartConfig = {
     label: 'Pengeluaran',
     color: 'hsl(var(--chart-4))',
   },
+};
+
+const getDate = (date: Date | Timestamp): Date => {
+    return date instanceof Timestamp ? date.toDate() : date;
 };
 
 export function CashFlowChart() {
@@ -44,7 +49,7 @@ export function CashFlowChart() {
       const monthEnd = new Date(monthStart.getFullYear(), monthStart.getMonth() + 1, 0);
       
       const monthTransactions = transactions.filter(t => {
-        const tDate = new Date(t.date);
+        const tDate = getDate(t.date);
         return tDate >= monthStart && tDate <= monthEnd;
       });
 

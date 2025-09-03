@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -58,11 +59,6 @@ const financialSummaryFlow = ai.defineFlow(
 );
 
 
-export async function financialSummary(transactions: Transaction[]): Promise<FinancialSummaryOutput> {
-  // Convert Date objects to ISO strings for Zod validation
-  const formattedTransactions = transactions.map(t => ({
-    ...t,
-    date: new Date(t.date).toISOString(),
-  }));
-  return financialSummaryFlow({ transactions: formattedTransactions });
+export async function financialSummary(transactions: Omit<Transaction, 'date'> & { date: string }[]): Promise<FinancialSummaryOutput> {
+  return financialSummaryFlow({ transactions });
 }

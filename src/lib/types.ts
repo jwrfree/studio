@@ -1,14 +1,17 @@
 import type { LucideIcon } from 'lucide-react';
 import { z } from 'zod';
+import type { Timestamp } from 'firebase/firestore';
 
 export type Transaction = {
   id: string;
-  date: Date;
+  date: Date | Timestamp;
   amount: number;
   category: string;
   type: 'income' | 'expense';
   description: string;
   wallet: string;
+  // This field is only for Firestore and is not part of the main app logic
+  createdAt?: Timestamp; 
 };
 
 export type Category = {
@@ -75,7 +78,7 @@ export type Goal = {
 
 // Define the input schema, which is an array of transactions.
 // We use a simplified Zod schema for the transaction object within the flow.
-const TransactionSchema = z.object({
+const ZodTransactionSchema = z.object({
   id: z.string(),
   date: z.string(), // Dates will be passed as strings
   amount: z.number(),
@@ -86,7 +89,7 @@ const TransactionSchema = z.object({
 });
 
 export const FinancialSummaryInputSchema = z.object({
-  transactions: z.array(TransactionSchema).describe('A list of recent financial transactions.'),
+  transactions: z.array(ZodTransactionSchema).describe('A list of recent financial transactions.'),
 });
 export type FinancialSummaryInput = z.infer<typeof FinancialSummaryInputSchema>;
 

@@ -22,6 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { parseTransaction } from '@/ai/flows/transaction-parser-flow';
 import { useToast } from '@/hooks/use-toast';
+import { Timestamp } from 'firebase/firestore';
 
 const CategorySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
   return (
@@ -64,13 +65,16 @@ const transactionFormSchema = z.object({
 
 type TransactionFormValues = z.infer<typeof transactionFormSchema>;
 
+// The form needs to handle both Date and Timestamp from Firestore
+type EditableTransaction = Omit<Transaction, 'date'> & { date: Date | Timestamp };
+
 interface AddTransactionFormProps {
-  transaction?: Transaction;
-  onSubmit: (data: Transaction | Omit<Transaction, 'id'>) => void;
+  transaction?: EditableTransaction;
+  onSubmit: (data: any) => void;
   onCancel: () => void;
 }
 
-const defaultValues = {
+const defaultValues: TransactionFormValues = {
   type: 'expense' as 'expense' | 'income',
   date: new Date(),
   amount: 0,
@@ -81,9 +85,17 @@ const defaultValues = {
 
 export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTransactionFormProps) {
   const { toast } = useToast();
+  
+  // Helper to convert Timestamp to Date for the form
+  const getInitialFormValues = (tr: EditableTransaction | undefined) => {
+    if (!tr) return defaultValues;
+    const date = tr.date instanceof Timestamp ? tr.date.toDate() : tr.date;
+    return { ...tr, date };
+  };
+  
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionFormSchema),
-    defaultValues: transaction ? { ...transaction, date: new Date(transaction.date) } : defaultValues,
+    defaultValues: getInitialFormValues(transaction),
   });
 
   const [naturalLanguageInput, setNaturalLanguageInput] = useState('');
@@ -92,13 +104,9 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
   const [formattedAmount, setFormattedAmount] = useState('');
 
   useEffect(() => {
-    if (transaction) {
-      form.reset({ ...transaction, date: new Date(transaction.date) });
-      setFormattedAmount(formatCurrency(transaction.amount));
-    } else {
-      form.reset(defaultValues);
-      setFormattedAmount('');
-    }
+      const initialValues = getInitialFormValues(transaction);
+      form.reset(initialValues);
+      setFormattedAmount(formatCurrency(initialValues.amount));
   }, [transaction, form]);
 
 
@@ -108,8 +116,9 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
     } else {
       onSubmit(data);
     }
-    form.reset();
+    form.reset(defaultValues);
     setFormattedAmount('');
+    setNaturalLanguageInput('');
   }
   
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {

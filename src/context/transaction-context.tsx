@@ -1,16 +1,31 @@
 
 'use client';
 
-import { createContext, useContext, useState, ReactNode, useMemo } from 'react';
+import { createContext, useContext, useState, ReactNode, useMemo, useEffect } from 'react';
+import { db } from '@/lib/firebase';
+import { useAuth } from '@/context/auth-context';
+import {
+  collection,
+  addDoc,
+  doc,
+  updateDoc,
+  deleteDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp,
+  Timestamp,
+} from 'firebase/firestore';
 import type { Transaction } from '@/lib/types';
-import { getInitialData } from '@/lib/data';
+
 
 // 1. Define the Context Shape
 interface TransactionContextType {
   transactions: Transaction[];
-  addTransaction: (transaction: Omit<Transaction, 'id'>) => void;
-  updateTransaction: (transaction: Transaction) => void;
-  deleteTransaction: (id: string) => void;
+  addTransaction: (transaction: Omit<Transaction, 'id' | 'date'> & { date: Date }) => Promise<void>;
+  updateTransaction: (transaction: Transaction) => Promise<void>;
+  deleteTransaction: (id: string) => Promise<void>;
+  loading: boolean;
 }
 
 // 2. Create the Context
@@ -18,32 +33,75 @@ const TransactionContext = createContext<TransactionContextType | undefined>(und
 
 // 3. Create the Provider Component
 export function TransactionProvider({ children }: { children: ReactNode }) {
-  // Initialize state from the demo data function
-  const [transactions, setTransactions] = useState<Transaction[]>(() => getInitialData().transactions);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { currentUser } = useAuth();
 
-  const addTransaction = (transactionData: Omit<Transaction, 'id'>) => {
-    const newTransaction = {
-      id: new Date().toISOString(),
+  // Effect to fetch and listen to transactions from Firestore
+  useEffect(() => {
+    if (!currentUser) {
+      setTransactions([]); // Clear transactions if user logs out
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    const transactionsCollectionRef = collection(db, 'users', currentUser.uid, 'transactions');
+    const q = query(transactionsCollectionRef, orderBy('createdAt', 'desc'));
+
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const transactionsData = querySnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          // Convert Firestore Timestamp to JS Date object
+          date: (data.date as Timestamp).toDate(),
+        } as Transaction;
+      });
+      setTransactions(transactionsData);
+      setLoading(false);
+    }, (error) => {
+      console.error("Error fetching transactions: ", error);
+      setLoading(false);
+    });
+
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
+  }, [currentUser]);
+
+  const addTransaction = async (transactionData: Omit<Transaction, 'id' | 'date'> & { date: Date }) => {
+    if (!currentUser) throw new Error("User not authenticated");
+
+    const transactionsCollectionRef = collection(db, 'users', currentUser.uid, 'transactions');
+    await addDoc(transactionsCollectionRef, {
       ...transactionData,
-    };
-    setTransactions(prev => [newTransaction, ...prev]);
+      createdAt: serverTimestamp(),
+    });
   };
 
-  const updateTransaction = (updatedTransaction: Transaction) => {
-    setTransactions(prev => prev.map(t => t.id === updatedTransaction.id ? updatedTransaction : t));
+  const updateTransaction = async (updatedTransaction: Transaction) => {
+    if (!currentUser) throw new Error("User not authenticated");
+
+    const transactionDocRef = doc(db, 'users', currentUser.uid, 'transactions', updatedTransaction.id);
+    const { id, ...dataToUpdate } = updatedTransaction;
+    await updateDoc(transactionDocRef, dataToUpdate);
   };
 
-  const deleteTransaction = (id: string) => {
-    setTransactions(prev => prev.filter(t => t.id !== id));
+  const deleteTransaction = async (id: string) => {
+    if (!currentUser) throw new Error("User not authenticated");
+
+    const transactionDocRef = doc(db, 'users', currentUser.uid, 'transactions', id);
+    await deleteDoc(transactionDocRef);
   };
 
-  // useMemo ensures the context value object is stable
   const value = useMemo(() => ({
     transactions,
     addTransaction,
     updateTransaction,
     deleteTransaction,
-  }), [transactions]);
+    loading,
+  }), [transactions, loading, currentUser]);
 
   return (
     <TransactionContext.Provider value={value}>

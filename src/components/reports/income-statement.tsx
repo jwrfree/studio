@@ -8,19 +8,25 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import type { DateRange } from 'react-day-picker';
 import { useTransactions } from '@/context/transaction-context';
+import type { Transaction } from '@/lib/types';
+import { Timestamp } from 'firebase/firestore';
 
 type IncomeStatementProps = {
     dateRange: DateRange;
     comparisonRange: DateRange;
 };
 
-const calculateMetrics = (range: DateRange, transactions: any[]) => {
+const getDate = (date: Date | Timestamp): Date => {
+    return date instanceof Timestamp ? date.toDate() : date;
+};
+
+const calculateMetrics = (range: DateRange, transactions: Transaction[]) => {
     let income = 0;
     let expenses = 0;
     const { from, to } = range;
 
     const filteredTransactions = transactions.filter(t => {
-        const transactionDate = new Date(t.date);
+        const transactionDate = getDate(t.date);
         return (!from || transactionDate >= from) && (!to || transactionDate <= to);
     });
     
@@ -55,8 +61,9 @@ const ComparisonIndicator = ({ current, previous, invertedColors = false }: { cu
             </span>
         );
     }
-
-    const percentageChange = ((current - previous) / previous) * 100;
+    
+    const safePrevious = previous === 0 ? 1 : previous; // Avoid division by zero
+    const percentageChange = ((current - safePrevious) / Math.abs(safePrevious)) * 100;
     const isPositive = percentageChange > 0;
     const Icon = isPositive ? ArrowUpRight : ArrowDownRight;
     

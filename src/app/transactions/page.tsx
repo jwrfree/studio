@@ -17,7 +17,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from '@/components/ui/dialog';
 import {
   AlertDialog,
@@ -34,11 +33,12 @@ import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp, Trash2, Filter, ArrowRightLeft, Pencil } from 'lucide-react';
+import { ArrowDown, ArrowUp, Trash2, Filter, ArrowRightLeft, Pencil, Loader2 } from 'lucide-react';
 import { TransactionFilterDrawer } from '@/components/transactions/transaction-filter-drawer';
 import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
 import { useTransactions } from '@/context/transaction-context';
+import { Timestamp } from 'firebase/firestore';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -59,7 +59,7 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
 }
 
 export default function TransactionsPage() {
-  const { transactions, updateTransaction, deleteTransaction } = useTransactions();
+  const { transactions, updateTransaction, deleteTransaction, loading } = useTransactions();
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [dateFilter, setDateFilter] = useState<DateRange | undefined>(undefined);
@@ -67,19 +67,33 @@ export default function TransactionsPage() {
   const [isEditOpen, setIsEditOpen] = useState(false);
   const { toast } = useToast();
 
-  const handleTransactionUpdate = (updatedTransaction: Transaction) => {
-    updateTransaction(updatedTransaction);
-    toast({ title: "Sukses", description: "Transaksi berhasil diperbarui." });
-    setIsEditOpen(false);
+  const handleTransactionUpdate = async (updatedTransaction: Transaction) => {
+    try {
+      await updateTransaction(updatedTransaction);
+      toast({ title: "Sukses", description: "Transaksi berhasil diperbarui." });
+      setIsEditOpen(false);
+    } catch (error) {
+        console.error("Failed to update transaction:", error);
+        toast({ title: "Gagal", description: "Tidak dapat memperbarui transaksi.", variant: 'destructive' });
+    }
   };
 
-  const handleTransactionDelete = (transactionId: string) => {
-      deleteTransaction(transactionId);
-      toast({ title: "Sukses", description: "Transaksi berhasil dihapus." });
-      if (isEditOpen) {
-        setIsEditOpen(false);
-      }
+  const handleTransactionDelete = async (transactionId: string) => {
+    try {
+        await deleteTransaction(transactionId);
+        toast({ title: "Sukses", description: "Transaksi berhasil dihapus." });
+        if (isEditOpen) {
+          setIsEditOpen(false);
+        }
+    } catch (error) {
+        console.error("Failed to delete transaction:", error);
+        toast({ title: "Gagal", description: "Tidak dapat menghapus transaksi.", variant: 'destructive' });
+    }
   };
+  
+  const getDate = (date: Date | Timestamp): Date => {
+      return date instanceof Timestamp ? date.toDate() : date;
+  }
 
   const filteredTransactions = useMemo(() => {
     return transactions
@@ -87,12 +101,12 @@ export default function TransactionsPage() {
       const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
       const categoryMatch = categoryFilter === 'all' || transaction.category === categoryFilter;
       const dateMatch = !dateFilter || (
-        (!dateFilter.from || new Date(transaction.date) >= dateFilter.from) &&
-        (!dateFilter.to || new Date(transaction.date) <= dateFilter.to)
+        (!dateFilter.from || getDate(transaction.date) >= dateFilter.from) &&
+        (!dateFilter.to || getDate(transaction.date) <= dateFilter.to)
       );
       return typeMatch && categoryMatch && dateMatch;
     })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .sort((a, b) => getDate(b.date).getTime() - getDate(a.date).getTime());
   }, [transactions, typeFilter, categoryFilter, dateFilter]);
 
   const openEditDialog = (transaction: Transaction) => {
@@ -121,7 +135,11 @@ export default function TransactionsPage() {
         </TransactionFilterDrawer>
       </header>
       <div className="px-4">
-          {filteredTransactions.length > 0 ? (
+          {loading ? (
+             <div className="flex items-center justify-center h-48">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+             </div>
+          ) : filteredTransactions.length > 0 ? (
             <Card>
               <CardContent className="p-0">
                 <Table>
@@ -134,7 +152,7 @@ export default function TransactionsPage() {
                             <div className="flex-1 cursor-pointer">
                               <p className="text-body-sm font-semibold">{transaction.description}</p>
                               <p className="text-caption text-muted-foreground">
-                                {format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}
+                                {format(getDate(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}
                               </p>
                             </div>
                             <div className={cn(
@@ -187,7 +205,7 @@ export default function TransactionsPage() {
           ) : (
             <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-48">
               <p className="text-heading-3">Tidak Ada Transaksi</p>
-              <p className="text-body-sm">Tidak ada transaksi yang cocok dengan filter yang diterapkan.</p>
+              <p className="text-body-sm">Belum ada data transaksi, atau tidak ada yang cocok dengan filter.</p>
             </div>
           )}
       </div>
@@ -200,7 +218,7 @@ export default function TransactionsPage() {
           </DialogHeader>
           {transactionToEdit && (
             <AddTransactionForm
-                transaction={transactionToETDIT}
+                transaction={transactionToEdit}
                 onSubmit={handleTransactionUpdate}
                 onCancel={() => setIsEditOpen(false)}
             />

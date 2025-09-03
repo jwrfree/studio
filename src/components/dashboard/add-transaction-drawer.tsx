@@ -27,13 +27,22 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const { addTransaction } = useTransactions();
 
-  const handleAddTransaction = (data: Omit<Transaction, 'id'>) => {
-    addTransaction(data);
-    toast({
-      title: 'Sukses',
-      description: `Transaksi baru telah berhasil ditambahkan.`,
-    });
-    setIsOpen(false);
+  const handleAddTransaction = async (data: Omit<Transaction, 'id' | 'date'> & { date: Date }) => {
+    try {
+      await addTransaction(data);
+      toast({
+        title: 'Sukses',
+        description: `Transaksi baru telah berhasil ditambahkan.`,
+      });
+      setIsOpen(false);
+    } catch (error) {
+      console.error("Failed to add transaction:", error);
+      toast({
+        title: 'Gagal',
+        description: 'Tidak dapat menambahkan transaksi. Coba lagi.',
+        variant: 'destructive',
+      });
+    }
   };
 
   return (

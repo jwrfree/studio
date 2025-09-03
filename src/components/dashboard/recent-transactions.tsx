@@ -2,7 +2,7 @@
 'use client';
 
 import { categories } from '@/lib/data';
-import type { Category } from '@/lib/types';
+import type { Category, Transaction } from '@/lib/types';
 import {
   Table,
   TableBody,
@@ -17,6 +17,7 @@ import { ArrowDown, ArrowUp, ArrowRightLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { useTransactions } from '@/context/transaction-context';
+import { Timestamp } from 'firebase/firestore';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -36,10 +37,16 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   )
 }
 
+const getDate = (date: Date | Timestamp): Date => {
+    return date instanceof Timestamp ? date.toDate() : date;
+}
+
 export function RecentTransactions({ limit }: { limit?: number }) {
   const { transactions } = useTransactions();
+  
+  // Sorting is now handled by the Firestore query, but we can keep it as a fallback.
   const sortedTransactions = transactions
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .sort((a, b) => getDate(b.date).getTime() - getDate(a.date).getTime());
   
   const transactionsToShow = limit ? sortedTransactions.slice(0, limit) : sortedTransactions;
 
@@ -66,7 +73,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
                     <CategoryIcon categoryName={transaction.category} />
                     <div className="flex-1">
                       <p className="text-body-sm font-semibold truncate">{transaction.description}</p>
-                      <p className="text-xs text-muted-foreground">{format(new Date(transaction.date), 'dd MMM, HH:mm', { locale: id })}</p>
+                      <p className="text-xs text-muted-foreground">{format(getDate(transaction.date), 'dd MMM, HH:mm', { locale: id })}</p>
                     </div>
                      <div className={cn(
                       'text-body-sm font-semibold flex items-center justify-end gap-1',
