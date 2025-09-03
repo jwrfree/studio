@@ -4,12 +4,12 @@ import { bills, Bill } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Bell, CheckCircle2 } from 'lucide-react';
-import { differenceInDays } from 'date-fns';
+import { differenceInDays, startOfDay } from 'date-fns';
 
 const DueDateBadge = ({ dueDate }: { dueDate: Date }) => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const daysUntilDue = differenceInDays(dueDate, today);
+    const today = startOfDay(new Date());
+    const due = startOfDay(dueDate);
+    const daysUntilDue = differenceInDays(due, today);
 
     if (daysUntilDue < 0) {
         return <Badge variant="destructive">Terlambat {-daysUntilDue} hari</Badge>;
@@ -52,7 +52,7 @@ export function BillReminders() {
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <DueDateBadge dueDate={bill.dueDate} />
+                  <DueDateBadge dueDate={new Date(bill.dueDate)} />
                 </div>
               </div>
             ))}
