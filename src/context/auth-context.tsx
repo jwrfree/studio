@@ -8,7 +8,9 @@ import {
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword, 
   signOut,
-  AuthError
+  AuthError,
+  GoogleAuthProvider,
+  signInWithPopup
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -20,6 +22,7 @@ interface AuthContextType {
   error: string | null;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string) => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -40,10 +43,16 @@ const getFriendlyErrorMessage = (error: AuthError): string => {
             return 'Alamat email ini sudah terdaftar.';
         case 'auth/weak-password':
             return 'Password terlalu lemah. Gunakan minimal 6 karakter.';
+        case 'auth/popup-closed-by-user':
+            return 'Jendela login ditutup sebelum otentikasi selesai.';
+        case 'auth/cancelled-popup-request':
+            return 'Beberapa jendela login dibuka. Harap selesaikan di jendela yang sudah ada.';
         default:
             return 'Terjadi kesalahan. Silakan coba lagi.';
     }
 };
+
+const googleProvider = new GoogleAuthProvider();
 
 // 3. Create the Provider Component
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -87,6 +96,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const signInWithGoogle = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+       setError(getFriendlyErrorMessage(err as AuthError));
+       throw err;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
   const logout = async () => {
     setLoading(true);
     setError(null);
@@ -129,6 +152,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     error,
     login,
     register,
+    signInWithGoogle,
     logout,
   };
 
