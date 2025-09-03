@@ -27,6 +27,7 @@ import { CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
+import { id } from 'date-fns/locale';
 import { Textarea } from '@/components/ui/textarea';
 import { categories, wallets, transactions, Transaction } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
@@ -179,16 +180,16 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                         <Button
                           variant={'outline'}
                           className={cn(
-                            'w-full pl-3 text-left font-normal',
+                            'w-full justify-start text-left font-normal border-0 bg-muted',
                             !field.value && 'text-muted-foreground'
                           )}
                         >
+                          <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
                           {field.value ? (
                             format(field.value, 'PPP', { locale: id })
                           ) : (
                             <span>Pilih tanggal</span>
                           )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                         </Button>
                       </FormControl>
                     </PopoverTrigger>
