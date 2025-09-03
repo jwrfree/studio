@@ -8,26 +8,26 @@ body {
 
 @layer base {
   :root {
-    --background: 240 5% 96%; /* System Gray 6 */
-    --foreground: 0 0% 10%;
-    --card: 240 5% 100%; /* System Gray 5 */
-    --card-foreground: 0 0% 10%;
-    --popover: 240 5% 100%;
-    --popover-foreground: 0 0% 10%;
-    --primary: 260 70% 50%; /* A nice violet */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 4% 90%; /* System Gray 4 */
-    --secondary-foreground: 0 0% 25%;
-    --muted: 240 4% 90%;
-    --muted-foreground: 240 4% 45%;
-    --accent: 240 4% 94%;
-    --accent-foreground: 0 0% 25%;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 255 75% 55%; /* Yahoo Finance Purple */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5% 88%;
-    --input: 240 5% 88%;
-    --ring: 260 70% 50%;
-    --chart-1: 260 70% 50%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 255 75% 55%;
+    --chart-1: 255 75% 55%;
     --chart-2: 210 100% 50%;
     --chart-3: 30 100% 50%;
     --chart-4: 300 100% 50%;
@@ -36,48 +36,48 @@ body {
 
     --sidebar-background: 240 5% 96%;
     --sidebar-foreground: 0 0% 10%;
-    --sidebar-primary: 260 70% 50%;
+    --sidebar-primary: 255 75% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 4% 90%;
     --sidebar-accent-foreground: 0 0% 10%;
     --sidebar-border: 240 5% 88%;
-    --sidebar-ring: 260 70% 50%;
+    --sidebar-ring: 255 75% 55%;
   }
 
   .dark {
-    --background: 0 0% 10%;
+    --background: 240 6% 10%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 15%;
+    --card: 240 6% 12%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 15%;
+    --popover: 240 6% 10%;
     --popover-foreground: 0 0% 98%;
-    --primary: 260 70% 60%; /* A nice violet */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 25%;
+    --primary: 255 75% 65%; /* Yahoo Finance Purple */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 25%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 0 0% 25%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 50.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 260 70% 60%;
-    --chart-1: 260 70% 60%;
+    --border: 240 3.7% 25%;
+    --input: 240 3.7% 25%;
+    --ring: 255 75% 65%;
+    --chart-1: 255 75% 65%;
     --chart-2: 210 100% 50%;
     --chart-3: 30 100% 50%;
     --chart-4: 300 100% 50%;
     --chart-5: 50 100% 50%;
 
-    --sidebar-background: 0 0% 10%;
+    --sidebar-background: 240 6% 10%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 260 70% 60%;
+    --sidebar-primary: 255 75% 65%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 20%;
+    --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 260 70% 60%;
+    --sidebar-border: 240 3.7% 25%;
+    --sidebar-ring: 255 75% 65%;
   }
 }
 
