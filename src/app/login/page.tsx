@@ -37,8 +37,9 @@ export default function LoginPage() {
     e.preventDefault();
      try {
       await register(email, password);
-      router.push('/');
-      toast({ title: 'Pendaftaran Berhasil', description: 'Selamat datang di Verde!' });
+      // We don't need to redirect here. The AuthProvider and root page.tsx
+      // will handle the state change and show the dashboard automatically.
+      toast({ title: 'Pendaftaran Berhasil', description: 'Selamat datang di Verde! Anda akan diarahkan secara otomatis.' });
     } catch (err: any) {
       toast({
         title: 'Pendaftaran Gagal',
