@@ -62,11 +62,38 @@ export default {
           '4': 'hsl(var(--chart-4))',
           '5': 'hsl(var(--chart-5))',
         },
+        category: {
+            green: 'hsl(142, 71%, 40%)', // Gaji
+            blue: 'hsl(221, 83%, 53%)',  // Freelance
+            purple: 'hsl(262, 83%, 58%)',// Investasi
+            orange: 'hsl(25, 95%, 53%)', // Makanan & Minuman
+            pink: 'hsl(322, 79%, 56%)',  // Belanja
+            indigo: 'hsl(243, 75%, 59%)',// Tempat Tinggal
+            yellow: 'hsl(48, 96%, 53%)', // Transportasi
+            red: 'hsl(0, 72%, 51%)',     // Tagihan & Kesehatan
+            cyan: 'hsl(183, 81%, 45%)',  // Hiburan
+            rose: 'hsl(340, 82%, 60%)',  // Hadiah
+            teal: 'hsl(168, 76%, 42%)',  // Pendidikan
+        },
+        'category-bg': {
+            green: 'hsl(142, 80%, 96%)',
+            blue: 'hsl(221, 90%, 96%)',
+            purple: 'hsl(262, 95%, 97%)',
+            orange: 'hsl(25, 100%, 96%)',
+            pink: 'hsl(322, 100%, 97%)',
+            indigo: 'hsl(243, 100%, 97%)',
+            yellow: 'hsl(48, 100%, 96%)',
+            red: 'hsl(0, 100%, 97%)',
+            cyan: 'hsl(183, 90%, 96%)',
+            rose: 'hsl(340, 100%, 97%)',
+            teal: 'hsl(168, 85%, 96%)',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        full: '9999px',
       },
       keyframes: {
         'accordion-down': {
