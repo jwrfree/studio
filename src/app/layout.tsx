@@ -24,9 +24,9 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}>
-        <div className="flex min-h-screen w-full flex-col bg-background">
-          <main className="flex-1 p-4 sm:p-6 pb-20">{children}</main>
-          <BottomNavbar />
+        <div className="relative flex min-h-screen w-full flex-col bg-background">
+            <main className="flex-1 p-4 sm:p-6 pb-20">{children}</main>
+            <BottomNavbar />
         </div>
         <Toaster />
       </body>
