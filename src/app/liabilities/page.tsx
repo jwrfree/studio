@@ -257,64 +257,66 @@ export default function LiabilitiesPage() {
 
         {liabilityList.map((liability) => {
           const Icon = liability.icon;
-          const progress = (liability.totalAmount / liability.totalAmount) * 100;
+          const progress = liability.totalAmount > 0 ? (liability.paidAmount / liability.totalAmount) * 100 : 0;
           return (
-            <Card key={liability.id}>
-              <CardContent className="flex items-start justify-between p-4">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                     <Icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-heading-3">{liability.name}</p>
-                    <div className="mt-2 space-y-1">
-                        <Progress value={progress} className="h-2" />
-                        <p className="text-caption text-muted-foreground">
-                            Terbayar Rp{liability.paidAmount.toLocaleString('id-ID')} dari {' '}
-                            <span className="font-medium text-foreground">Rp{liability.totalAmount.toLocaleString('id-ID')}</span>
-                        </p>
+            <div key={liability.id}>
+                <Card>
+                <CardContent className="flex items-start justify-between p-4">
+                    <div className="flex items-center gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                        <Icon className="h-5 w-5 text-primary" />
                     </div>
-                  </div>
-                </div>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="-mr-2 h-8 w-8 text-muted-foreground">
-                            <MoreVertical className="h-4 w-4" />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        <DrawerTrigger asChild>
-                         <DropdownMenuItem onClick={() => openDrawer(liability)}>
-                            <Pencil className="mr-2 h-4 w-4" />
-                            <span>Ubah</span>
-                         </DropdownMenuItem>
-                        </DrawerTrigger>
-                         <AlertDialog>
-                            <AlertDialogTrigger asChild>
-                                <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
-                                    <Trash2 className="mr-2 h-4 w-4" />
-                                    <span>Hapus</span>
-                                </DropdownMenuItem>
-                            </AlertDialogTrigger>
-                            <AlertDialogContent>
-                                <AlertDialogHeader>
-                                <AlertDialogTitle>Hapus liabilitas ini?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                    Tindakan ini akan menghapus data liabilitas secara permanen. Pastikan semua cicilan sudah lunas.
-                                </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter>
-                                <AlertDialogCancel>Batal</AlertDialogCancel>
-                                <AlertDialogAction onClick={() => handleDeleteLiability(liability.id)}>
-                                    Ya, Hapus
-                                </AlertDialogAction>
-                                </AlertDialogFooter>
-                            </AlertDialogContent>
-                        </AlertDialog>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-              </CardContent>
-            </Card>
+                    <div className="flex-1">
+                        <p className="text-heading-3">{liability.name}</p>
+                        <div className="mt-2 space-y-1">
+                            <Progress value={progress} className="h-2" />
+                            <p className="text-caption text-muted-foreground">
+                                Terbayar Rp{liability.paidAmount.toLocaleString('id-ID')} dari {' '}
+                                <span className="font-medium text-foreground">Rp{liability.totalAmount.toLocaleString('id-ID')}</span>
+                            </p>
+                        </div>
+                    </div>
+                    </div>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="-mr-2 h-8 w-8 text-muted-foreground">
+                                <MoreVertical className="h-4 w-4" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DrawerTrigger asChild>
+                            <DropdownMenuItem onClick={() => openDrawer(liability)}>
+                                <Pencil className="mr-2 h-4 w-4" />
+                                <span>Ubah</span>
+                            </DropdownMenuItem>
+                            </DrawerTrigger>
+                            <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                                        <Trash2 className="mr-2 h-4 w-4" />
+                                        <span>Hapus</span>
+                                    </DropdownMenuItem>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                    <AlertDialogTitle>Hapus liabilitas ini?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        Tindakan ini akan menghapus data liabilitas secara permanen. Pastikan semua cicilan sudah lunas.
+                                    </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                    <AlertDialogCancel>Batal</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleDeleteLiability(liability.id)}>
+                                        Ya, Hapus
+                                    </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </CardContent>
+                </Card>
+            </div>
           );
         })}
       </div>
