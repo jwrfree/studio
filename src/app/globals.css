@@ -15,8 +15,8 @@ body {
     --card-foreground: 224 71% 4%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71% 4%;
-    --muted: 215 20% 95%; /* Sedikit lebih terang dari sebelumnya */
-    --muted-foreground: 215 16% 40%; /* Lebih gelap untuk kontras lebih tinggi */
+    --muted: 215 20% 95%;
+    --muted-foreground: 215 16% 40%;
     --border: 215 20% 90%;
     --input: 215 20% 90%;
 
@@ -32,9 +32,9 @@ body {
     --ring: 217 91% 60%;
 
     /* Semantic States - Untuk pesan status kepada pengguna */
-    --destructive: 0 84% 60%; /* Merah untuk error/hapus */
+    --destructive: 0 72% 51%; /* Merah lebih gelap */
     --destructive-foreground: 0 0% 98%;
-    --success: 142 76% 36%; /* Hijau untuk sukses */
+    --success: 142 76% 30%; /* Hijau lebih gelap */
     --success-foreground: 0 0% 98%;
     --warning: 38 92% 50%;
     --warning-foreground: 48 96% 13%;
@@ -59,8 +59,8 @@ body {
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
-    --muted: 215 28% 15%; /* Sedikit lebih gelap */
-    --muted-foreground: 215 20% 75%; /* Lebih terang untuk kontras lebih tinggi */
+    --muted: 215 28% 15%;
+    --muted-foreground: 215 20% 75%;
     --border: 215 28% 17%;
     --input: 215 28% 17%;
 
@@ -76,9 +76,9 @@ body {
     --ring: 217 91% 60%;
 
     /* Semantic States */
-    --destructive: 0 72% 51%;
+    --destructive: 0 63% 51%; /* Merah lebih gelap untuk mode gelap */
     --destructive-foreground: 0 0% 98%;
-    --success: 142 66% 46%;
+    --success: 142 66% 42%; /* Hijau lebih gelap untuk mode gelap */
     --success-foreground: 0 0% 98%;
     --warning: 48 96% 53%;
     --warning-foreground: 48 96% 13%;
