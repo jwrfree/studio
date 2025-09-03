@@ -41,7 +41,7 @@ export default function RootLayout({
             <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-background">
             <div className="mx-auto flex h-full w-full max-w-lg flex-col">
                 <main
-                className="flex-1 overflow-y-auto"
+                className="flex-1 overflow-y-auto p-6"
                 style={{
                     paddingLeft: 'max(env(safe-area-inset-left), 1.5rem)',
                     paddingRight: 'max(env(safe-area-inset-right), 1.5rem)',

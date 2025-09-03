@@ -1,5 +1,6 @@
 
 import type {Config} from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
 
 export default {
   darkMode: ['class'],
@@ -91,5 +92,32 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    plugin(function ({ addBase }) {
+      addBase({
+        '.text-display': {
+          '@apply text-4xl font-bold tracking-tight lg:text-5xl': {},
+        },
+        '.text-heading-1': {
+          '@apply text-3xl font-bold tracking-tight': {},
+        },
+        '.text-heading-2': {
+          '@apply text-2xl font-bold tracking-tight': {},
+        },
+        '.text-heading-3': {
+          '@apply text-xl font-semibold tracking-tight': {},
+        },
+        '.text-body': {
+          '@apply text-base': {},
+        },
+        '.text-body-sm': {
+          '@apply text-sm': {},
+        },
+        '.text-caption': {
+          '@apply text-xs': {},
+        },
+      });
+    }),
+  ],
 } satisfies Config;
