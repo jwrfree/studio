@@ -33,8 +33,9 @@ import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { Textarea } from '@/components/ui/textarea';
-import { categories, wallets } from '@/lib/data';
+import { categories, wallets, transactions } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const transactionFormSchema = z.object({
   amount: z.coerce.number().positive('Amount must be positive'),
@@ -42,7 +43,7 @@ const transactionFormSchema = z.object({
   type: z.enum(['income', 'expense']),
   wallet: z.string().min(1, 'Wallet is required'),
   date: z.date(),
-  description: z.string().optional(),
+  description: z.string().min(1, 'Description is required.'),
 });
 
 type TransactionFormValues = z.infer<typeof transactionFormSchema>;
@@ -54,6 +55,7 @@ interface AddTransactionSheetProps {
 
 export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetProps) {
   const { toast } = useToast();
+  const router = useRouter();
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionFormSchema),
     defaultValues: {
@@ -63,13 +65,28 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
   });
 
   function onSubmit(data: TransactionFormValues) {
-    console.log(data);
+    // This is a temporary solution for the prototype.
+    // In a real app, you would send this to a server.
+    transactions.unshift({
+      id: new Date().toISOString(),
+      ...data,
+    });
+    
     toast({
       title: 'Transaction Added',
-      description: `Successfully added ${data.type} of ${data.amount}.`,
+      description: `Successfully added ${data.type} of $${data.amount.toFixed(2)}.`,
     });
     onOpenChange(false);
-    form.reset();
+    form.reset({
+      type: 'expense',
+      date: new Date(),
+      amount: undefined,
+      category: undefined,
+      description: '',
+      wallet: undefined,
+    });
+    // A bit of a hack to force a re-render of the page to show the new transaction
+    router.refresh();
   }
 
   return (
@@ -211,7 +228,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description (Optional)</FormLabel>
+                  <FormLabel>Description</FormLabel>
                   <FormControl>
                     <Textarea placeholder="e.g. Dinner with colleagues" {...field} />
                   </FormControl>
