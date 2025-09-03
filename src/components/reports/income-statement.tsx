@@ -34,11 +34,11 @@ const calculateMetrics = (range: DateRange) => {
     return { income, expenses, netIncome: income - expenses };
 }
 
-const ComparisonIndicator = ({ current, previous }: { current: number, previous: number }) => {
+const ComparisonIndicator = ({ current, previous, invertedColors = false }: { current: number, previous: number, invertedColors?: boolean }) => {
     if (previous === 0 && current > 0) {
         return (
             <span className="flex items-center text-xs text-muted-foreground">
-                <ArrowUpRight className="h-4 w-4 mr-1 text-green-500" />
+                <ArrowUpRight className="h-4 w-4 mr-1 text-green-500 dark:text-green-400" />
                 <span>Baru</span>
             </span>
         );
@@ -46,10 +46,7 @@ const ComparisonIndicator = ({ current, previous }: { current: number, previous:
     if (previous === 0 && current === 0) {
         return null;
     }
-
-    const percentageChange = ((current - previous) / previous) * 100;
-
-    if (Math.abs(percentageChange) < 0.1) {
+     if (previous === current) {
          return (
             <span className="flex items-center text-xs text-muted-foreground">
                 <Minus className="h-4 w-4 mr-1" />
@@ -58,12 +55,19 @@ const ComparisonIndicator = ({ current, previous }: { current: number, previous:
         );
     }
 
+    const percentageChange = ((current - previous) / previous) * 100;
     const isPositive = percentageChange > 0;
     const Icon = isPositive ? ArrowUpRight : ArrowDownRight;
-    const color = isPositive ? 'text-red-500' : 'text-green-500';
+    
+    let colorClass = '';
+    if (isPositive) {
+        colorClass = invertedColors ? 'text-green-500 dark:text-green-400' : 'text-red-500 dark:text-red-400';
+    } else {
+        colorClass = invertedColors ? 'text-red-500 dark:text-red-400' : 'text-green-500 dark:text-green-400';
+    }
 
     return (
-        <span className={cn("flex items-center text-xs", color)}>
+        <span className={cn("flex items-center text-xs", colorClass)}>
             <Icon className="h-4 w-4 mr-1" />
             <span>{Math.abs(percentageChange).toFixed(0)}% vs periode lalu</span>
         </span>
@@ -84,18 +88,18 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
       <CardContent className="space-y-4">
         <div className="flex items-start">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/50 mr-4 shrink-0">
-            <TrendingUp className="h-5 w-5 text-green-600" />
+            <TrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
           </div>
           <div className="flex-1">
             <p className="text-sm text-muted-foreground">Total Pemasukan</p>
             <p className="text-lg font-semibold">Rp{income.toLocaleString('id-ID')}</p>
-            <ComparisonIndicator current={income} previous={prevIncome} />
+            <ComparisonIndicator current={income} previous={prevIncome} invertedColors />
           </div>
         </div>
 
         <div className="flex items-start">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/50 mr-4 shrink-0">
-                <TrendingDown className="h-5 w-5 text-red-600" />
+                <TrendingDown className="h-5 w-5 text-red-600 dark:text-red-400" />
             </div>
             <div className="flex-1">
                 <p className="text-sm text-muted-foreground">Total Pengeluaran</p>
@@ -115,7 +119,7 @@ export function IncomeStatement({ dateRange, comparisonRange }: IncomeStatementP
                 <p className={cn("text-lg font-bold", netIncome >= 0 ? 'text-primary' : 'text-destructive')}>
                     Rp{netIncome.toLocaleString('id-ID')}
                 </p>
-                 <ComparisonIndicator current={netIncome} previous={prevNetIncome} />
+                 <ComparisonIndicator current={netIncome} previous={prevNetIncome} invertedColors />
             </div>
         </div>
       </CardContent>

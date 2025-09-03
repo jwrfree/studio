@@ -67,7 +67,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
                     </div>
                      <div className={cn(
                       'font-semibold text-sm flex items-center justify-end gap-1',
-                      transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
+                      transaction.type === 'income' ? 'text-success' : 'text-foreground'
                   )}>
                       {transaction.type === 'income' ? 
                         <ArrowUp className="h-4 w-4" /> : 

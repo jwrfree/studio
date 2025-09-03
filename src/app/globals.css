@@ -36,16 +36,16 @@ body {
     --destructive-foreground: 0 0% 98%;
     --success: 142 76% 36%; /* Hijau untuk sukses */
     --success-foreground: 0 0% 98%;
-    --warning: 48 96% 53%; /* Kuning untuk peringatan */
+    --warning: 38 92% 50%;
     --warning-foreground: 48 96% 13%;
     --info: 200 98% 49%; /* Biru muda untuk info */
     --info-foreground: 0 0% 98%;
     
     /* Chart Colors */
     --chart-1: 217 91% 60%;
-    --chart-2: 142 76% 36%;
+    --chart-2: 142 66% 46%;
     --chart-3: 48 96% 53%;
-    --chart-4: 0 84% 60%;
+    --chart-4: 0 72% 51%;
     --chart-5: 300 81% 60%;
     
     --radius: 0.8rem;
