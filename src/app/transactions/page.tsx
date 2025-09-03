@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { transactions, categories, Category } from '@/lib/data';
+import { transactions as initialTransactions, categories, Category, Transaction } from '@/lib/data';
 import {
   Table,
   TableBody,
@@ -11,13 +11,34 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+} from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, Trash2, Pencil } from 'lucide-react';
 import { TransactionFilters } from '@/components/dashboard/transaction-filters';
 import type { DateRange } from "react-day-picker"
+import { useToast } from '@/hooks/use-toast';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -32,16 +53,35 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
 }
 
 export default function TransactionsPage() {
+  const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [dateFilter, setDateFilter] = useState<DateRange | undefined>(undefined);
+  const [transactionToEdit, setTransactionToEdit] = useState<Transaction | null>(null);
+  const [transactionToDelete, setTransactionToDelete] = useState<string | null>(null);
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const { toast } = useToast();
 
-  const sortedTransactions = transactions
+  const handleTransactionUpdate = (updatedTransaction: Transaction) => {
+    setTransactions(transactions.map(t => t.id === updatedTransaction.id ? updatedTransaction : t));
+    toast({ title: "Sukses", description: "Transaksi berhasil diperbarui." });
+    setIsEditOpen(false);
+  };
+
+  const handleTransactionDelete = () => {
+    if (transactionToDelete) {
+      setTransactions(transactions.filter(t => t.id !== transactionToDelete));
+      toast({ title: "Sukses", description: "Transaksi berhasil dihapus." });
+      setTransactionToDelete(null);
+    }
+  };
+
+  const sortedTransactions = [...transactions]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   
   const filteredTransactions = sortedTransactions.filter(transaction => {
     const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
-    const categoryMatch = categoryFilter === 'all' || transaction.category === categoryMatch;
+    const categoryMatch = categoryFilter === 'all' || transaction.category === categoryFilter;
     const dateMatch = !dateFilter || (
       (!dateFilter.from || new Date(transaction.date) >= dateFilter.from) &&
       (!dateFilter.to || new Date(transaction.date) <= dateFilter.to)
@@ -53,6 +93,11 @@ export default function TransactionsPage() {
     setTypeFilter('all');
     setCategoryFilter('all');
     setDateFilter(undefined);
+  }
+
+  const openEditDialog = (transaction: Transaction) => {
+    setTransactionToEdit(transaction);
+    setIsEditOpen(true);
   }
 
   return (
@@ -80,7 +125,7 @@ export default function TransactionsPage() {
                 </TableHeader>
                 <TableBody>
                     {filteredTransactions.length > 0 ? filteredTransactions.map((transaction) => (
-                    <TableRow key={transaction.id}>
+                    <TableRow key={transaction.id} onClick={() => openEditDialog(transaction)} className="cursor-pointer">
                         <TableCell className="p-2">
                             <div className="flex items-center gap-4">
                                 <CategoryIcon categoryName={transaction.category} />
@@ -116,6 +161,57 @@ export default function TransactionsPage() {
             </div>
         </CardContent>
         </Card>
+
+        {/* Edit Dialog */}
+        <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Ubah Transaksi</DialogTitle>
+                </DialogHeader>
+                {transactionToEdit && (
+                    <AddTransactionForm 
+                        transaction={transactionToEdit}
+                        onSubmit={handleTransactionUpdate} 
+                        onCancel={() => setIsEditOpen(false)}
+                    />
+                )}
+                 <DialogFooter className="sm:justify-start">
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                         <Button
+                            variant="destructive"
+                            className="w-full sm:w-auto"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (transactionToEdit) setTransactionToDelete(transactionToEdit.id);
+                            }}
+                        >
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            Hapus Transaksi
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel onClick={() => setTransactionToDelete(null)}>Batal</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => {
+                              handleTransactionDelete();
+                              setIsEditOpen(false);
+                          }}>
+                            Hapus
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+
     </div>
   );
 }

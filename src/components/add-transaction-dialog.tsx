@@ -4,6 +4,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { useEffect } from 'react';
 import {
   Form,
   FormControl,
@@ -27,7 +28,7 @@ import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { Textarea } from '@/components/ui/textarea';
-import { categories, wallets, transactions } from '@/lib/data';
+import { categories, wallets, transactions, Transaction } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
@@ -42,43 +43,46 @@ const transactionFormSchema = z.object({
 
 type TransactionFormValues = z.infer<typeof transactionFormSchema>;
 
-export function AddTransactionForm() {
-  const { toast } = useToast();
-  const router = useRouter();
+interface AddTransactionFormProps {
+  transaction?: Transaction;
+  onSubmit: (data: Transaction) => void;
+  onCancel: () => void;
+}
+
+export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTransactionFormProps) {
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionFormSchema),
-    defaultValues: {
-      type: 'expense',
-      date: new Date(),
-      amount: 0,
-      description: '',
-    },
   });
 
-  function onSubmit(data: TransactionFormValues) {
-    transactions.unshift({
-      id: new Date().toISOString(),
+  useEffect(() => {
+    if (transaction) {
+      form.reset({
+        ...transaction,
+        date: new Date(transaction.date),
+      });
+    } else {
+      form.reset({
+        type: 'expense',
+        date: new Date(),
+        amount: 0,
+        description: '',
+        category: undefined,
+        wallet: undefined,
+      });
+    }
+  }, [transaction, form]);
+
+
+  function handleFormSubmit(data: TransactionFormValues) {
+    onSubmit({
+      id: transaction?.id || new Date().toISOString(),
       ...data,
     });
-    
-    toast({
-      title: 'Sukses',
-      description: `Transaksi baru telah ditambahkan.`,
-    });
-    form.reset({
-      type: 'expense',
-      date: new Date(),
-      amount: 0,
-      category: undefined,
-      description: '',
-      wallet: undefined,
-    });
-    router.push('/');
   }
 
   return (
      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4">
             <FormField
                 control={form.control}
                 name="type"
@@ -144,7 +148,7 @@ export function AddTransactionForm() {
                 render={({ field }) => (
                     <FormItem>
                     <FormLabel>Dompet</FormLabel>
-                    <Select onValuechange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                         <SelectTrigger>
                             <SelectValue placeholder="Pilih dompet" />
@@ -180,7 +184,7 @@ export function AddTransactionForm() {
                           )}
                         >
                           {field.value ? (
-                            format(field.value, 'PPP')
+                            format(field.value, 'PPP', { locale: id })
                           ) : (
                             <span>Pilih tanggal</span>
                           )}
@@ -217,8 +221,10 @@ export function AddTransactionForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">Simpan Transaksi</Button>
-            <Button variant="outline" className="w-full" onClick={() => router.back()}>Batal</Button>
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 gap-2 pt-2">
+                <Button variant="outline" type="button" onClick={onCancel}>Batal</Button>
+                <Button type="submit">Simpan</Button>
+            </div>
         </form>
     </Form>
   );

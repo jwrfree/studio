@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 
 export type Transaction = {
@@ -41,4 +42,19 @@ export type NavItem = {
   href: string;
   label: string;
   icon: LucideIcon;
+};
+
+export type Liability = {
+    id: string;
+    name: string;
+    totalAmount: number;
+    paidAmount: number;
+    dueDate: Date;
+};
+
+export type Asset = {
+    id: string;
+    name: string;
+    currentValue: number;
+    purchaseDate: Date;
 };

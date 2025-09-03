@@ -1,17 +1,248 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+'use client';
+
+import { useState } from 'react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { wallets, Wallet } from '@/lib/data';
+import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function WalletsPage() {
+  const { toast } = useToast();
+  const [walletList, setWalletList] = useState<Wallet[]>(wallets);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [currentWallet, setCurrentWallet] = useState<Wallet | null>(null);
+  const [walletName, setWalletName] = useState('');
+  const [walletBalance, setWalletBalance] = useState<number | string>('');
+
+  const handleAddWallet = () => {
+    if (!walletName || walletBalance === '') {
+      toast({
+        title: 'Error',
+        description: 'Nama dan saldo dompet harus diisi.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    const newWallet: Wallet = {
+      id: new Date().toISOString(),
+      name: walletName,
+      balance: Number(walletBalance),
+    };
+    setWalletList([newWallet, ...walletList]);
+    toast({
+      title: 'Sukses',
+      description: 'Dompet baru berhasil ditambahkan.',
+    });
+    setIsAddDialogOpen(false);
+    setWalletName('');
+    setWalletBalance('');
+  };
+
+  const handleEditWallet = () => {
+    if (!currentWallet || !walletName || walletBalance === '') {
+      toast({
+        title: 'Error',
+        description: 'Nama dan saldo dompet harus diisi.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    setWalletList(
+      walletList.map((w) =>
+        w.id === currentWallet.id
+          ? { ...w, name: walletName, balance: Number(walletBalance) }
+          : w
+      )
+    );
+    toast({
+      title: 'Sukses',
+      description: 'Dompet berhasil diperbarui.',
+    });
+    setIsEditDialogOpen(false);
+    setCurrentWallet(null);
+    setWalletName('');
+    setWalletBalance('');
+  };
+
+  const handleDeleteWallet = (walletId: string) => {
+    setWalletList(walletList.filter((w) => w.id !== walletId));
+    toast({
+      title: 'Sukses',
+      description: 'Dompet berhasil dihapus.',
+    });
+  };
+
+  const openEditDialog = (wallet: Wallet) => {
+    setCurrentWallet(wallet);
+    setWalletName(wallet.name);
+    setWalletBalance(wallet.balance);
+    setIsEditDialogOpen(true);
+  };
+
+  const openAddDialog = () => {
+    setCurrentWallet(null);
+    setWalletName('');
+    setWalletBalance('');
+    setIsAddDialogOpen(true);
+  };
+
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Dompet</h1>
-      <Card>
-        <CardHeader>
-          <CardTitle>Segera Hadir</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p>Halaman ini sedang dalam pengembangan.</p>
-        </CardContent>
-      </Card>
+    <div className="flex flex-col gap-6">
+      <header className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Dompet</h1>
+          <p className="text-muted-foreground">
+            Kelola semua dompet dan rekening Anda.
+          </p>
+        </div>
+        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+          <DialogTrigger asChild>
+            <Button size="icon" onClick={openAddDialog}>
+              <Plus />
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Tambah Dompet Baru</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4 py-2">
+              <div className="space-y-2">
+                <Label htmlFor="wallet-name">Nama Dompet</Label>
+                <Input
+                  id="wallet-name"
+                  value={walletName}
+                  onChange={(e) => setWalletName(e.target.value)}
+                  placeholder="cth. Rekening Bank"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="wallet-balance">Saldo Awal</Label>
+                <Input
+                  id="wallet-balance"
+                  type="number"
+                  value={walletBalance}
+                  onChange={(e) => setWalletBalance(e.target.value)}
+                  placeholder="Rp 0"
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button variant="outline">Batal</Button>
+              </DialogClose>
+              <Button onClick={handleAddWallet}>Simpan</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </header>
+      <div className="space-y-4">
+        {walletList.map((wallet) => (
+          <Card key={wallet.id}>
+            <CardContent className="flex items-center justify-between p-4">
+              <div>
+                <CardTitle className="text-base">{wallet.name}</CardTitle>
+                <p className="text-muted-foreground font-semibold">
+                  Rp{wallet.balance.toLocaleString('id-ID')}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => openEditDialog(wallet)}
+                >
+                  <Pencil className="h-4 w-4" />
+                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Tindakan ini tidak dapat diurungkan. Ini akan menghapus dompet secara permanen.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Batal</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => handleDeleteWallet(wallet.id)}>
+                        Hapus
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Ubah Dompet</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-2">
+              <Label htmlFor="edit-wallet-name">Nama Dompet</Label>
+              <Input
+                id="edit-wallet-name"
+                value={walletName}
+                onChange={(e) => setWalletName(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-wallet-balance">Saldo</Label>
+              <Input
+                id="edit-wallet-balance"
+                type="number"
+                value={walletBalance}
+                onChange={(e) => setWalletBalance(e.target.value)}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+             <DialogClose asChild>
+                <Button variant="outline">Batal</Button>
+              </DialogClose>
+            <Button onClick={handleEditWallet}>Simpan Perubahan</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
