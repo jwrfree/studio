@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -12,29 +13,35 @@ const navItems = [
     { href: '/more', label: 'Lainnya', icon: LayoutGrid },
 ];
 
+const morePages = ['/reports', '/assets', '/liabilities', '/wallets', '/settings'];
+
 export function BottomNavbar() {
   const pathname = usePathname();
 
   return (
     <nav className="fixed bottom-0 left-0 z-50 w-full border-t bg-card/95 backdrop-blur-sm"
          style={{ paddingBottom: 'env(safe-area-inset-bottom)'}}>
-      <div className="grid h-16 max-w-lg grid-cols-4 mx-auto font-medium">
+      <div className="mx-auto grid h-16 max-w-lg grid-cols-4 font-medium">
         {navItems.map((item) => {
-            const isDashboard = item.href === '/';
-            // A page is active if the current path is exactly the item's href,
-            // or if it's not the dashboard and the path starts with the item's href.
-            const isActive = isDashboard ? pathname === '/' : pathname.startsWith(item.href);
+            let isActive = false;
+            if (item.href === '/') {
+                isActive = pathname === '/';
+            } else if (item.href === '/more') {
+                isActive = pathname === '/more' || morePages.some(p => pathname.startsWith(p));
+            } else {
+                isActive = pathname.startsWith(item.href);
+            }
 
           return (
             <Link
               key={item.label}
               href={item.href}
               className={cn(
-                  'inline-flex flex-col items-center justify-center px-2 group h-full',
+                  'inline-flex h-full flex-col items-center justify-center px-2 group',
                   isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              <item.icon className={cn("w-6 h-6 mb-1")} />
+              <item.icon className={cn("h-6 w-6 mb-1")} />
               <span className="text-xs">{item.label}</span>
             </Link>
           );

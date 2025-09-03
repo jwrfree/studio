@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -19,7 +19,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-  DialogClose,
 } from '@/components/ui/dialog';
 import {
   AlertDialog,
@@ -36,7 +35,7 @@ import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp, Trash2, Pencil, Plus } from 'lucide-react';
+import { ArrowDown, ArrowUp, Trash2, Plus } from 'lucide-react';
 import { TransactionFilters } from '@/components/dashboard/transaction-filters';
 import type { DateRange } from "react-day-picker"
 import { useToast } from '@/hooks/use-toast';
