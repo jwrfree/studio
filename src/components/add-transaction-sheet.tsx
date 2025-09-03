@@ -168,7 +168,7 @@ export function AddTransactionSheet({ open, onOpenChange }: AddTransactionSheetP
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Pilih dompet" />
-                      </SelectTrigger>
+                      </Trigger>
                     </FormControl>
                     <SelectContent>
                       {wallets.map((wallet) => (
