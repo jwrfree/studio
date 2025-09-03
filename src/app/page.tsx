@@ -1,3 +1,4 @@
+
 import { StatsCards } from '@/components/dashboard/stats-cards';
 import { BalanceChart } from '@/components/dashboard/balance-chart';
 import { RecentTransactions } from '@/components/dashboard/recent-transactions';
@@ -12,12 +13,14 @@ export default function DashboardPage() {
         <h1 className="text-heading-2">Dashboard</h1>
         <p className="text-muted-foreground">Selamat datang kembali! Berikut ringkasan keuangan Anda.</p>
       </header>
-      <StatsCards />
-      <RecentTransactions limit={6} />
-      <AISummary />
-      <BalanceChart />
-      <BudgetSummary />
-      <BillReminders />
+      <div className="flex-1 overflow-y-auto space-y-6 pb-6">
+        <StatsCards />
+        <RecentTransactions limit={6} />
+        <AISummary />
+        <BalanceChart />
+        <BudgetSummary />
+        <BillReminders />
+      </div>
     </div>
   );
 }

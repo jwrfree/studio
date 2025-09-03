@@ -1,3 +1,4 @@
+
 'use client';
 
 import { IncomeStatement } from '@/components/reports/income-statement';
@@ -20,8 +21,10 @@ export default function ReportsPage() {
           <p className="text-muted-foreground">Analisis mendalam tentang kesehatan keuangan Anda.</p>
         </div>
       </header>
-      <IncomeStatement />
-      <ExpenseChart />
+      <div className="flex-1 overflow-y-auto space-y-6">
+        <IncomeStatement />
+        <ExpenseChart />
+      </div>
     </div>
   );
 }

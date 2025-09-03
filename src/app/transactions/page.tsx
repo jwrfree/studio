@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -116,61 +117,63 @@ export default function TransactionsPage() {
                 </Link>
             </Button>
         </header>
-        <Card>
-        <CardContent className="pt-6">
-            <TransactionFilters 
-                onTypeChange={setTypeFilter}
-                onCategoryChange={setCategoryFilter}
-                onDateChange={setDateFilter}
-                onReset={resetFilters}
-            />
-            <div className="rounded-md">
-                <Table>
-                <TableHeader>
-                    <TableRow>
-                    <TableHead>Deskripsi</TableHead>
-                    <TableHead className="hidden sm:table-cell">Dompet</TableHead>
-                    <TableHead className="text-right">Jumlah</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {filteredTransactions.length > 0 ? filteredTransactions.map((transaction) => (
-                    <TableRow key={transaction.id} onClick={() => openEditDialog(transaction)} className="cursor-pointer">
-                        <TableCell className="p-2">
-                            <div className="flex items-center gap-4">
-                                <CategoryIcon categoryName={transaction.category} />
-                                <div>
-                                <p className="font-semibold">{transaction.description}</p>
-                                <p className="text-sm text-muted-foreground">{format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}</p>
+        <div className="flex-1 overflow-y-auto">
+            <Card>
+            <CardContent className="pt-6">
+                <TransactionFilters 
+                    onTypeChange={setTypeFilter}
+                    onCategoryChange={setCategoryFilter}
+                    onDateChange={setDateFilter}
+                    onReset={resetFilters}
+                />
+                <div className="rounded-md">
+                    <Table>
+                    <TableHeader>
+                        <TableRow>
+                        <TableHead>Deskripsi</TableHead>
+                        <TableHead className="hidden sm:table-cell">Dompet</TableHead>
+                        <TableHead className="text-right">Jumlah</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {filteredTransactions.length > 0 ? filteredTransactions.map((transaction) => (
+                        <TableRow key={transaction.id} onClick={() => openEditDialog(transaction)} className="cursor-pointer">
+                            <TableCell className="p-2">
+                                <div className="flex items-center gap-4">
+                                    <CategoryIcon categoryName={transaction.category} />
+                                    <div>
+                                    <p className="font-semibold">{transaction.description}</p>
+                                    <p className="text-sm text-muted-foreground">{format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}</p>
+                                    </div>
                                 </div>
+                            </TableCell>
+                            <TableCell className="hidden sm:table-cell p-2">{transaction.wallet}</TableCell>
+                            <TableCell className="p-2 text-right">
+                            <div className={cn(
+                                'font-bold flex items-center justify-end gap-1',
+                                transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
+                            )}>
+                                {transaction.type === 'income' ? 
+                                    <ArrowUp className="h-4 w-4" /> : 
+                                    <ArrowDown className="h-4 w-4" />
+                                }
+                                <span>Rp{transaction.amount.toLocaleString('id-ID')}</span>
                             </div>
-                        </TableCell>
-                        <TableCell className="hidden sm:table-cell p-2">{transaction.wallet}</TableCell>
-                        <TableCell className="p-2 text-right">
-                        <div className={cn(
-                            'font-bold flex items-center justify-end gap-1',
-                            transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
-                        )}>
-                            {transaction.type === 'income' ? 
-                                <ArrowUp className="h-4 w-4" /> : 
-                                <ArrowDown className="h-4 w-4" />
-                            }
-                            <span>Rp{transaction.amount.toLocaleString('id-ID')}</span>
-                        </div>
-                        </TableCell>
-                    </TableRow>
-                    )) : (
-                    <TableRow>
-                        <TableCell colSpan={3} className="text-center h-24">
-                        Tidak ada transaksi yang cocok dengan filter.
-                        </TableCell>
-                    </TableRow>
-                    )}
-                </TableBody>
-                </Table>
-            </div>
-        </CardContent>
-        </Card>
+                            </TableCell>
+                        </TableRow>
+                        )) : (
+                        <TableRow>
+                            <TableCell colSpan={3} className="text-center h-24">
+                            Tidak ada transaksi yang cocok dengan filter.
+                            </TableCell>
+                        </TableRow>
+                        )}
+                    </TableBody>
+                    </Table>
+                </div>
+            </CardContent>
+            </Card>
+        </div>
 
         {/* Edit Dialog */}
         <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
@@ -220,5 +223,3 @@ export default function TransactionsPage() {
     </div>
   );
 }
-
-    

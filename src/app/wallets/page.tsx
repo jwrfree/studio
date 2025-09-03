@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -173,7 +174,7 @@ export default function WalletsPage() {
           </DialogContent>
         </Dialog>
       </header>
-      <div className="space-y-4">
+      <div className="flex-1 overflow-y-auto space-y-4">
         {walletList.map((wallet) => (
           <Card key={wallet.id}>
             <CardContent className="flex items-center justify-between p-4">
