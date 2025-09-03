@@ -6,9 +6,9 @@ import { transactions, wallets } from '@/lib/data';
 import { DollarSign, TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { useMemo } from 'react';
 
-const StatCard = ({ title, value, icon: Icon, description }: { title: string; value: string; icon: React.ElementType; description: string; }) => {
+const StatCard = ({ title, value, icon: Icon, description, className }: { title: string; value: string; icon: React.ElementType; description: string; className?: string; }) => {
     return (
-        <Card>
+        <Card className={className}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">{title}</CardTitle>
                 <Icon className="h-4 w-4 text-muted-foreground" />
@@ -43,10 +43,12 @@ export function StatsCards() {
     }, []);
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="flex flex-col gap-4">
         <StatCard title="Total Saldo" value={`Rp${totalBalance.toLocaleString('id-ID')}`} icon={Wallet} description="Di semua dompet" />
-        <StatCard title="Pemasukan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} description="30 hari terakhir" />
-        <StatCard title="Pengeluaran" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} description="30 hari terakhir" />
+        <div className="grid grid-cols-2 gap-4">
+            <StatCard title="Pemasukan" value={`Rp${income.toLocaleString('id-ID')}`} icon={TrendingUp} description="30 hari terakhir" />
+            <StatCard title="Pengeluaran" value={`Rp${expenses.toLocaleString('id-ID')}`} icon={TrendingDown} description="30 hari terakhir" />
+        </div>
     </div>
   );
 }
