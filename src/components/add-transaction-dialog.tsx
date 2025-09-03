@@ -24,19 +24,21 @@ const CategorySelector = ({ value, onChange }: { value: string; onChange: (value
     <ScrollArea className="h-32">
       <RadioGroup value={value} onValueChange={onChange} className="grid grid-cols-4 gap-2">
         {Object.values(categories).map((cat: Category) => (
-          <RadioGroupItem key={cat.name} value={cat.name} className="sr-only" id={`cat-${cat.name}`} />
-          <Label
-            htmlFor={`cat-${cat.name}`}
-            className={cn(
-                "flex flex-col items-center justify-center gap-1 rounded-lg p-2 border-2 border-muted bg-popover hover:bg-accent hover:text-accent-foreground cursor-pointer h-20",
-                value === cat.name && "border-primary"
-            )}
-          >
-            <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", cat.bgColor)}>
-                <cat.icon className={cn("h-4 w-4", cat.color)} />
-            </div>
-            <span className="text-xs font-medium text-center leading-tight">{cat.name}</span>
-          </Label>
+          <div key={cat.name}>
+            <RadioGroupItem value={cat.name} className="sr-only" id={`cat-${cat.name}`} />
+            <Label
+              htmlFor={`cat-${cat.name}`}
+              className={cn(
+                  "flex flex-col items-center justify-center gap-1 rounded-lg p-2 border-2 border-muted bg-popover hover:bg-accent hover:text-accent-foreground cursor-pointer h-20",
+                  value === cat.name && "border-primary"
+              )}
+            >
+              <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", cat.bgColor)}>
+                  <cat.icon className={cn("h-4 w-4", cat.color)} />
+              </div>
+              <span className="text-xs font-medium text-center leading-tight">{cat.name}</span>
+            </Label>
+          </div>
         ))}
       </RadioGroup>
     </ScrollArea>
@@ -121,14 +123,18 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                             setTransactionType(value as 'income' | 'expense');
                         }}
                     >
-                        <RadioGroupItem value="expense" id="expense" className="peer sr-only" />
-                        <Label htmlFor="expense" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                            Pengeluaran
-                        </Label>
-                        <RadioGroupItem value="income" id="income" className="peer sr-only" />
-                        <Label htmlFor="income" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                            Pemasukan
-                        </Label>
+                        <div>
+                            <RadioGroupItem value="expense" id="expense" className="peer sr-only" />
+                            <Label htmlFor="expense" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                Pengeluaran
+                            </Label>
+                        </div>
+                        <div>
+                            <RadioGroupItem value="income" id="income" className="peer sr-only" />
+                            <Label htmlFor="income" className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                Pemasukan
+                            </Label>
+                        </div>
                     </RadioGroup>
                 )}
             />
@@ -147,6 +153,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                     <Input
                         type="number"
                         {...field}
+                        onChange={(e) => field.onChange(e.target.valueAsNumber || 0)}
                         className="h-auto w-full border-none bg-transparent text-center text-4xl font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                 </div>
