@@ -12,12 +12,14 @@ import { AddTransactionSheet } from '@/components/add-transaction-sheet';
 export function BottomNavbar() {
   const pathname = usePathname();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  
+  const mainNavItems = navItems.filter(item => ['Dashboard', 'Transactions', 'Budgets', 'Reports'].includes(item.label));
 
   return (
     <>
       <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-card border-t border-border">
         <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
-          {navItems.slice(0, 2).map((item) => (
+          {mainNavItems.slice(0, 2).map((item) => (
             <Link
               key={item.label}
               href={item.href}
@@ -34,11 +36,12 @@ export function BottomNavbar() {
             <button
               onClick={() => setIsSheetOpen(true)}
               className="inline-flex items-center justify-center w-12 h-12 text-white bg-primary rounded-full shadow-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+              aria-label="Add new transaction"
             >
               <PlusCircle className="w-6 h-6" />
             </button>
           </div>
-          {navItems.slice(2, 4).map((item) => (
+          {mainNavItems.slice(2, 4).map((item) => (
             <Link
               key={item.label}
               href={item.href}

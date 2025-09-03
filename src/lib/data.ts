@@ -71,9 +71,9 @@ export const bills: Bill[] = [
 
 export const navItems: NavItem[] = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '#', label: 'Transactions', icon: ArrowRightLeft },
-  { href: '#', label: 'Budgets', icon: PiggyBank },
-  { href: '#', label: 'Reports', icon: BarChart },
-  { href: '#', label: 'Wallets', icon: WalletIcon },
-  { href: '#', label: 'Settings', icon: Settings },
+  { href: '/transactions', label: 'Transactions', icon: ArrowRightLeft },
+  { href: '/budgets', label: 'Budgets', icon: PiggyBank },
+  { href: '/reports', label: 'Reports', icon: BarChart },
+  { href: '/wallets', label: 'Wallets', icon: WalletIcon },
+  { href: '/settings', label: 'Settings', icon: Settings },
 ];
