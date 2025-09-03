@@ -18,8 +18,9 @@ export function BottomNavbar() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-0 left-0 z-50 w-full h-16 bg-card/95 backdrop-blur-sm border-t">
-      <div className="grid h-full grid-cols-5 max-w-lg mx-auto">
+    <div className="fixed bottom-0 left-0 z-50 w-full bg-card/95 backdrop-blur-sm border-t"
+         style={{ paddingBottom: 'env(safe-area-inset-bottom)'}}>
+      <div className="grid h-16 max-w-lg grid-cols-5 mx-auto">
         {mainNavItems.map((item) => {
           const isActive = (pathname === '/' && item.href === '/') || (pathname.startsWith(item.href) && item.href !== '/');
           return (
@@ -31,7 +32,7 @@ export function BottomNavbar() {
                  isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              <item.icon className={cn("w-6 h-6 mb-1", item.href === '/add' && "h-7 w-7")} />
+              <item.icon className={cn("w-6 h-6 mb-1")} />
               <span className="text-xs">{item.label}</span>
             </Link>
         )})}

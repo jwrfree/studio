@@ -6,6 +6,12 @@ import { BottomNavbar } from '@/components/layout/bottom-navbar';
 export const metadata: Metadata = {
   title: 'Verde 2.0',
   description: 'Your personal finance companion, redesigned.',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+  },
 };
 
 export default function RootLayout({
@@ -24,9 +30,21 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}>
-        <div className="relative flex min-h-screen w-full flex-col bg-background">
-            <main className="flex-1 p-4 sm:p-6 pb-20">{children}</main>
+        <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-background">
+          <div className="mx-auto flex h-full w-full max-w-lg flex-col">
+            <main
+              className="flex-1 overflow-y-auto"
+              style={{
+                paddingLeft: 'max(env(safe-area-inset-left), 1.5rem)',
+                paddingRight: 'max(env(safe-area-inset-right), 1.5rem)',
+                paddingTop: 'max(env(safe-area-inset-top), 1.5rem)',
+                paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))',
+              }}
+            >
+              {children}
+            </main>
             <BottomNavbar />
+          </div>
         </div>
         <Toaster />
       </body>
