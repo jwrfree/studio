@@ -31,7 +31,8 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
     try {
       await addTransaction(data);
       toast({
-        title: 'Transaksi berhasil ditambahkan',
+        title: `${data.type === 'income' ? 'Pemasukan' : 'Pengeluaran'} dicatat`,
+        description: `'${data.description}' sebesar Rp${data.amount.toLocaleString('id-ID')} telah disimpan.`,
       });
       setIsOpen(false);
     } catch (error) {
@@ -46,7 +47,7 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
 
   return (
     <DrawerContext.Provider value={{ isOpen, setIsOpen }}>
-        <Drawer open={isOpen} onOpenChange={setIsOpen} snapPoints={[0.95]} modal={false}>
+        <Drawer open={isOpen} onOpenChange={setIsOpen} snapPoints={[0.9]} modal={false}>
             {children}
             <DrawerContent className="max-w-lg mx-auto">
                 <DrawerHeader className="text-left">
@@ -58,12 +59,10 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
                         </Button>
                     </DrawerClose>
                 </DrawerHeader>
-                <div className="h-[85dvh] overflow-y-auto">
-                    <AddTransactionForm
-                        onSubmit={handleAddTransaction}
-                        onCancel={() => setIsOpen(false)}
-                    />
-                </div>
+                <AddTransactionForm
+                    onSubmit={handleAddTransaction}
+                    onCancel={() => setIsOpen(false)}
+                />
             </DrawerContent>
         </Drawer>
     </DrawerContext.Provider>

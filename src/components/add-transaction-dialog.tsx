@@ -14,41 +14,11 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { categories, wallets } from '@/lib/data';
-import type { Transaction, Category } from '@/lib/types';
+import type { Transaction } from '@/lib/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Timestamp } from 'firebase/firestore';
-
-const CategorySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
-  return (
-    <div className="space-y-2">
-      <Label>Kategori</Label>
-      <ScrollArea className="h-32">
-        <RadioGroup value={value} onValueChange={onChange} className="grid grid-cols-4 gap-2">
-          {Object.values(categories).map((cat: Category) => (
-            <div key={cat.name}>
-              <RadioGroupItem value={cat.name} className="sr-only" id={`cat-${cat.name}`} />
-              <Label
-                htmlFor={`cat-${cat.name}`}
-                className={cn(
-                    "flex flex-col items-center justify-center gap-1 rounded-lg p-2 border-2 border-muted bg-popover hover:bg-accent hover:text-accent-foreground cursor-pointer h-20",
-                    value === cat.name && "border-primary"
-                )}
-              >
-                <div className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", cat.bgColor)}>
-                    <cat.icon className={cn("h-4 w-4", cat.color)} />
-                </div>
-                <span className="text-caption text-center leading-tight">{cat.name}</span>
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
-      </ScrollArea>
-    </div>
-  );
-};
 
 
 const transactionFormSchema = z.object({
@@ -163,34 +133,49 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 </div>
             </div>
             
-            <Controller
-                control={form.control}
-                name="category"
-                render={({ field }) => (
-                    <CategorySelector value={field.value} onChange={field.onChange} />
-                )}
-            />
-
-            <div className="space-y-2">
-                 <Label>Sumber/Tujuan Dana</Label>
-                <Controller
-                control={form.control}
-                name="wallet"
-                render={({ field }) => (
-                    <Select onValueChange={field.onChange} value={field.value}>
-                        <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Pilih dompet" />
-                        </SelectTrigger>
-                        <SelectContent>
-                        {wallets.map((wallet) => (
-                            <SelectItem key={wallet.id} value={wallet.name}>
-                            {wallet.name}
-                            </SelectItem>
-                        ))}
-                        </SelectContent>
-                    </Select>
-                )}
-                />
+            <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label>Kategori</Label>
+                    <Controller
+                        control={form.control}
+                        name="category"
+                        render={({ field }) => (
+                             <Select onValueChange={field.onChange} value={field.value}>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Pilih Kategori" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                {Object.values(categories).map((cat) => (
+                                    <SelectItem key={cat.name} value={cat.name}>
+                                    {cat.name}
+                                    </SelectItem>
+                                ))}
+                                </SelectContent>
+                            </Select>
+                        )}
+                    />
+                </div>
+                <div className="space-y-2">
+                    <Label>Dompet</Label>
+                    <Controller
+                    control={form.control}
+                    name="wallet"
+                    render={({ field }) => (
+                        <Select onValueChange={field.onChange} value={field.value}>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Pilih Dompet" />
+                            </SelectTrigger>
+                            <SelectContent>
+                            {wallets.map((wallet) => (
+                                <SelectItem key={wallet.id} value={wallet.name}>
+                                {wallet.name}
+                                </SelectItem>
+                            ))}
+                            </SelectContent>
+                        </Select>
+                    )}
+                    />
+                </div>
             </div>
             
             <div className="space-y-2">
