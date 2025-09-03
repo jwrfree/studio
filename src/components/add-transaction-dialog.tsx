@@ -29,7 +29,8 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { Textarea } from '@/components/ui/textarea';
-import { categories, wallets, Transaction } from '@/lib/data';
+import { categories, wallets } from '@/lib/data';
+import type { Transaction } from '@/lib/types';
 
 const transactionFormSchema = z.object({
   amount: z.coerce.number().positive('Jumlah harus positif'),
@@ -44,47 +45,36 @@ type TransactionFormValues = z.infer<typeof transactionFormSchema>;
 
 interface AddTransactionFormProps {
   transaction?: Transaction;
-  onSubmit: (data: Transaction) => void;
+  onSubmit: (data: Transaction | Omit<Transaction, 'id'>) => void;
   onCancel: () => void;
 }
+
+const defaultValues = {
+  type: 'expense' as 'expense' | 'income',
+  date: new Date(),
+  amount: 0,
+  description: '',
+  category: '',
+  wallet: '',
+};
 
 export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTransactionFormProps) {
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionFormSchema),
-    defaultValues: {
-      type: 'expense',
-      date: new Date(),
-      amount: 0,
-      description: '',
-      category: '',
-      wallet: '',
-    },
+    defaultValues: transaction ? { ...transaction, date: new Date(transaction.date) } : defaultValues,
   });
 
   useEffect(() => {
-    if (transaction) {
-      form.reset({
-        ...transaction,
-        date: new Date(transaction.date),
-      });
-    } else {
-      form.reset({
-        type: 'expense',
-        date: new Date(),
-        amount: 0,
-        description: '',
-        category: '',
-        wallet: '',
-      });
-    }
+    form.reset(transaction ? { ...transaction, date: new Date(transaction.date) } : defaultValues);
   }, [transaction, form]);
 
 
   function handleFormSubmit(data: TransactionFormValues) {
-    onSubmit({
-      id: transaction?.id || new Date().toISOString(),
-      ...data,
-    });
+    if (transaction) {
+      onSubmit({ ...transaction, ...data });
+    } else {
+      onSubmit(data);
+    }
   }
 
   return (
@@ -184,11 +174,11 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                         <Button
                           variant={'outline'}
                           className={cn(
-                            'w-full justify-start text-left font-normal border-0 bg-muted',
+                            'w-full justify-start text-left font-normal',
                             !field.value && 'text-muted-foreground'
                           )}
                         >
-                          <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
+                          <CalendarIcon className="mr-2 h-4 w-4" />
                           {field.value ? (
                             format(field.value, 'PPP', { locale: id })
                           ) : (

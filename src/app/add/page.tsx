@@ -3,7 +3,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AddTransactionForm } from '@/components/add-transaction-dialog';
-import { transactions, Transaction } from '@/lib/data';
+import { transactions } from '@/lib/data';
+import type { Transaction } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -13,8 +14,12 @@ export default function AddTransactionPage() {
     const { toast } = useToast();
     const router = useRouter();
     
-    const handleAddTransaction = (data: Transaction) => {
-        transactions.unshift(data);
+    const handleAddTransaction = (data: Omit<Transaction, 'id'>) => {
+        const newTransaction = {
+            id: new Date().toISOString(),
+            ...data,
+        };
+        transactions.unshift(newTransaction);
         
         toast({
           title: 'Sukses',

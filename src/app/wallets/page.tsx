@@ -5,7 +5,6 @@ import { useState } from 'react';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -32,13 +31,13 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { wallets, Wallet } from '@/lib/data';
+import { wallets as initialWallets, Wallet } from '@/lib/data';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 export default function WalletsPage() {
   const { toast } = useToast();
-  const [walletList, setWalletList] = useState<Wallet[]>(wallets);
+  const [walletList, setWalletList] = useState<Wallet[]>(initialWallets);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [currentWallet, setCurrentWallet] = useState<Wallet | null>(null);
@@ -59,14 +58,15 @@ export default function WalletsPage() {
       name: walletName,
       balance: Number(walletBalance),
     };
-    setWalletList([newWallet, ...walletList]);
+    const newWallets = [newWallet, ...walletList];
+    setWalletList(newWallets);
+    initialWallets.splice(0, initialWallets.length, ...newWallets);
+
     toast({
       title: 'Sukses',
       description: 'Dompet baru berhasil ditambahkan.',
     });
     setIsAddDialogOpen(false);
-    setWalletName('');
-    setWalletBalance('');
   };
 
   const handleEditWallet = () => {
@@ -78,25 +78,26 @@ export default function WalletsPage() {
       });
       return;
     }
-    setWalletList(
-      walletList.map((w) =>
+    const newWallets = walletList.map((w) =>
         w.id === currentWallet.id
           ? { ...w, name: walletName, balance: Number(walletBalance) }
           : w
-      )
-    );
+      );
+    setWalletList(newWallets);
+    initialWallets.splice(0, initialWallets.length, ...newWallets);
+
     toast({
       title: 'Sukses',
       description: 'Dompet berhasil diperbarui.',
     });
     setIsEditDialogOpen(false);
-    setCurrentWallet(null);
-    setWalletName('');
-    setWalletBalance('');
   };
 
   const handleDeleteWallet = (walletId: string) => {
-    setWalletList(walletList.filter((w) => w.id !== walletId));
+    const newWallets = walletList.filter((w) => w.id !== walletId);
+    setWalletList(newWallets);
+    initialWallets.splice(0, initialWallets.length, ...newWallets);
+
     toast({
       title: 'Sukses',
       description: 'Dompet berhasil dihapus.',
@@ -171,8 +172,8 @@ export default function WalletsPage() {
           <Card key={wallet.id}>
             <CardContent className="flex items-center justify-between p-4">
               <div>
-                <CardTitle className="text-base">{wallet.name}</CardTitle>
-                <p className="text-muted-foreground font-semibold">
+                <CardTitle className="text-base font-medium">{wallet.name}</CardTitle>
+                <p className="font-semibold text-muted-foreground">
                   Rp{wallet.balance.toLocaleString('id-ID')}
                 </p>
               </div>

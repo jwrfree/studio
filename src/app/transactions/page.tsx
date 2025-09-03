@@ -1,8 +1,9 @@
 
 'use client';
 
-import { useState } from 'react';
-import { transactions as initialTransactions, categories, Category, Transaction } from '@/lib/data';
+import { useState, useMemo } from 'react';
+import { transactions as initialTransactions, categories } from '@/lib/data';
+import type { Category, Transaction } from '@/lib/types';
 import {
   Table,
   TableBody,
@@ -47,48 +48,53 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   if (!category) return null;
   
   return (
-    <div className={cn("flex h-10 w-10 items-center justify-center rounded-lg", category.bgColor)}>
+    <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", category.bgColor)}>
       <category.icon className={cn("h-5 w-5", category.color)} />
     </div>
   )
 }
 
 export default function TransactionsPage() {
+  // We use the initialTransactions as the source of truth,
+  // but in a real app, this would come from a state management library or an API call.
+  // For this prototype, we re-assign to a new variable to satisfy React's rules.
   const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [dateFilter, setDateFilter] = useState<DateRange | undefined>(undefined);
   const [transactionToEdit, setTransactionToEdit] = useState<Transaction | null>(null);
-  const [transactionToDelete, setTransactionToDelete] = useState<string | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const { toast } = useToast();
 
   const handleTransactionUpdate = (updatedTransaction: Transaction) => {
-    setTransactions(transactions.map(t => t.id === updatedTransaction.id ? updatedTransaction : t));
+    const updatedTransactions = transactions.map(t => t.id === updatedTransaction.id ? updatedTransaction : t);
+    setTransactions(updatedTransactions);
+    initialTransactions.splice(0, initialTransactions.length, ...updatedTransactions); // Update the source data
     toast({ title: "Sukses", description: "Transaksi berhasil diperbarui." });
     setIsEditOpen(false);
   };
 
-  const handleTransactionDelete = () => {
-    if (transactionToDelete) {
-      setTransactions(transactions.filter(t => t.id !== transactionToDelete));
+  const handleTransactionDelete = (transactionId: string) => {
+      const updatedTransactions = transactions.filter(t => t.id !== transactionId);
+      setTransactions(updatedTransactions);
+      initialTransactions.splice(0, initialTransactions.length, ...updatedTransactions); // Update the source data
       toast({ title: "Sukses", description: "Transaksi berhasil dihapus." });
-      setTransactionToDelete(null);
-    }
+      setIsEditOpen(false);
   };
 
-  const sortedTransactions = [...transactions]
+  const filteredTransactions = useMemo(() => {
+    return transactions
+    .filter(transaction => {
+      const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
+      const categoryMatch = categoryFilter === 'all' || transaction.category === categoryMatch;
+      const dateMatch = !dateFilter || (
+        (!dateFilter.from || new Date(transaction.date) >= dateFilter.from) &&
+        (!dateFilter.to || new Date(transaction.date) <= dateFilter.to)
+      );
+      return typeMatch && categoryMatch && dateMatch;
+    })
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  
-  const filteredTransactions = sortedTransactions.filter(transaction => {
-    const typeMatch = typeFilter === 'all' || transaction.type === typeFilter;
-    const categoryMatch = categoryFilter === 'all' || transaction.category === categoryFilter;
-    const dateMatch = !dateFilter || (
-      (!dateFilter.from || new Date(transaction.date) >= dateFilter.from) &&
-      (!dateFilter.to || new Date(transaction.date) <= dateFilter.to)
-    );
-    return typeMatch && categoryMatch && dateMatch;
-  });
+  }, [transactions, typeFilter, categoryFilter, dateFilter]);
 
   const resetFilters = () => {
     setTypeFilter('all');
@@ -177,46 +183,41 @@ export default function TransactionsPage() {
                     <DialogTitle>Ubah Transaksi</DialogTitle>
                 </DialogHeader>
                 {transactionToEdit && (
+                  <>
                     <AddTransactionForm 
                         transaction={transactionToEdit}
                         onSubmit={handleTransactionUpdate} 
                         onCancel={() => setIsEditOpen(false)}
                     />
+                    <DialogFooter className="sm:justify-start pt-4">
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                             <Button
+                                variant="destructive"
+                                className="w-full sm:w-auto"
+                            >
+                                <Trash2 className="mr-2 h-4 w-4" />
+                                Hapus Transaksi
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Batal</AlertDialogCancel>
+                              <AlertDialogAction onClick={() => handleTransactionDelete(transactionToEdit.id)}>
+                                Hapus
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                    </DialogFooter>
+                  </>
                 )}
-                 <DialogFooter className="sm:justify-start">
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                         <Button
-                            variant="destructive"
-                            className="w-full sm:w-auto"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                if (transactionToEdit) setTransactionToDelete(transactionToEdit.id);
-                            }}
-                        >
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Hapus Transaksi
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Tindakan ini tidak dapat diurungkan. Ini akan menghapus data transaksi secara permanen.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel onClick={() => setTransactionToDelete(null)}>Batal</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => {
-                              handleTransactionDelete();
-                              setIsEditOpen(false);
-                          }}>
-                            Hapus
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                </DialogFooter>
             </DialogContent>
         </Dialog>
 

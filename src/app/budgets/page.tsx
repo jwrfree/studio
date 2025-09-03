@@ -1,8 +1,8 @@
 
 'use client';
 
-import { budgets, categories, Category } from '@/lib/data';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { budgets, categories } from '@/lib/data';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { PiggyBank } from 'lucide-react';
@@ -24,11 +24,11 @@ export default function BudgetsPage() {
             <Card key={budget.category}>
               <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
                  {category ? (
-                    <div className={cn("flex h-10 w-10 items-center justify-center rounded-lg", category.bgColor)}>
+                    <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", category.bgColor)}>
                         <category.icon className={cn("h-5 w-5", category.color)} />
                     </div>
                 ) : (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
                     <PiggyBank className="h-5 w-5 text-muted-foreground" />
                     </div>
                 )}

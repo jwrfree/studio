@@ -13,7 +13,7 @@ const navItems = [
     { href: '/more', label: 'Lainnya', icon: LayoutGrid },
 ];
 
-const morePages = ['/reports', '/assets', '/liabilities', '/wallets', '/settings', '/add'];
+const morePages = ['/reports', '/assets', '/liabilities', '/wallets', '/settings'];
 
 export function BottomNavbar() {
   const pathname = usePathname();
