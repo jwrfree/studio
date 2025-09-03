@@ -8,6 +8,9 @@ import {
   Car,
   Receipt,
   Ticket,
+  Gift,
+  Heart,
+  BookOpen,
 } from 'lucide-react';
 import type { Transaction, Category, Budget, Wallet, Bill } from './types';
 
@@ -21,6 +24,9 @@ export const categories: { [key: string]: Category } = {
   transport: { name: 'Transportasi', icon: Car, color: 'text-yellow-600', bgColor: 'bg-yellow-100 dark:bg-yellow-900/50' },
   bills: { name: 'Tagihan', icon: Receipt, color: 'text-red-600', bgColor: 'bg-red-100 dark:bg-red-900/50' },
   entertainment: { name: 'Hiburan', icon: Ticket, color: 'text-cyan-600', bgColor: 'bg-cyan-100 dark:bg-cyan-900/50' },
+  gifts: { name: 'Hadiah', icon: Gift, color: 'text-rose-500', bgColor: 'bg-rose-100 dark:bg-rose-900/50' },
+  health: { name: 'Kesehatan', icon: Heart, color: 'text-red-500', bgColor: 'bg-red-100 dark:bg-red-900/50' },
+  education: { name: 'Pendidikan', icon: BookOpen, color: 'text-teal-500', bgColor: 'bg-teal-100 dark:bg-teal-900/50' },
 };
 
 export type WalletType = 'bank' | 'credit-card' | 'cash' | 'investment';
@@ -35,7 +41,7 @@ export let transactions: Transaction[] = [
   { id: '6', date: new Date('2024-07-25T14:00:00'), amount: 1500000, category: 'Freelance', type: 'income', description: 'Proyek Desain Web Klien A', wallet: 'Rekening Bank Utama' },
   { id: '7', date: new Date('2024-07-24T09:00:00'), amount: 480000, category: 'Tagihan', type: 'expense', description: 'Tagihan Listrik & Air', wallet: 'Rekening Bank Utama' },
   { id: '8', date: new Date('2024-07-23T20:00:00'), amount: 150000, category: 'Hiburan', type: 'expense', description: 'Tiket Nonton Bioskop', wallet: 'Rekening Bank Utama' },
-  { id: '9', date: new Date('2024-07-22T16:00:00'), amount: 65000, category: 'Makanan & Minuman', type: 'expense', description: 'Kopi dengan teman', wallet: 'Tunai' },
+  { id: '9', date: new Date('2024-07-22T16:00:00'), amount: 65000, category: 'Makanan & Minuman', type: 'expense', description: 'Kopi dengan teman', wallet: 'Uang Tunai' },
   { id: '10', date: new Date('2024-07-20T10:00:00'), amount: 750000, category: 'Investasi', type: 'income', description: 'Dividen Saham BBCA', wallet: 'Akun Investasi' },
   { id: '11', date: new Date('2024-07-18T13:45:00'), amount: 950000, category: 'Belanja', type: 'expense', description: 'Jaket Tahan Air', wallet: 'Kartu Kredit' },
   { id: '12', date: new Date('2024-07-15T18:00:00'), amount: 350000, category: 'Tagihan', type: 'expense', description: 'Tagihan Internet IndiHome', wallet: 'Rekening Bank Utama' },
