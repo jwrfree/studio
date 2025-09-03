@@ -51,6 +51,14 @@ interface AddTransactionFormProps {
 export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTransactionFormProps) {
   const form = useForm<TransactionFormValues>({
     resolver: zodResolver(transactionFormSchema),
+    defaultValues: {
+      type: 'expense',
+      date: new Date(),
+      amount: 0,
+      description: '',
+      category: '',
+      wallet: '',
+    },
   });
 
   useEffect(() => {
@@ -65,8 +73,8 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
         date: new Date(),
         amount: 0,
         description: '',
-        category: undefined,
-        wallet: undefined,
+        category: '',
+        wallet: '',
       });
     }
   }, [transaction, form]);
@@ -122,7 +130,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
             render={({ field }) => (
                 <FormItem>
                 <FormLabel>Kategori</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                     <SelectTrigger>
                         <SelectValue placeholder="Pilih kategori" />
@@ -146,7 +154,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
             render={({ field }) => (
                 <FormItem>
                 <FormLabel>Dompet</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                     <SelectTrigger>
                         <SelectValue placeholder="Pilih dompet" />
