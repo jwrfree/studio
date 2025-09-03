@@ -13,8 +13,11 @@ import {
   BookOpen,
   CreditCard,
   Landmark,
+  Plane,
+  Camera,
+  GraduationCap
 } from 'lucide-react';
-import type { Transaction, Category, Budget, Wallet, Bill, Asset, Liability, WalletType } from './types';
+import type { Transaction, Category, Budget, Wallet, Bill, Asset, Liability, WalletType, Goal } from './types';
 
 export const categories: { [key: string]: Category } = {
   salary: { name: 'Gaji', icon: Briefcase, color: 'text-category-green', bgColor: 'bg-category-bg-green' },
@@ -100,6 +103,11 @@ export function getInitialData() {
             { id_3: '3', name: 'Pinjaman Pendidikan', totalAmount: 100000000, paidAmount: 75000000, nextDueDate: new Date(currentYear, currentMonth + 1, 25), icon: BookOpen },
             { id: '4', name: 'Utang Kartu Kredit', totalAmount: 15000000, paidAmount: 5000000, nextDueDate: new Date(currentYear, currentMonth + 1, 1), icon: CreditCard },
         ] as Liability[],
+        goals: [
+            { id: '1', name: 'Liburan ke Jepang', targetAmount: 50000000, savedAmount: 12500000, icon: Plane },
+            { id: '2', name: 'Kamera Mirrorless Baru', targetAmount: 28000000, savedAmount: 15000000, icon: Camera },
+            { id: '3', name: 'Dana Pendidikan Anak', targetAmount: 250000000, savedAmount: 45000000, icon: GraduationCap },
+        ] as Goal[],
     };
 }
 
@@ -113,3 +121,4 @@ export let wallets = data.wallets;
 export let bills = data.bills;
 export let assets = data.assets;
 export let liabilities = data.liabilities;
+export let goals = data.goals;

@@ -64,6 +64,14 @@ export type Asset = {
     purchaseDate: Date;
 };
 
+export type Goal = {
+  id: string;
+  name: string;
+  targetAmount: number;
+  savedAmount: number;
+  icon: LucideIcon;
+};
+
 
 // Define the input schema, which is an array of transactions.
 // We use a simplified Zod schema for the transaction object within the flow.
