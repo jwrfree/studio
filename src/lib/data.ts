@@ -1,3 +1,4 @@
+
 import {
   Briefcase,
   Laptop,
@@ -15,6 +16,7 @@ import {
   Wallet as WalletIcon,
   Settings,
   PlusCircle,
+  LayoutGrid,
 } from 'lucide-react';
 import type { Transaction, Category, Budget, Wallet, Bill, NavItem } from './types';
 
@@ -33,7 +35,7 @@ export const categories: { [key: string]: Category } = {
 // Use static dates to prevent hydration errors
 const now = new Date('2024-07-30T10:00:00');
 
-export const transactions: Transaction[] = [
+export let transactions: Transaction[] = [
   { id: '1', date: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000), amount: 5000000, category: 'Gaji', type: 'income', description: 'Gaji Bulanan', wallet: 'Rekening Bank Utama' },
   { id: '2', date: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000), amount: 155600, category: 'Makanan & Minuman', type: 'expense', description: 'Belanja Bulanan', wallet: 'Kartu Kredit' },
   { id: '3', date: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000), amount: 820000, category: 'Belanja', type: 'expense', description: 'Sepatu Baru', wallet: 'Kartu Kredit' },
@@ -79,4 +81,5 @@ export const navItems: NavItem[] = [
   { href: '/budgets', label: 'Budgets', icon: PiggyBank },
   { href: '/reports', label: 'Reports', icon: BarChart },
   { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/more', label: 'More', icon: LayoutGrid },
 ];

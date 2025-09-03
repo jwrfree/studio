@@ -1,7 +1,9 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { BottomNavbar } from '@/components/layout/bottom-navbar';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   title: 'Verde 2.0',
@@ -30,23 +32,30 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}>
-        <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-background">
-          <div className="mx-auto flex h-full w-full max-w-lg flex-col">
-            <main
-              className="flex-1 overflow-y-auto"
-              style={{
-                paddingLeft: 'max(env(safe-area-inset-left), 1.5rem)',
-                paddingRight: 'max(env(safe-area-inset-right), 1.5rem)',
-                paddingTop: 'max(env(safe-area-inset-top), 1.5rem)',
-                paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))',
-              }}
-            >
-              {children}
-            </main>
-            <BottomNavbar />
-          </div>
-        </div>
-        <Toaster />
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+        >
+            <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-background">
+            <div className="mx-auto flex h-full w-full max-w-lg flex-col">
+                <main
+                className="flex-1 overflow-y-auto"
+                style={{
+                    paddingLeft: 'max(env(safe-area-inset-left), 1.5rem)',
+                    paddingRight: 'max(env(safe-area-inset-right), 1.5rem)',
+                    paddingTop: 'max(env(safe-area-inset-top), 1.5rem)',
+                    paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))',
+                }}
+                >
+                {children}
+                </main>
+                <BottomNavbar />
+            </div>
+            </div>
+            <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

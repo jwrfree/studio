@@ -5,8 +5,9 @@ import { budgets, categories, Category } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
-import { MoreHorizontal, PiggyBank } from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
 import { Button } from '../ui/button';
+import Link from 'next/link';
 
 export function BudgetSummary() {
   return (
@@ -16,8 +17,10 @@ export function BudgetSummary() {
           <CardTitle>Ringkasan Anggaran</CardTitle>
           <CardDescription>Pengeluaran vs target bulanan.</CardDescription>
         </div>
-        <Button variant="ghost" size="icon">
-          <MoreHorizontal className="h-5 w-5" />
+        <Button asChild variant="ghost" size="icon">
+          <Link href="/budgets">
+            <MoreHorizontal className="h-5 w-5" />
+          </Link>
         </Button>
       </CardHeader>
       <CardContent>
