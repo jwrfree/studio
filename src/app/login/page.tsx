@@ -8,21 +8,21 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
-import { Loader2, TrendingUp } from 'lucide-react';
+import { Loader2, TrendingUp, Eye, EyeOff } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const { login, register, loading, error } = useAuth();
-  const router = useRouter();
   const { toast } = useToast();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       await login(email, password);
-      router.push('/');
+      // The redirect is handled by the root page now
       toast({ title: 'Login Berhasil', description: 'Selamat datang kembali!' });
     } catch (err: any) {
        toast({
@@ -69,7 +69,27 @@ export default function LoginPage() {
                 </div>
                 <div className="space-y-1">
                     <Label htmlFor="password">Password</Label>
-                    <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required />
+                    <div className="relative">
+                        <Input 
+                            id="password" 
+                            type={showPassword ? 'text' : 'password'} 
+                            value={password} 
+                            onChange={(e) => setPassword(e.target.value)} 
+                            placeholder="••••••••" 
+                            required 
+                            className="pr-10"
+                        />
+                        <Button 
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="absolute inset-y-0 right-0 h-full w-10 text-muted-foreground"
+                            onClick={() => setShowPassword(prev => !prev)}
+                        >
+                            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                            <span className="sr-only">{showPassword ? 'Sembunyikan password' : 'Tampilkan password'}</span>
+                        </Button>
+                    </div>
                 </div>
                  {error && <p className="text-sm text-destructive">{error}</p>}
             </CardContent>
@@ -86,4 +106,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
