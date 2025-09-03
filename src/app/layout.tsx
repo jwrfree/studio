@@ -11,6 +11,7 @@ import { TransactionProvider } from '@/context/transaction-context';
 import { AuthProvider, useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
 import { MainHeader } from '@/components/layout/main-header';
+import PageTransition from '@/components/layout/page-transition';
 
 
 const AppContent = ({ children }: { children: React.ReactNode }) => {
@@ -33,7 +34,7 @@ const AppContent = ({ children }: { children: React.ReactNode }) => {
             <div className="mx-auto flex h-full w-full max-w-lg flex-col">
                 <MainHeader />
                 <main className="flex-1 overflow-y-auto pb-28 pt-16">
-                  {children}
+                  <PageTransition>{children}</PageTransition>
                 </main>
                 <BottomNavbar />
             </div>
