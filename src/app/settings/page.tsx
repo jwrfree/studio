@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { data, getInitialData } from '@/lib/data';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -41,6 +42,7 @@ export default function SettingsPage() {
         data.bills = demoData.bills;
         data.assets = demoData.assets;
         data.liabilities = demoData.liabilities;
+        data.goals = demoData.goals;
         toast({ title: 'Data Demo Dimuat', description: 'Data contoh telah dimuat ulang di aplikasi.' });
         router.refresh();
     };
@@ -52,6 +54,7 @@ export default function SettingsPage() {
         data.bills = [];
         data.assets = [];
         data.liabilities = [];
+        data.goals = [];
         toast({ title: 'Data Dihapus', description: 'Semua data Anda telah berhasil dihapus.' });
         router.refresh();
     };
@@ -82,13 +85,24 @@ export default function SettingsPage() {
             </header>
             <div className="p-4 space-y-4">
               <Card>
-                  <CardContent className="pt-4">
-                      <div className="h-10 w-full animate-pulse rounded-md bg-muted"></div>
+                  <CardHeader>
+                    <Skeleton className="h-5 w-24" />
+                    <Skeleton className="h-4 w-48" />
+                  </CardHeader>
+                  <CardContent>
+                      <Skeleton className="h-10 w-full" />
                   </CardContent>
               </Card>
                <Card>
-                  <CardContent className="pt-4">
-                      <div className="h-40 w-full animate-pulse rounded-md bg-muted"></div>
+                  <CardHeader>
+                    <Skeleton className="h-5 w-32" />
+                    <Skeleton className="h-4 w-56" />
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                      <Skeleton className="h-12 w-full" />
+                      <Skeleton className="h-12 w-full" />
+                      <Skeleton className="h-12 w-full" />
+                      <Skeleton className="h-12 w-full" />
                   </CardContent>
               </Card>
             </div>

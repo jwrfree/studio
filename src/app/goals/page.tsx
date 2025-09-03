@@ -34,10 +34,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { goals as initialGoals, Goal } from '@/lib/data';
-import { Plus, Trash2, ArrowLeft, MoreVertical, X, LucideIcon, Plane, Camera, GraduationCap, Home, Car } from 'lucide-react';
+import { Plus, ArrowLeft, MoreVertical, X, LucideIcon, Plane, Camera, GraduationCap, Home, Car, Target } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -118,6 +117,21 @@ const GoalForm = ({
   );
 };
 
+const EmptyState = ({ onAddClick }: { onAddClick: () => void }) => (
+    <div className="flex flex-col items-center justify-center text-center p-8 h-[60dvh]">
+        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-4">
+            <Target className="h-10 w-10 text-primary" />
+        </div>
+        <h2 className="text-heading-2">Belum Ada Tujuan</h2>
+        <p className="text-muted-foreground mt-2 mb-6 max-w-sm">
+            Mulai rencanakan masa depan finansial Anda dengan menetapkan tujuan tabungan. Apa yang ingin Anda capai?
+        </p>
+        <Button onClick={onAddClick}>
+            <Plus className="mr-2 h-4 w-4" />
+            Buat Tujuan Pertama
+        </Button>
+    </div>
+);
 
 export default function GoalsPage() {
   const { toast } = useToast();
@@ -169,85 +183,92 @@ export default function GoalsPage() {
           </Button>
           <h1 className="text-heading-2">Tujuan</h1>
         </div>
-        <DrawerTrigger asChild>
-          <Button size="icon" onClick={() => openDrawer(null)}>
-            <Plus />
-          </Button>
-        </DrawerTrigger>
+        {goalList.length > 0 && (
+            <DrawerTrigger asChild>
+                <Button size="icon" onClick={() => openDrawer(null)}>
+                    <Plus />
+                </Button>
+            </DrawerTrigger>
+        )}
       </header>
-      <div className="space-y-4 p-4">
-        <Card>
-            <CardHeader>
-                <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Progres</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-3xl font-bold mb-2">Rp{totalSaved.toLocaleString('id-ID')}</p>
-                <Progress value={overallProgress} className="h-2 mb-1" />
-                <p className="text-caption text-muted-foreground">dari target Rp{totalTarget.toLocaleString('id-ID')}</p>
-            </CardContent>
-        </Card>
-
-        {goalList.map((goal) => {
-          const Icon = goal.icon;
-          const progress = (goal.savedAmount / goal.targetAmount) * 100;
-          return (
-            <Card key={goal.id}>
-              <CardContent className="flex items-start justify-between p-4">
-                <div className="flex items-center gap-4 flex-1">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                     <Icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-semibold text-heading-3">{goal.name}</p>
-                    <div className="mt-2 space-y-1">
-                        <Progress value={progress} className="h-2" />
-                        <p className="text-caption text-muted-foreground">
-                            Rp{goal.savedAmount.toLocaleString('id-ID')} / {' '}
-                            <span className="font-medium text-foreground">Rp{goal.targetAmount.toLocaleString('id-ID')}</span>
-                        </p>
-                    </div>
-                  </div>
-                </div>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="-mr-2 h-8 w-8 text-muted-foreground shrink-0">
-                            <MoreVertical className="h-4 w-4" />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        <DrawerTrigger asChild>
-                         <DropdownMenuItem onClick={() => openDrawer(goal)}>
-                            <span>Ubah</span>
-                         </DropdownMenuItem>
-                        </DrawerTrigger>
-                         <AlertDialog>
-                            <AlertDialogTrigger asChild>
-                                <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
-                                    <span>Hapus</span>
-                                </DropdownMenuItem>
-                            </AlertDialogTrigger>
-                            <AlertDialogContent>
-                                <AlertDialogHeader>
-                                <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                    Tindakan ini akan menghapus data tujuan ini secara permanen.
-                                </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter>
-                                <AlertDialogCancel>Batal</AlertDialogCancel>
-                                <AlertDialogAction onClick={() => handleDeleteGoal(goal.id)}>
-                                    Hapus
-                                </AlertDialogAction>
-                                </AlertDialogFooter>
-                            </AlertDialogContent>
-                        </AlertDialog>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-              </CardContent>
+      
+      {goalList.length === 0 ? (
+          <EmptyState onAddClick={() => openDrawer(null)} />
+      ) : (
+        <div className="space-y-4 p-4">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-body-sm font-medium text-muted-foreground">Total Progres</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-3xl font-bold mb-2">Rp{totalSaved.toLocaleString('id-ID')}</p>
+                    <Progress value={overallProgress} className="h-2 mb-1" />
+                    <p className="text-caption text-muted-foreground">dari target Rp{totalTarget.toLocaleString('id-ID')}</p>
+                </CardContent>
             </Card>
-          );
-        })}
-      </div>
+
+            {goalList.map((goal) => {
+            const Icon = goal.icon;
+            const progress = (goal.savedAmount / goal.targetAmount) * 100;
+            return (
+                <Card key={goal.id}>
+                <CardContent className="flex items-start justify-between p-4">
+                    <div className="flex items-center gap-4 flex-1">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                        <Icon className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="flex-1">
+                        <p className="font-semibold text-heading-3">{goal.name}</p>
+                        <div className="mt-2 space-y-1">
+                            <Progress value={progress} className="h-2" />
+                            <p className="text-caption text-muted-foreground">
+                                Rp{goal.savedAmount.toLocaleString('id-ID')} / {' '}
+                                <span className="font-medium text-foreground">Rp{goal.targetAmount.toLocaleString('id-ID')}</span>
+                            </p>
+                        </div>
+                    </div>
+                    </div>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="-mr-2 h-8 w-8 text-muted-foreground shrink-0">
+                                <MoreVertical className="h-4 w-4" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DrawerTrigger asChild>
+                            <DropdownMenuItem onClick={() => openDrawer(goal)}>
+                                <span>Ubah</span>
+                            </DropdownMenuItem>
+                            </DrawerTrigger>
+                            <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                                        <span>Hapus</span>
+                                    </DropdownMenuItem>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                    <AlertDialogTitle>Anda yakin?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        Tindakan ini akan menghapus data tujuan ini secara permanen.
+                                    </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                    <AlertDialogCancel>Batal</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleDeleteGoal(goal.id)}>
+                                        Hapus
+                                    </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </CardContent>
+                </Card>
+            );
+            })}
+        </div>
+      )}
 
       <DrawerContent className="max-w-lg mx-auto">
         <DrawerHeader className="text-left">

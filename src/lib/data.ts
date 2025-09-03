@@ -15,7 +15,8 @@ import {
   Landmark,
   Plane,
   Camera,
-  GraduationCap
+  GraduationCap,
+  Target
 } from 'lucide-react';
 import type { Transaction, Category, Budget, Wallet, Bill, Asset, Liability, WalletType, Goal } from './types';
 

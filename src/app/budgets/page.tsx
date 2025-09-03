@@ -97,6 +97,23 @@ const BudgetForm = ({
   );
 };
 
+const EmptyState = ({ onAddClick }: { onAddClick: () => void }) => (
+    <div className="flex flex-col items-center justify-center text-center p-8 h-[60dvh]">
+        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 mb-4">
+            <PiggyBank className="h-10 w-10 text-primary" />
+        </div>
+        <h2 className="text-heading-2">Belum Ada Anggaran</h2>
+        <p className="text-muted-foreground mt-2 mb-6 max-w-sm">
+            Buat anggaran untuk melacak pengeluaran Anda berdasarkan kategori dan mencapai tujuan finansial Anda.
+        </p>
+        <Button onClick={onAddClick}>
+            <Plus className="mr-2 h-4 w-4" />
+            Buat Anggaran Pertama
+        </Button>
+    </div>
+);
+
+
 export default function BudgetsPage() {
   const [budgetList, setBudgetList] = useState<Omit<Budget, 'spent'>[]>(initialBudgets);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -141,52 +158,58 @@ export default function BudgetsPage() {
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
         <header className="flex items-center justify-between p-4">
             <h1 className="text-heading-2">Anggaran</h1>
-            <DrawerTrigger asChild>
-                <Button size="icon" onClick={() => openDrawer()}>
-                    <Plus />
-                </Button>
-            </DrawerTrigger>
+            {budgetData.length > 0 && (
+                <DrawerTrigger asChild>
+                    <Button size="icon" onClick={() => openDrawer()}>
+                        <Plus />
+                    </Button>
+                </DrawerTrigger>
+            )}
         </header>
-        <div className="grid gap-4 p-4 md:grid-cols-2">
-            {budgetData.map((budget) => {
-            const category = Object.values(categories).find(c => c.name === budget.category);
-            const percentage = (budget.spent / budget.limit) * 100;
-            const isOverBudget = percentage > 100;
+        {budgetData.length === 0 ? (
+            <EmptyState onAddClick={() => openDrawer()} />
+        ) : (
+            <div className="grid gap-4 p-4 md:grid-cols-2">
+                {budgetData.map((budget) => {
+                const category = Object.values(categories).find(c => c.name === budget.category);
+                const percentage = (budget.spent / budget.limit) * 100;
+                const isOverBudget = percentage > 100;
 
-            return (
-                <Card key={budget.category} className="cursor-pointer" onClick={() => openDrawer(budget)}>
-                <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2">
-                    {category ? (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                            <category.icon className={cn("h-5 w-5", category.color)} />
+                return (
+                    <Card key={budget.category} className="cursor-pointer" onClick={() => openDrawer(budget)}>
+                    <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-2">
+                        {category ? (
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                                <category.icon className={cn("h-5 w-5", category.color)} />
+                            </div>
+                        ) : (
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
+                            <PiggyBank className="h-5 w-5 text-muted-foreground" />
+                            </div>
+                        )}
+                        <div className="flex-1">
+                            <CardTitle>{budget.category}</CardTitle>
                         </div>
-                    ) : (
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
-                        <PiggyBank className="h-5 w-5 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="mb-2">
+                            <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
                         </div>
-                    )}
-                    <div className="flex-1">
-                        <CardTitle>{budget.category}</CardTitle>
-                    </div>
-                </CardHeader>
-                <CardContent>
-                    <div className="mb-2">
-                        <Progress value={Math.min(percentage, 100)} className={cn('h-2', isOverBudget && '[&>div]:bg-destructive')} />
-                    </div>
-                    <div className="text-body-sm text-muted-foreground">
-                        <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
-                            Rp{budget.spent.toLocaleString('id-ID')}
-                        </span>
-                        <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
-                    </div>
-                    {isOverBudget && (
-                    <p className="text-caption text-destructive mt-1">Anda telah melebihi anggaran!</p>
-                    )}
-                </CardContent>
-                </Card>
-            );
-            })}
-        </div>
+                        <div className="text-body-sm text-muted-foreground">
+                            <span className={cn("font-semibold", isOverBudget ? 'text-destructive' : 'text-foreground')}>
+                                Rp{budget.spent.toLocaleString('id-ID')}
+                            </span>
+                            <span> / Rp{budget.limit.toLocaleString('id-ID')}</span>
+                        </div>
+                        {isOverBudget && (
+                        <p className="text-caption text-destructive mt-1">Anda telah melebihi anggaran!</p>
+                        )}
+                    </CardContent>
+                    </Card>
+                );
+                })}
+            </div>
+        )}
          <DrawerContent className="max-w-lg mx-auto">
             <DrawerHeader className="text-left">
                 <DrawerTitle>{budgetToEdit ? 'Ubah Anggaran' : 'Buat Anggaran Baru'}</DrawerTitle>
