@@ -9,7 +9,7 @@ import { PiggyBank } from 'lucide-react';
 
 export default function BudgetsPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex h-full flex-col gap-6">
       <header>
         <h1 className="text-heading-2">Anggaran</h1>
         <p className="text-muted-foreground">Pantau target pengeluaran bulanan Anda.</p>

@@ -15,7 +15,7 @@ const menuItems = [
 
 export default function MorePage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex h-full flex-col gap-6">
       <header>
         <h1 className="text-heading-2">Lainnya</h1>
         <p className="text-muted-foreground">Kelola keuangan Anda lebih lanjut.</p>

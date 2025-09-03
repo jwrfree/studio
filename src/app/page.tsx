@@ -8,12 +8,12 @@ import { AISummary } from '@/components/dashboard/ai-summary';
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex h-full flex-col gap-6">
       <header>
         <h1 className="text-heading-2">Dashboard</h1>
         <p className="text-muted-foreground">Selamat datang kembali! Berikut ringkasan keuangan Anda.</p>
       </header>
-      <div className="flex-1 overflow-y-auto space-y-6 pb-6">
+      <div className="flex-1 space-y-6 overflow-y-auto pb-6">
         <StatsCards />
         <RecentTransactions limit={6} />
         <AISummary />
