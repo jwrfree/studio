@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -44,8 +45,8 @@ export function AISummary() {
             <Sparkles className="h-5 w-5 text-primary" />
         </div>
         <div className="flex-1">
-            <CardTitle>Ringkasan AI</CardTitle>
-            <CardDescription>Analisis cerdas dari asisten keuangan Anda.</CardDescription>
+            <CardTitle>Ringkasan Cerdas AI</CardTitle>
+            <CardDescription>Asisten keuangan menganalisis data Anda.</CardDescription>
         </div>
       </CardHeader>
       <CardContent>

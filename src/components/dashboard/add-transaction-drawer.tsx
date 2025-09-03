@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose } from '@/components/ui/drawer';
@@ -34,7 +35,7 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
     
     toast({
       title: 'Sukses',
-      description: `Transaksi baru telah ditambahkan.`,
+      description: `Transaksi baru telah berhasil ditambahkan.`,
     });
     setIsOpen(false);
   };
@@ -45,8 +46,8 @@ export function AddTransactionDrawer({ children }: { children: ReactNode }) {
             {children}
             <DrawerContent className="max-w-lg mx-auto">
                 <DrawerHeader className="text-left">
-                    <DrawerTitle>Tambah Transaksi</DrawerTitle>
-                    <DrawerDescription>Isi detail transaksi secara manual atau gunakan AI untuk mengisi otomatis dari teks.</DrawerDescription>
+                    <DrawerTitle>Catat Transaksi Baru</DrawerTitle>
+                    <DrawerDescription>Isi detail di bawah atau gunakan AI untuk mengisi otomatis dari teks.</DrawerDescription>
                     <DrawerClose asChild>
                         <Button variant="ghost" size="icon" className="absolute right-4 top-3">
                         <X className="h-4 w-4" />

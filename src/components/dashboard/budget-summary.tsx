@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo } from 'react';
@@ -22,8 +23,8 @@ export function BudgetSummary() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Ringkasan Anggaran</CardTitle>
-          <CardDescription>Pengeluaran vs target bulanan.</CardDescription>
+          <CardTitle>Anggaran Bulanan</CardTitle>
+          <CardDescription>Lacak pengeluaran Anda terhadap target.</CardDescription>
         </div>
         <Button asChild variant="link" size="sm" className="text-primary">
           <Link href="/budgets">

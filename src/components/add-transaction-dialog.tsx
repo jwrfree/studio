@@ -151,7 +151,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 <Label>Coba cara cepat ✨</Label>
                 <div className="relative">
                     <Textarea 
-                        placeholder="cth. Kopi di Starbucks 55rb pakai Kartu Kredit"
+                        placeholder="cth: Bayar tagihan internet IndiHome 350rb pakai Rekening Bank Utama"
                         value={naturalLanguageInput}
                         onChange={(e) => setNaturalLanguageInput(e.target.value)}
                         rows={2}
@@ -250,7 +250,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                     control={form.control}
                     name="description"
                     render={({ field }) => (
-                        <Input variant="filled" placeholder="Tulis deskripsi singkat..." {...field} />
+                        <Input variant="filled" placeholder="Tulis deskripsi singkat (opsional)" {...field} />
                     )}
                     />
             </div>

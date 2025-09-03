@@ -1,3 +1,4 @@
+
 'use client';
 
 import { transactions, categories } from '@/lib/data';
@@ -45,7 +46,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
       <CardHeader className="flex flex-row items-center justify-between px-4">
         <div>
           <CardTitle>Transaksi Terkini</CardTitle>
-          <CardDescription>Aktivitas keuangan terakhir Anda.</CardDescription>
+          <CardDescription>Catatan aktivitas keuangan terakhir Anda.</CardDescription>
         </div>
         {limit && (
             <Button asChild variant="link" size="sm" className="text-primary">

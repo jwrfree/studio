@@ -1,3 +1,4 @@
+
 'use client';
 
 import { bills, Bill } from '@/lib/data';
@@ -33,7 +34,7 @@ export function BillReminders() {
     <Card>
       <CardHeader>
         <CardTitle>Pengingat Tagihan</CardTitle>
-        <CardDescription>Tagihan yang akan datang dalam waktu dekat.</CardDescription>
+        <CardDescription>Jangan lewatkan pembayaran tagihan Anda berikutnya.</CardDescription>
       </CardHeader>
       <CardContent>
         {upcomingBills.length > 0 ? (

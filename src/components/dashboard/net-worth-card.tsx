@@ -34,7 +34,7 @@ export function NetWorthCard() {
     <Card>
       <CardHeader>
         <CardTitle>Kekayaan Bersih</CardTitle>
-        <CardDescription>Gambaran besar kondisi finansial Anda.</CardDescription>
+        <CardDescription>Aset Anda dikurangi liabilitas Anda.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="text-center mb-4">
