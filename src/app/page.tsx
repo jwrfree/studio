@@ -9,10 +9,10 @@ import { AISummary } from '@/components/dashboard/ai-summary';
 export default function DashboardPage() {
   return (
     <>
-      <header className="p-6 pb-0">
+      <header className="p-4">
         <h1 className="text-heading-2">Dashboard</h1>
       </header>
-      <div className="space-y-6 p-6">
+      <div className="space-y-4 p-4">
         <StatsCards />
         <RecentTransactions limit={6} />
         <AISummary />

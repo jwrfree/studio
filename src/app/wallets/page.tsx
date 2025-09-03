@@ -122,7 +122,7 @@ export default function WalletsPage() {
 
   return (
     <>
-      <header className="flex items-center justify-between p-6 pb-0">
+      <header className="flex items-center justify-between p-4">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" onClick={() => router.back()}>
             <ArrowLeft />
@@ -169,17 +169,17 @@ export default function WalletsPage() {
           </DialogContent>
         </Dialog>
       </header>
-      <div className="space-y-4 p-6">
+      <div className="space-y-4 p-4">
         {walletList.map((wallet) => (
           <Card key={wallet.id}>
-            <CardContent className="flex items-center justify-between p-4">
+            <CardContent className="flex items-center justify-between p-3">
               <div>
                 <CardTitle className="text-base font-medium">{wallet.name}</CardTitle>
                 <p className="font-semibold text-muted-foreground">
                   Rp{wallet.balance.toLocaleString('id-ID')}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center">
                 <Button
                   variant="ghost"
                   size="icon"

@@ -16,12 +16,12 @@ const menuItems = [
 export default function MorePage() {
   return (
     <>
-      <header className="p-6 pb-0">
+      <header className="p-4">
         <h1 className="text-heading-2">Lainnya</h1>
       </header>
-      <div className="p-6">
+      <div className="p-4">
         <Card>
-            <CardContent className="p-2">
+            <CardContent className="p-1">
                 <div className="space-y-1">
                 {menuItems.map((item) => (
                     <Link

@@ -105,13 +105,13 @@ export default function TransactionsPage() {
 
   return (
     <>
-      <header className="p-6 pb-0">
+      <header className="p-4">
           <h1 className="text-heading-2">Semua Transaksi</h1>
       </header>
 
-      <div className="p-6">
+      <div className="p-4">
         <Card>
-          <CardContent className="pt-6">
+          <CardContent className="pt-4">
               <TransactionFilters 
                   onTypeChange={setTypeFilter}
                   onCategoryChange={setCategoryFilter}
@@ -131,18 +131,18 @@ export default function TransactionsPage() {
                       {filteredTransactions.length > 0 ? filteredTransactions.map((transaction) => (
                       <TableRow key={transaction.id} onClick={() => openEditDialog(transaction)} className="cursor-pointer">
                           <TableCell className="p-2">
-                              <div className="flex items-center gap-4">
+                              <div className="flex items-center gap-2">
                                   <CategoryIcon categoryName={transaction.category} />
                                   <div>
-                                  <p className="font-semibold">{transaction.description}</p>
-                                  <p className="text-sm text-muted-foreground">{format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}</p>
+                                  <p className="font-semibold text-sm">{transaction.description}</p>
+                                  <p className="text-xs text-muted-foreground">{format(new Date(transaction.date), 'dd MMM yyyy, HH:mm', { locale: id })}</p>
                                   </div>
                               </div>
                           </TableCell>
                           <TableCell className="hidden sm:table-cell p-2">{transaction.wallet}</TableCell>
                           <TableCell className="p-2 text-right">
                           <div className={cn(
-                              'font-bold flex items-center justify-end gap-1',
+                              'font-bold text-sm flex items-center justify-end gap-1',
                               transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
                           )}>
                               {transaction.type === 'income' ? 

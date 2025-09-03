@@ -10,10 +10,10 @@ import { PiggyBank } from 'lucide-react';
 export default function BudgetsPage() {
   return (
     <>
-      <header className="p-6 pb-0">
+      <header className="p-4">
         <h1 className="text-heading-2">Anggaran</h1>
       </header>
-      <div className="grid gap-6 p-6 md:grid-cols-2">
+      <div className="grid gap-4 p-4 md:grid-cols-2">
           {budgets.map((budget) => {
           const category = Object.values(categories).find(c => c.name === budget.category);
           const percentage = (budget.spent / budget.limit) * 100;

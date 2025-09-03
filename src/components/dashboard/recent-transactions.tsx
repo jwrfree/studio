@@ -22,7 +22,7 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   if (!category) return null;
   
   return (
-    <div className={cn("flex h-10 w-10 items-center justify-center rounded-lg", category.bgColor)}>
+    <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", category.bgColor)}>
       <category.icon className={cn("h-5 w-5", category.color)} />
     </div>
   )
@@ -35,8 +35,8 @@ export function RecentTransactions({ limit }: { limit?: number }) {
   const transactionsToShow = limit ? sortedTransactions.slice(0, limit) : sortedTransactions;
 
   return (
-    <Card className="border-0 shadow-none">
-      <CardHeader className="flex flex-row items-center justify-between">
+    <Card className="border-0 shadow-none -mx-4 w-[calc(100%+2rem)]">
+      <CardHeader className="flex flex-row items-center justify-between px-4">
         <div>
           <CardTitle>Transaksi Terkini</CardTitle>
           <CardDescription>Aktivitas keuangan terakhir Anda.</CardDescription>
@@ -47,23 +47,23 @@ export function RecentTransactions({ limit }: { limit?: number }) {
             </Button>
         )}
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-0">
         <Table>
           <TableBody>
             {transactionsToShow.length > 0 ? transactionsToShow.map((transaction) => (
               <TableRow key={transaction.id}>
-                <TableCell className="p-2">
-                  <div className="flex items-center gap-4">
+                <TableCell className="p-2 px-4">
+                  <div className="flex items-center gap-2">
                     <CategoryIcon categoryName={transaction.category} />
                     <div>
-                      <p className="font-semibold">{transaction.description}</p>
-                      <p className="text-sm text-muted-foreground">{format(new Date(transaction.date), 'dd MMM, HH:mm', { locale: id })}</p>
+                      <p className="font-semibold text-sm">{transaction.description}</p>
+                      <p className="text-xs text-muted-foreground">{format(new Date(transaction.date), 'dd MMM, HH:mm', { locale: id })}</p>
                     </div>
                   </div>
                 </TableCell>
-                <TableCell className="p-2 text-right">
+                <TableCell className="p-2 px-4 text-right">
                   <div className={cn(
-                      'font-bold flex items-center justify-end gap-1',
+                      'font-bold text-sm flex items-center justify-end gap-1',
                       transaction.type === 'income' ? 'text-green-600' : 'text-foreground'
                   )}>
                       {transaction.type === 'income' ? 

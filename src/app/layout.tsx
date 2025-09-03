@@ -24,14 +24,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body className="antialiased font-sans">
         <ThemeProvider
             attribute="class"
@@ -44,7 +36,7 @@ export default function RootLayout({
                   <main
                   className="flex-1 overflow-y-auto"
                   style={{
-                      paddingBottom: 'calc(1.5rem + 64px + env(safe-area-inset-bottom))',
+                      paddingBottom: 'calc(1rem + 64px + env(safe-area-inset-bottom))',
                   }}
                   >
                     {children}

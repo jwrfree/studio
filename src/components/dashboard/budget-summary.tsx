@@ -24,7 +24,7 @@ export function BudgetSummary() {
         </Button>
       </CardHeader>
       <CardContent>
-        <div className="space-y-6">
+        <div className="space-y-4">
           {budgets.slice(0, 4).map((budget) => {
             const category = Object.values(categories).find(c => c.name === budget.category);
             const percentage = (budget.spent / budget.limit) * 100;

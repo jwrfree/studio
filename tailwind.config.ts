@@ -97,16 +97,16 @@ export default {
     plugin(function ({ addBase }) {
       addBase({
         '.text-display': {
-          '@apply text-4xl font-bold tracking-tight lg:text-5xl': {},
+          '@apply text-3xl font-bold tracking-tight lg:text-4xl': {},
         },
         '.text-heading-1': {
-          '@apply text-3xl font-bold tracking-tight': {},
-        },
-        '.text-heading-2': {
           '@apply text-2xl font-bold tracking-tight': {},
         },
+        '.text-heading-2': {
+          '@apply text-xl font-bold tracking-tight': {},
+        },
         '.text-heading-3': {
-          '@apply text-xl font-semibold tracking-tight': {},
+          '@apply text-lg font-semibold tracking-tight': {},
         },
         '.text-body': {
           '@apply text-base': {},
