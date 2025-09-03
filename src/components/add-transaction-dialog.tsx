@@ -32,7 +32,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { categories, wallets } from '@/lib/data';
 import type { Transaction, Category } from '@/lib/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { ScrollArea } from './ui/scroll-area';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Label } from '@/components/ui/label';
 
 const CategorySelector = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
   return (
