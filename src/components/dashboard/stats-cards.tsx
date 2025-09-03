@@ -44,7 +44,7 @@ export function StatsCards() {
         const oneMonthAgo = new Date();
         oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
 
-        transactions.filter(t => new Date(t.date) > oneMonthAgo).forEach(t => {
+        transactions.filter(t => t.date > oneMonthAgo).forEach(t => {
             if (t.type === 'income') {
                 income += t.amount;
             } else {

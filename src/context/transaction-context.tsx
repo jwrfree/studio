@@ -55,7 +55,7 @@ export function TransactionProvider({ children }: { children: ReactNode }) {
         return {
           id: doc.id,
           ...data,
-          // Convert Firestore Timestamp to JS Date object
+          // Convert Firestore Timestamp to JS Date object right away
           date: (data.date as Timestamp).toDate(),
         } as Transaction;
       });
@@ -82,10 +82,17 @@ export function TransactionProvider({ children }: { children: ReactNode }) {
 
   const updateTransaction = async (updatedTransaction: Transaction) => {
     if (!currentUser) throw new Error("User not authenticated");
-
+    
+    // Firestore's updateDoc can't handle our custom object with methods.
+    // We need to convert it to a plain object.
     const transactionDocRef = doc(db, 'users', currentUser.uid, 'transactions', updatedTransaction.id);
     const { id, ...dataToUpdate } = updatedTransaction;
-    await updateDoc(transactionDocRef, dataToUpdate);
+    const plainObjectToUpdate = {
+        ...dataToUpdate,
+        date: Timestamp.fromDate(dataToUpdate.date as Date) // Convert back to Timestamp for Firestore
+    };
+    
+    await updateDoc(transactionDocRef, plainObjectToUpdate);
   };
 
   const deleteTransaction = async (id: string) => {
