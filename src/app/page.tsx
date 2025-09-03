@@ -15,13 +15,13 @@ export default function DashboardPage() {
         <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">Selamat datang kembali! Berikut ringkasan keuangan Anda.</p>
       </header>
-       <Suspense fallback={<Skeleton className="h-40 w-full" />}>
-        <AISummary />
-      </Suspense>
       <StatsCards />
+      <RecentTransactions limit={6} />
       <div className="grid gap-6 lg:grid-cols-2">
+         <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+            <AISummary />
+        </Suspense>
         <BalanceChart />
-        <RecentTransactions limit={5} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <BudgetSummary />

@@ -35,7 +35,7 @@ export function RecentTransactions({ limit }: { limit?: number }) {
   const transactionsToShow = limit ? sortedTransactions.slice(0, limit) : sortedTransactions;
 
   return (
-    <Card>
+    <Card className="border-0 shadow-none">
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
           <CardTitle>Transaksi Terkini</CardTitle>
