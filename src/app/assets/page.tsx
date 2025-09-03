@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -31,7 +30,8 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { assets as initialAssets, Asset } from '@/lib/data';
+import { assets as initialAssets, data } from '@/lib/data';
+import type { Asset } from '@/lib/types';
 import { Plus, Trash2, ArrowLeft, MoreVertical, Laptop, Car, Home, X, Calendar as CalendarIcon, Pencil } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
@@ -52,9 +52,11 @@ import { useHeader } from '@/context/header-context';
 const AssetForm = ({
   asset,
   onSubmit,
+  onClose,
 }: {
   asset?: Asset | null;
   onSubmit: (data: Omit<Asset, 'id'>) => void;
+  onClose: () => void;
 }) => {
   const [name, setName] = useState('');
   const [currentValue, setCurrentValue] = useState<number>(0);
@@ -89,6 +91,7 @@ const AssetForm = ({
       return;
     }
     onSubmit({ name, currentValue: Number(currentValue), purchaseDate });
+    onClose();
   };
 
   return (
@@ -154,32 +157,35 @@ const AssetForm = ({
 export default function AssetsPage() {
   const { toast } = useToast();
   const { setHeaderAction } = useHeader();
-  const [assetList, setAssetList] = useState<Asset[]>(initialAssets);
+  // State is now self-contained within the component
+  const [assetList, setAssetList] = useState<Asset[]>(data.assets);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [currentAsset, setCurrentAsset] = useState<Asset | null>(null);
   
   const totalValue = useMemo(() => assetList.reduce((sum, asset) => sum + asset.currentValue, 0), [assetList]);
 
-  const handleSaveAsset = (data: Omit<Asset, 'id'>) => {
+  // All data mutations now happen through setAssetList, which updates the local state.
+  // This is a step towards fully controlled components.
+  const handleSaveAsset = (newData: Omit<Asset, 'id'>) => {
     let newAssetList;
     if (currentAsset) {
-      newAssetList = assetList.map((a) => (a.id === currentAsset.id ? { ...currentAsset, ...data } : a));
+      // Update existing asset
+      newAssetList = assetList.map((a) => (a.id === currentAsset.id ? { ...a, ...newData } : a));
        toast({ title: 'Aset diperbarui' });
     } else {
-      const newAsset = { id: new Date().toISOString(), ...data };
+      // Add new asset
+      const newAsset = { id: new Date().toISOString(), ...newData };
       newAssetList = [newAsset, ...assetList];
       toast({ title: 'Aset ditambahkan' });
     }
-
     setAssetList(newAssetList);
-    initialAssets.splice(0, initialAssets.length, ...newAssetList);
-    setIsDrawerOpen(false);
+    data.assets = newAssetList; // Sync with the global mutable data (temporary step)
   };
 
   const handleDeleteAsset = (assetId: string) => {
     const newAssetList = assetList.filter((a) => a.id !== assetId);
     setAssetList(newAssetList);
-    initialAssets.splice(0, initialAssets.length, ...newAssetList);
+    data.assets = newAssetList; // Sync with the global mutable data (temporary step)
     toast({ title: 'Aset dihapus' });
   };
 
@@ -241,12 +247,10 @@ export default function AssetsPage() {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                        <DrawerTrigger asChild>
                          <DropdownMenuItem onClick={() => openDrawer(asset)}>
                             <Pencil className="mr-2 h-4 w-4" />
                             <span>Ubah</span>
                          </DropdownMenuItem>
-                        </DrawerTrigger>
                          <AlertDialog>
                             <AlertDialogTrigger asChild>
                                 <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
@@ -286,7 +290,7 @@ export default function AssetsPage() {
             </Button>
           </DrawerClose>
         </DrawerHeader>
-        <AssetForm asset={currentAsset} onSubmit={handleSaveAsset} />
+        <AssetForm asset={currentAsset} onSubmit={handleSaveAsset} onClose={() => setIsDrawerOpen(false)} />
       </DrawerContent>
     </Drawer>
   );
