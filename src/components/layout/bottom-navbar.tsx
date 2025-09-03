@@ -7,11 +7,11 @@ import { navItems } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { PlusCircle } from 'lucide-react';
 import { useState } from 'react';
-import { AddTransactionDrawer } from '@/components/add-transaction-drawer';
+import { AddTransactionDialog } from '@/components/add-transaction-dialog';
 
 export function BottomNavbar() {
   const pathname = usePathname();
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   
   const mainNavItems = navItems.filter(item => ['Dasbor', 'Transaksi', 'Anggaran', 'Laporan'].includes(item.label));
 
@@ -34,7 +34,7 @@ export function BottomNavbar() {
           ))}
           <div className="flex items-center justify-center">
             <button
-              onClick={() => setIsDrawerOpen(true)}
+              onClick={() => setIsDialogOpen(true)}
               className="inline-flex items-center justify-center w-12 h-12 text-white bg-primary rounded-full shadow-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
               aria-label="Tambah transaksi baru"
             >
@@ -56,7 +56,7 @@ export function BottomNavbar() {
           ))}
         </div>
       </div>
-      <AddTransactionDrawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen} />
+      <AddTransactionDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
     </>
   );
 }
