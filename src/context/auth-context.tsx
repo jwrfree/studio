@@ -65,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, email.trim(), password);
     } catch (err) {
       setError(getFriendlyErrorMessage(err as AuthError));
       throw err; // Re-throw to be caught in the component
@@ -78,7 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      await createUserWithEmailAndPassword(auth, email.trim(), password);
     } catch (err) {
       setError(getFriendlyErrorMessage(err as AuthError));
       throw err;
