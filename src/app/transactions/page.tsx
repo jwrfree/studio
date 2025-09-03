@@ -30,6 +30,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
+  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { AddTransactionForm } from '@/components/add-transaction-dialog';
 import { format } from 'date-fns';
