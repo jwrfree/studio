@@ -11,8 +11,10 @@ import {
   Gift,
   Heart,
   BookOpen,
+  CreditCard,
+  Landmark,
 } from 'lucide-react';
-import type { Transaction, Category, Budget, Wallet, Bill, Asset } from './types';
+import type { Transaction, Category, Budget, Wallet, Bill, Asset, Liability } from './types';
 
 export const categories: { [key: string]: Category } = {
   salary: { name: 'Gaji', icon: Briefcase, color: 'text-green-600', bgColor: 'bg-green-100 dark:bg-green-900/50' },
@@ -74,4 +76,11 @@ export let assets: Asset[] = [
     { id: '1', name: 'MacBook Pro 16"', currentValue: 35000000, purchaseDate: new Date('2023-01-15T10:00:00') },
     { id: '2', name: 'Rumah di BSD', currentValue: 2500000000, purchaseDate: new Date('2020-03-20T10:00:00') },
     { id: '3', name: 'Mobil Toyota Camry', currentValue: 450000000, purchaseDate: new Date('2022-08-10T10:00:00') },
+];
+
+export let liabilities: Liability[] = [
+    { id: '1', name: 'Cicilan KPR Rumah', totalAmount: 1200000000, paidAmount: 350000000, nextDueDate: new Date('2024-08-15T10:00:00'), icon: Home },
+    { id: '2', name: 'Cicilan Mobil', totalAmount: 300000000, paidAmount: 150000000, nextDueDate: new Date('2024-08-20T10:00:00'), icon: Car },
+    { id: '3', name: 'Pinjaman Pendidikan', totalAmount: 100000000, paidAmount: 75000000, nextDueDate: new Date('2024-08-25T10:00:00'), icon: BookOpen },
+    { id: '4', name: 'Utang Kartu Kredit', totalAmount: 15000000, paidAmount: 5000000, nextDueDate: new Date('2024-08-01T10:00:00'), icon: CreditCard },
 ];

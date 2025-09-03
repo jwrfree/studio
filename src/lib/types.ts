@@ -53,7 +53,8 @@ export type Liability = {
     name: string;
     totalAmount: number;
     paidAmount: number;
-    dueDate: Date;
+    nextDueDate: Date;
+    icon: LucideIcon;
 };
 
 export type Asset = {
