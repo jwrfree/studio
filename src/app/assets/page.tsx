@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -35,7 +35,7 @@ import { assets as initialAssets, Asset } from '@/lib/data';
 import { Plus, Trash2, ArrowLeft, MoreVertical, Laptop, Car, Home, X, Calendar as CalendarIcon, Pencil } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrency, parseCurrency } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -55,13 +55,36 @@ const AssetForm = ({
   asset?: Asset | null;
   onSubmit: (data: Omit<Asset, 'id'>) => void;
 }) => {
-  const [name, setName] = useState(asset?.name || '');
-  const [currentValue, setCurrentValue] = useState<number | string>(asset?.currentValue || '');
-  const [purchaseDate, setPurchaseDate] = useState<Date | undefined>(asset?.purchaseDate || new Date());
+  const [name, setName] = useState('');
+  const [currentValue, setCurrentValue] = useState<number>(0);
+  const [formattedValue, setFormattedValue] = useState('');
+  const [purchaseDate, setPurchaseDate] = useState<Date | undefined>(new Date());
+  
+  useEffect(() => {
+      if (asset) {
+        setName(asset.name);
+        setCurrentValue(asset.currentValue);
+        setFormattedValue(formatCurrency(asset.currentValue));
+        setPurchaseDate(new Date(asset.purchaseDate));
+      } else {
+        setName('');
+        setCurrentValue(0);
+        setFormattedValue('');
+        setPurchaseDate(new Date());
+      }
+  }, [asset]);
+
+  const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    setCurrentValue(numericValue);
+    setFormattedValue(formatCurrency(rawValue));
+  };
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || currentValue === '' || !purchaseDate) {
+    if (!name || currentValue === 0 || !purchaseDate) {
       return;
     }
     onSubmit({ name, currentValue: Number(currentValue), purchaseDate });
@@ -84,9 +107,10 @@ const AssetForm = ({
                 <Label htmlFor="asset-value">Nilai Saat Ini</Label>
                  <Input
                     id="asset-value"
-                    type="number"
-                    value={currentValue}
-                    onChange={(e) => setCurrentValue(e.target.value)}
+                    type="text"
+                    pattern="[0-9]*"
+                    value={formattedValue}
+                    onChange={handleValueChange}
                     placeholder="Rp 0"
                     required
                 />

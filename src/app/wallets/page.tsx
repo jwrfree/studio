@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -35,7 +35,7 @@ import { wallets as initialWallets, Wallet, WalletType, transactions } from '@/l
 import { Plus, Pencil, Trash2, ArrowLeft, MoreVertical, Landmark, CreditCard, Wallet as WalletIcon, TrendingUp, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrency, parseCurrency } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -73,8 +73,31 @@ export default function WalletsPage() {
   const [currentWallet, setCurrentWallet] = useState<Wallet | null>(null);
   
   const [walletName, setWalletName] = useState('');
-  const [walletBalance, setWalletBalance] = useState<number | string>('');
+  const [walletBalance, setWalletBalance] = useState<number>(0);
+  const [formattedBalance, setFormattedBalance] = useState('');
   const [walletType, setWalletType] = useState<WalletType>('bank');
+  
+  useEffect(() => {
+    if (currentWallet) {
+        setWalletName(currentWallet.name);
+        setWalletBalance(currentWallet.initialBalance);
+        setFormattedBalance(formatCurrency(currentWallet.initialBalance));
+        setWalletType(currentWallet.type);
+    } else {
+        setWalletName('');
+        setWalletBalance(0);
+        setFormattedBalance('');
+        setWalletType('bank');
+    }
+  }, [currentWallet, isDrawerOpen]);
+
+  const handleBalanceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    setWalletBalance(numericValue);
+    setFormattedBalance(formatCurrency(rawValue));
+  };
+
 
   const calculatedWallets = useMemo(() => {
     return walletList.map(wallet => {
@@ -92,10 +115,10 @@ export default function WalletsPage() {
   const totalBalance = useMemo(() => calculatedWallets.reduce((sum, wallet) => sum + wallet.balance, 0), [calculatedWallets]);
 
   const handleSaveWallet = () => {
-    if (!walletName || walletBalance === '') {
+    if (!walletName) {
       toast({
         title: 'Error',
-        description: 'Nama, tipe, dan saldo dompet harus diisi.',
+        description: 'Nama dompet harus diisi.',
         variant: 'destructive',
       });
       return;
@@ -126,15 +149,6 @@ export default function WalletsPage() {
 
   const openDrawer = (wallet: Wallet | null) => {
     setCurrentWallet(wallet);
-    if (wallet) {
-      setWalletName(wallet.name);
-      setWalletBalance(wallet.initialBalance);
-      setWalletType(wallet.type);
-    } else {
-      setWalletName('');
-      setWalletBalance('');
-      setWalletType('bank');
-    }
     setIsDrawerOpen(true);
   };
 
@@ -269,10 +283,11 @@ export default function WalletsPage() {
             <Label htmlFor="wallet-balance">Saldo Awal</Label>
             <Input
               id="wallet-balance"
-              type="number"
-              value={walletBalance}
-              onChange={(e) => setWalletBalance(e.target.value)}
-               placeholder="Rp 0"
+              type="text"
+              pattern="[0-9]*"
+              value={formattedBalance}
+              onChange={handleBalanceChange}
+              placeholder="Rp 0"
             />
           </div>
         </div>

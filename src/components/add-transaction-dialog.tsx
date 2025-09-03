@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { CalendarIcon, Wand2, Loader2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrency, parseCurrency } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
@@ -88,12 +88,16 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
 
   const [naturalLanguageInput, setNaturalLanguageInput] = useState('');
   const [isParsing, setIsParsing] = useState(false);
+  
+  const [formattedAmount, setFormattedAmount] = useState('');
 
   useEffect(() => {
-    if (!transaction) {
-      form.reset(defaultValues);
-    } else {
+    if (transaction) {
       form.reset({ ...transaction, date: new Date(transaction.date) });
+      setFormattedAmount(formatCurrency(transaction.amount));
+    } else {
+      form.reset(defaultValues);
+      setFormattedAmount('');
     }
   }, [transaction, form]);
 
@@ -105,14 +109,24 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
       onSubmit(data);
     }
     form.reset();
+    setFormattedAmount('');
   }
+  
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    form.setValue('amount', numericValue, { shouldValidate: true });
+    setFormattedAmount(formatCurrency(rawValue));
+  };
+
 
   const handleMagicFill = async () => {
     if (!naturalLanguageInput) return;
     setIsParsing(true);
     try {
       const result: TransactionParseResult = await parseTransaction({ query: naturalLanguageInput });
-      form.setValue('amount', result.amount);
+      form.setValue('amount', result.amount, { shouldValidate: true });
+      setFormattedAmount(formatCurrency(result.amount));
       form.setValue('description', result.description);
 
       const categoryExists = Object.values(categories).some(c => c.name === result.category);
@@ -193,26 +207,20 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                 )}
             />
             
-            <Controller
-              control={form.control}
-              name="amount"
-              render={({ field }) => (
-                <div className="space-y-2">
-                    <Label>Jumlah</Label>
-                    <div className="relative">
-                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">Rp</span>
-                         <Input
-                            type="number"
-                            {...field}
-                            value={field.value === 0 ? '' : field.value}
-                            onChange={(e) => field.onChange(e.target.valueAsNumber || 0)}
-                            className="pl-9 text-lg"
-                            placeholder="0"
-                        />
-                    </div>
+            <div className="space-y-2">
+                <Label>Jumlah</Label>
+                <div className="relative">
+                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">Rp</span>
+                        <Input
+                        type="text"
+                        pattern="[0-9]*"
+                        value={formattedAmount}
+                        onChange={handleAmountChange}
+                        className="pl-9 text-lg"
+                        placeholder="0"
+                    />
                 </div>
-              )}
-            />
+            </div>
             
             <Controller
                 control={form.control}
@@ -250,7 +258,7 @@ export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTrans
                     control={form.control}
                     name="description"
                     render={({ field }) => (
-                        <Input placeholder="Tulis deskripsi singkat (opsional)" {...field} />
+                        <Input placeholder="Tulis deskripsi singkat" {...field} />
                     )}
                     />
             </div>

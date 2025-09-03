@@ -28,6 +28,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         type={type}
         className={cn(inputVariants({ variant, className }))}
         ref={ref}
+        inputMode={type === 'text' && props.pattern === '[0-9]*' ? 'numeric' : undefined}
         {...props}
       />
     )

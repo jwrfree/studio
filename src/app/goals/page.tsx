@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -44,6 +44,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Progress } from '@/components/ui/progress';
+import { formatCurrency, parseCurrency } from '@/lib/utils';
 
 const getIconForGoal = (name: string): LucideIcon => {
     const lowerName = name.toLowerCase();
@@ -52,7 +53,7 @@ const getIconForGoal = (name: string): LucideIcon => {
     if (lowerName.includes('pendidikan') || lowerName.includes('kuliah')) return GraduationCap;
     if (lowerName.includes('rumah') || lowerName.includes('dp')) return Home;
     if (lowerName.includes('mobil')) return Car;
-    return Plane;
+    return Target;
 }
 
 const GoalForm = ({
@@ -62,13 +63,45 @@ const GoalForm = ({
   goal?: Goal | null;
   onSubmit: (data: Omit<Goal, 'id' | 'icon'>) => void;
 }) => {
-  const [name, setName] = useState(goal?.name || '');
-  const [targetAmount, setTargetAmount] = useState<number | string>(goal?.targetAmount || '');
-  const [savedAmount, setSavedAmount] = useState<number | string>(goal?.savedAmount || '');
+  const [name, setName] = useState('');
+  const [targetAmount, setTargetAmount] = useState<number>(0);
+  const [formattedTarget, setFormattedTarget] = useState('');
+  const [savedAmount, setSavedAmount] = useState<number>(0);
+  const [formattedSaved, setFormattedSaved] = useState('');
+
+  useEffect(() => {
+    if (goal) {
+      setName(goal.name);
+      setTargetAmount(goal.targetAmount);
+      setFormattedTarget(formatCurrency(goal.targetAmount));
+      setSavedAmount(goal.savedAmount);
+      setFormattedSaved(formatCurrency(goal.savedAmount));
+    } else {
+      setName('');
+      setTargetAmount(0);
+      setFormattedTarget('');
+      setSavedAmount(0);
+      setFormattedSaved('');
+    }
+  }, [goal]);
+
+  const handleTargetChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    setTargetAmount(numericValue);
+    setFormattedTarget(formatCurrency(rawValue));
+  };
   
+  const handleSavedChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    setSavedAmount(numericValue);
+    setFormattedSaved(formatCurrency(rawValue));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || targetAmount === '' || savedAmount === '') {
+    if (!name || targetAmount === 0) {
       return;
     }
     onSubmit({ name, targetAmount: Number(targetAmount), savedAmount: Number(savedAmount) });
@@ -91,9 +124,10 @@ const GoalForm = ({
                 <Label htmlFor="target-amount">Jumlah Target</Label>
                 <Input
                     id="target-amount"
-                    type="number"
-                    value={targetAmount}
-                    onChange={(e) => setTargetAmount(e.target.value)}
+                    type="text"
+                    pattern="[0-9]*"
+                    value={formattedTarget}
+                    onChange={handleTargetChange}
                     placeholder="Rp 0"
                     required
                 />
@@ -102,9 +136,10 @@ const GoalForm = ({
                 <Label htmlFor="saved-amount">Sudah Tersimpan</Label>
                 <Input
                     id="saved-amount"
-                    type="number"
-                    value={savedAmount}
-                    onChange={(e) => setSavedAmount(e.target.value)}
+                    type="text"
+                    pattern="[0-9]*"
+                    value={formattedSaved}
+                    onChange={handleSavedChange}
                     placeholder="Rp 0"
                     required
                 />

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -35,7 +35,7 @@ import { liabilities as initialLiabilities, Liability } from '@/lib/data';
 import { Plus, Trash2, ArrowLeft, MoreVertical, X, Calendar as CalendarIcon, LucideIcon, Home, Car, BookOpen, CreditCard, Pencil } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrency, parseCurrency } from '@/lib/utils';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -62,14 +62,48 @@ const LiabilityForm = ({
   liability?: Liability | null;
   onSubmit: (data: Omit<Liability, 'id' | 'icon'>) => void;
 }) => {
-  const [name, setName] = useState(liability?.name || '');
-  const [totalAmount, setTotalAmount] = useState<number | string>(liability?.totalAmount || '');
-  const [paidAmount, setPaidAmount] = useState<number | string>(liability?.paidAmount || '');
-  const [nextDueDate, setNextDueDate] = useState<Date | undefined>(liability?.nextDueDate || new Date());
+  const [name, setName] = useState('');
+  const [totalAmount, setTotalAmount] = useState<number>(0);
+  const [formattedTotalAmount, setFormattedTotalAmount] = useState('');
+  const [paidAmount, setPaidAmount] = useState<number>(0);
+  const [formattedPaidAmount, setFormattedPaidAmount] = useState('');
+  const [nextDueDate, setNextDueDate] = useState<Date | undefined>(new Date());
+
+  useEffect(() => {
+    if (liability) {
+      setName(liability.name);
+      setTotalAmount(liability.totalAmount);
+      setFormattedTotalAmount(formatCurrency(liability.totalAmount));
+      setPaidAmount(liability.paidAmount);
+      setFormattedPaidAmount(formatCurrency(liability.paidAmount));
+      setNextDueDate(new Date(liability.nextDueDate));
+    } else {
+      setName('');
+      setTotalAmount(0);
+      setFormattedTotalAmount('');
+      setPaidAmount(0);
+      setFormattedPaidAmount('');
+      setNextDueDate(new Date());
+    }
+  }, [liability]);
+
+  const handleTotalAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    setTotalAmount(numericValue);
+    setFormattedTotalAmount(formatCurrency(rawValue));
+  };
+  
+  const handlePaidAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    setPaidAmount(numericValue);
+    setFormattedPaidAmount(formatCurrency(rawValue));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || totalAmount === '' || paidAmount === '' || !nextDueDate) {
+    if (!name || totalAmount === 0 || !nextDueDate) {
       return;
     }
     onSubmit({ name, totalAmount: Number(totalAmount), paidAmount: Number(paidAmount), nextDueDate });
@@ -93,9 +127,10 @@ const LiabilityForm = ({
                     <Label htmlFor="total-amount">Total Utang</Label>
                     <Input
                         id="total-amount"
-                        type="number"
-                        value={totalAmount}
-                        onChange={(e) => setTotalAmount(e.target.value)}
+                        type="text"
+                        pattern="[0-9]*"
+                        value={formattedTotalAmount}
+                        onChange={handleTotalAmountChange}
                         placeholder="Rp 0"
                         required
                     />
@@ -104,9 +139,10 @@ const LiabilityForm = ({
                     <Label htmlFor="paid-amount">Sudah Dibayar</Label>
                     <Input
                         id="paid-amount"
-                        type="number"
-                        value={paidAmount}
-                        onChange={(e) => setPaidAmount(e.target.value)}
+                        type="text"
+                        pattern="[0-9]*"
+                        value={formattedPaidAmount}
+                        onChange={handlePaidAmountChange}
                         placeholder="Rp 0"
                         required
                     />

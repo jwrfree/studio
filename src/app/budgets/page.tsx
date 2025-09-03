@@ -1,12 +1,12 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { budgets as initialBudgets, categories, transactions } from '@/lib/data';
 import type { Budget } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrency, parseCurrency } from '@/lib/utils';
 import { PiggyBank, Plus, X, Pencil } from 'lucide-react';
 import {
   Drawer,
@@ -40,11 +40,31 @@ const BudgetForm = ({
   existingCategories: string[];
 }) => {
   const [category, setCategory] = useState(budget?.category || '');
-  const [limit, setLimit] = useState<number | string>(budget?.limit || '');
+  const [limit, setLimit] = useState<number>(budget?.limit || 0);
+  const [formattedLimit, setFormattedLimit] = useState(formatCurrency(budget?.limit || 0));
 
+  useEffect(() => {
+    if (budget) {
+      setCategory(budget.category);
+      setLimit(budget.limit);
+      setFormattedLimit(formatCurrency(budget.limit));
+    } else {
+      setCategory('');
+      setLimit(0);
+      setFormattedLimit('');
+    }
+  }, [budget]);
+
+  const handleLimitChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const numericValue = parseCurrency(rawValue);
+    setLimit(numericValue);
+    setFormattedLimit(formatCurrency(rawValue));
+  };
+  
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!category || limit === '') {
+    if (!category || limit === 0) {
       // Basic validation
       return;
     }
@@ -82,10 +102,11 @@ const BudgetForm = ({
                 <Label htmlFor="limit">Batas Anggaran</Label>
                 <Input
                     id="limit"
-                    type="number"
-                    value={limit}
-                    onChange={(e) => setLimit(e.target.value)}
-                    placeholder="cth. 2000000"
+                    type="text"
+                    pattern="[0-9]*"
+                    value={formattedLimit}
+                    onChange={handleLimitChange}
+                    placeholder="cth. 2.000.000"
                     required
                 />
             </div>
