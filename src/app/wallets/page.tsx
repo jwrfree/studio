@@ -160,9 +160,6 @@ export default function WalletsPage() {
               </div>
             </div>
             <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline">Batal</Button>
-              </DialogClose>
               <Button onClick={handleAddWallet}>Simpan</Button>
             </DialogFooter>
           </DialogContent>
@@ -238,9 +235,6 @@ export default function WalletsPage() {
             </div>
           </div>
           <DialogFooter>
-             <DialogClose asChild>
-                <Button variant="outline">Batal</Button>
-              </DialogClose>
             <Button onClick={handleEditWallet}>Simpan Perubahan</Button>
           </DialogFooter>
         </DialogContent>
