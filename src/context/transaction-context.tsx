@@ -1,9 +1,68 @@
 
 'use client';
 
-import { createContext, useContext, useState, ReactNode, useMemo, useEffect } from 'react';
+import { createContext, useContext, ReactNode, useMemo } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Transaction } from '@/lib/types';
 import { useAuth } from './auth-context';
+
+// Type for the data our API returns
+type FetchedTransaction = Omit<Transaction, 'date'> & { date: string };
+
+
+// --- API Fetching Functions ---
+
+const fetchTransactions = async (): Promise<Transaction[]> => {
+  const response = await fetch('/api/transactions');
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  const data: FetchedTransaction[] = await response.json();
+  // Convert date strings back to Date objects
+  return data.map(t => ({ ...t, date: new Date(t.date) }));
+};
+
+const addTransactionAPI = async (transaction: Omit<Transaction, 'id' | 'date'> & { date: Date }): Promise<Transaction> => {
+    const response = await fetch('/api/transactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            ...transaction,
+            date: transaction.date.toISOString(), // Send date as ISO string
+        }),
+    });
+    if (!response.ok) {
+        throw new Error('Failed to add transaction');
+    }
+    const data: FetchedTransaction = await response.json();
+    return { ...data, date: new Date(data.date) };
+};
+
+const updateTransactionAPI = async (transaction: Transaction): Promise<Transaction> => {
+    const response = await fetch('/api/transactions', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            ...transaction,
+            date: transaction.date.toISOString(),
+        }),
+    });
+     if (!response.ok) {
+        throw new Error('Failed to update transaction');
+    }
+    const data: FetchedTransaction = await response.json();
+    return { ...data, date: new Date(data.date) };
+};
+
+const deleteTransactionAPI = async (id: string): Promise<{ message: string }> => {
+    const response = await fetch(`/api/transactions?id=${id}`, {
+        method: 'DELETE',
+    });
+     if (!response.ok) {
+        throw new Error('Failed to delete transaction');
+    }
+    return response.json();
+};
 
 
 // 1. Define the Context Shape
@@ -13,6 +72,7 @@ interface TransactionContextType {
   updateTransaction: (transaction: Transaction) => Promise<void>;
   deleteTransaction: (id: string) => Promise<void>;
   loading: boolean;
+  error: Error | null;
 }
 
 // 2. Create the Context
@@ -20,61 +80,46 @@ const TransactionContext = createContext<TransactionContextType | undefined>(und
 
 // 3. Create the Provider Component
 export function TransactionProvider({ children }: { children: ReactNode }) {
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [loading, setLoading] = useState(true);
   const { currentUser } = useAuth();
+  const queryClient = useQueryClient();
 
-  // Effect to fetch transactions from our API
-  useEffect(() => {
-    if (!currentUser) {
-      setTransactions([]);
-      setLoading(false);
-      return;
-    }
+  const { data: transactions = [], isLoading, error } = useQuery<Transaction[], Error>({
+      queryKey: ['transactions', currentUser?.id],
+      queryFn: fetchTransactions,
+      enabled: !!currentUser, // Only fetch if user is logged in
+  });
 
-    const fetchTransactions = async () => {
-        setLoading(true);
-        try {
-            // Replace with actual API call
-            // const response = await fetch('/api/transactions');
-            // const data = await response.json();
-            // setTransactions(data);
-        } catch (error) {
-            console.error("Error fetching transactions: ", error);
-        } finally {
-            setLoading(false);
-        }
-    };
+  const addMutation = useMutation({
+      mutationFn: addTransactionAPI,
+      onSuccess: () => {
+          // Invalidate and refetch
+          queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      },
+  });
 
-    fetchTransactions();
-  }, [currentUser]);
+  const updateMutation = useMutation({
+      mutationFn: updateTransactionAPI,
+      onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      }
+  });
+  
+  const deleteMutation = useMutation({
+      mutationFn: deleteTransactionAPI,
+       onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ['transactions'] });
+      }
+  });
 
-  const addTransaction = async (transactionData: Omit<Transaction, 'id' | 'date'> & { date: Date }) => {
-    if (!currentUser) throw new Error("User not authenticated");
-    // Replace with actual API call
-    console.log("Adding transaction (API call to be implemented):", transactionData);
-
-  };
-
-  const updateTransaction = async (updatedTransaction: Transaction) => {
-    if (!currentUser) throw new Error("User not authenticated");
-    // Replace with actual API call
-    console.log("Updating transaction (API call to be implemented):", updatedTransaction);
-  };
-
-  const deleteTransaction = async (id: string) => {
-    if (!currentUser) throw new Error("User not authenticated");
-    // Replace with actual API call
-    console.log("Deleting transaction (API call to be implemented):", id);
-  };
 
   const value = useMemo(() => ({
     transactions,
-    addTransaction,
-    updateTransaction,
-    deleteTransaction,
-    loading,
-  }), [transactions, loading, currentUser]);
+    addTransaction: (data) => addMutation.mutateAsync(data),
+    updateTransaction: (data) => updateMutation.mutateAsync(data),
+    deleteTransaction: (id) => deleteMutation.mutateAsync(id).then(() => {}),
+    loading: isLoading,
+    error: error,
+  }), [transactions, isLoading, error, addMutation, updateMutation, deleteMutation]);
 
   return (
     <TransactionContext.Provider value={value}>

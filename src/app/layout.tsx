@@ -16,6 +16,8 @@ import PageTransition from '@/components/layout/page-transition';
 import { HeaderProvider } from '@/context/header-context';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { cn } from '@/lib/utils';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -65,6 +67,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [queryClient] = useState(() => new QueryClient());
+
   return (
     <html lang="en" suppressHydrationWarning>
        <head>
@@ -76,21 +80,23 @@ export default function RootLayout({
       </head>
       <body className={cn("antialiased font-sans", jakarta.variable)}>
         <SessionProvider>
-          <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-          >
-            <AuthProvider>
-              <TransactionProvider>
-                  <HeaderProvider>
-                      <AppContent>{children}</AppContent>
-                  </HeaderProvider>
-              </TransactionProvider>
-            </AuthProvider>
-            <Toaster />
-          </ThemeProvider>
+           <QueryClientProvider client={queryClient}>
+            <ThemeProvider
+                attribute="class"
+                defaultTheme="system"
+                enableSystem
+                disableTransitionOnChange
+            >
+              <AuthProvider>
+                <TransactionProvider>
+                    <HeaderProvider>
+                        <AppContent>{children}</AppContent>
+                    </HeaderProvider>
+                </TransactionProvider>
+              </AuthProvider>
+              <Toaster />
+            </ThemeProvider>
+          </QueryClientProvider>
         </SessionProvider>
       </body>
     </html>
