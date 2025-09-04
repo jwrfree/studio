@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { Timestamp } from 'firebase/firestore';
 import type { Transaction as PrismaTransaction } from '@prisma/client';
 
-export type Transaction = Omit<PrismaTransaction, 'createdAt' | 'updatedAt' | 'userId'> & {
+export type Transaction = Omit<PrismaTransaction, 'createdAt' | 'updatedAt' | 'userId' | 'date'> & {
   date: Date;
 };
 
@@ -68,7 +68,7 @@ export type Goal = {
   name: string;
   targetAmount: number;
   savedAmount: number;
-  icon: LucideIcon;
+  icon: Lucicon;
 };
 
 export const FinancialSummaryOutputSchema = z.object({
