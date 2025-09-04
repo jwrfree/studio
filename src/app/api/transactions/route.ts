@@ -26,6 +26,7 @@ export async function GET() {
     // Manually convert Date objects to strings to avoid serialization issues
     const sanitizedTransactions = transactions.map(t => ({
       ...t,
+      amount: t.amount.toNumber(), // Convert Decimal to number for JSON
       date: t.date.toISOString(),
       createdAt: t.createdAt.toISOString(),
       updatedAt: t.updatedAt.toISOString(),
@@ -40,12 +41,12 @@ export async function GET() {
 }
 
 const postTransactionSchema = z.object({
-  amount: z.number(),
+  amount: z.number().positive('Amount must be positive'),
   type: z.enum(['income', 'expense']),
-  category: z.string(),
-  wallet: z.string(),
-  description: z.string(),
-  date: z.string().datetime(),
+  category: z.string().min(1, 'Category is required'),
+  wallet: z.string().min(1, 'Wallet is required'),
+  description: z.string().min(1, 'Description is required').max(100),
+  date: z.string().datetime('Invalid date format'),
 });
 
 // POST: Create a new transaction
@@ -67,7 +68,11 @@ export async function POST(req: Request) {
       },
     });
 
-    return NextResponse.json(newTransaction, { status: 201 });
+    return NextResponse.json({
+        ...newTransaction,
+        amount: newTransaction.amount.toNumber(),
+    }, { status: 201 });
+
   } catch (error) {
      if (error instanceof z.ZodError) {
       return NextResponse.json({ error: 'Invalid input data', details: error.errors }, { status: 400 });
@@ -79,13 +84,13 @@ export async function POST(req: Request) {
 
 
 const putTransactionSchema = z.object({
-  id: z.string(),
-  amount: z.number().optional(),
+  id: z.string().cuid('Invalid transaction ID'),
+  amount: z.number().positive('Amount must be positive').optional(),
   type: z.enum(['income', 'expense']).optional(),
-  category: z.string().optional(),
-  wallet: z.string().optional(),
-  description: z.string().optional(),
-  date: z.string().datetime().optional(),
+  category: z.string().min(1, 'Category is required').optional(),
+  wallet: z.string().min(1, 'Wallet is required').optional(),
+  description: z.string().min(1, 'Description is required').max(100).optional(),
+  date: z.string().datetime('Invalid date format').optional(),
 });
 
 
@@ -106,15 +111,26 @@ export async function PUT(req: Request) {
         ? { ...dataToUpdate, date: new Date(dataToUpdate.date) }
         : dataToUpdate;
 
+    // Check if the transaction exists and belongs to the user
+    const existingTransaction = await prisma.transaction.findFirst({
+        where: { id: id, userId: session.user.id }
+    });
+
+    if (!existingTransaction) {
+        return NextResponse.json({ error: 'Transaction not found or not owned by user' }, { status: 404 });
+    }
+
     const updatedTransaction = await prisma.transaction.update({
       where: {
         id: id,
-        userId: session.user.id, // Ensure user can only update their own transactions
       },
       data: finalData,
     });
     
-    return NextResponse.json(updatedTransaction);
+    return NextResponse.json({
+        ...updatedTransaction,
+        amount: updatedTransaction.amount.toNumber(),
+    });
   } catch (error) {
      if (error instanceof z.ZodError) {
       return NextResponse.json({ error: 'Invalid input data', details: error.errors }, { status: 400 });
@@ -126,7 +142,7 @@ export async function PUT(req: Request) {
 
 
 const deleteTransactionSchema = z.object({
-  id: z.string(),
+  id: z.string().cuid('Invalid CUID format for transaction ID'),
 });
 
 // DELETE: Delete a transaction
@@ -139,20 +155,30 @@ export async function DELETE(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
+    
+    // Validate the ID from the query parameter
+    deleteTransactionSchema.parse({ id });
 
-    if (!id) {
-        return NextResponse.json({ error: 'Transaction ID is required' }, { status: 400 });
+    // Check if the transaction exists and belongs to the user before deleting
+    const existingTransaction = await prisma.transaction.findFirst({
+        where: { id: id!, userId: session.user.id }
+    });
+
+    if (!existingTransaction) {
+        return NextResponse.json({ error: 'Transaction not found or not owned by user' }, { status: 404 });
     }
 
     await prisma.transaction.delete({
       where: {
-        id: id,
-        userId: session.user.id, // Ensure user can only delete their own transactions
+        id: id!,
       },
     });
 
     return NextResponse.json({ message: 'Transaction deleted successfully' }, { status: 200 });
   } catch (error) {
+     if (error instanceof z.ZodError) {
+      return NextResponse.json({ error: 'Invalid input data', details: error.errors }, { status: 400 });
+    }
     console.error('Error deleting transaction:', error);
     return NextResponse.json({ error: 'Failed to delete transaction' }, { status: 500 });
   }
