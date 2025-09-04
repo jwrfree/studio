@@ -21,10 +21,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     }),
-    Email({
-      server: process.env.EMAIL_SERVER,
-      from: process.env.EMAIL_FROM,
-    }),
+    // Email provider is not compatible with the Edge runtime and causes the build to fail.
+    // It must be removed from the NextAuth config used by the middleware.
   ],
   session: {
     strategy: 'jwt',
