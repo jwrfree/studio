@@ -1,7 +1,11 @@
 {
-  "name": "Verde Finance",
+  "name": "Verde: Personal Finance",
   "short_name": "Verde",
-  "description": "Your personal finance companion, redesigned.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1D4ED8",
+  "description": "Aplikasi personal finance yang membantu Anda mencatat, menganggarkan, dan merencanakan masa depan.",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
@@ -13,10 +17,5 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
-  "start_url": "/",
-  "display": "standalone",
-  "orientation": "portrait"
+  ]
 }
