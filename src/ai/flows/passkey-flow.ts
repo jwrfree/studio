@@ -166,7 +166,12 @@ export async function verifyPasskey(input: VerifyPasskeyInput) {
         const challengeSnapshot = await getDocs(challengeQuery);
         
         if (challengeSnapshot.empty) {
-            throw new Error("Challenge not found for this user. Please try again.");
+            const genericChallengeQuery = query(challengesCollection, where('uid', '==', null));
+            const genericChallengeSnapshot = await getDocs(genericChallengeQuery);
+            if (genericChallengeSnapshot.empty) {
+                 throw new Error("Challenge not found for this user. Please try again.");
+            }
+            challengeSnapshot.docs.push(...genericChallengeSnapshot.docs);
         }
         const challengeDoc = challengeSnapshot.docs[0];
         const expectedChallenge = challengeDoc.data().challenge;
@@ -224,20 +229,13 @@ export async function verifyPasskey(input: VerifyPasskeyInput) {
         };
         const options = await generateAuthenticationOptions(opts);
         
-        // This is a temporary solution. In a production app, you would want a more robust
-        // way to associate this challenge with the user attempt, maybe via a temporary session ID.
-        // For now, we will store a challenge for each registered user.
-        const usersCollection = collection(db, 'users');
-        const allUsersSnapshot = await getDocs(usersCollection);
+        // Store one non-user-specific challenge. This is more secure and efficient.
         const challengesCollection = collection(db, 'passkeyChallenges');
-        
-        for (const userDoc of allUsersSnapshot.docs) {
-             await addDoc(challengesCollection, {
-                challenge: options.challenge,
-                uid: userDoc.id,
-                createdAt: serverTimestamp() // Add a timestamp for TTL policy
-            });
-        }
+        await addDoc(challengesCollection, {
+            challenge: options.challenge,
+            uid: null, // Not associated with a specific user yet
+            createdAt: serverTimestamp() // Add a timestamp for TTL policy
+        });
        
         return { options };
     }
