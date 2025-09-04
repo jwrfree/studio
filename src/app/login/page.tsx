@@ -26,13 +26,21 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const { login, register, signInWithGoogle, loading: authLoading, error } = useAuth();
+  const { login, register, signInWithGoogle, loading: authLoading, error, currentUser } = useAuth();
   const { signInWithBiometrics, loading: bioLoading } = useBiometricAuth();
   const { toast } = useToast();
   const router = useRouter();
   const [isPasskeySupported, setIsPasskeySupported] = useState(false);
   
   const isLoading = authLoading || bioLoading;
+
+  useEffect(() => {
+    // Redirect if user is already logged in
+    if (currentUser) {
+      router.replace('/dashboard');
+    }
+  }, [currentUser, router]);
+
 
   useEffect(() => {
     // Check for WebAuthn support on the client

@@ -11,7 +11,7 @@ import {
   AuthError,
   GoogleAuthProvider,
   signInWithPopup,
-  signInWithCustomToken
+  signInWithCustomToken as firebaseSignInWithCustomToken
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 
@@ -116,7 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-        await signInWithCustomToken(auth, token);
+        await firebaseSignInWithCustomToken(auth, token);
     } catch (err) {
         setError(getFriendlyErrorMessage(err as AuthError));
         throw err;
