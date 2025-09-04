@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -21,7 +22,7 @@ export function BottomNavbar() {
   const { setIsOpen } = useAddTransactionDrawer();
 
   return (
-    <nav className="fixed bottom-0 left-0 z-50 w-full border-t bg-card/95 backdrop-blur-sm"
+    <nav className="fixed bottom-0 left-0 z-50 w-full bg-card/95 backdrop-blur-sm"
          style={{ paddingBottom: 'env(safe-area-inset-bottom)'}}>
       <div className="mx-auto grid h-16 max-w-lg grid-cols-5 font-medium">
         {navItems.map((item) => {

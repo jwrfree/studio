@@ -71,7 +71,7 @@ export function MainHeader() {
 
 
     return (
-        <header id="main-header" className="fixed top-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-sm border-b">
+        <header id="main-header" className="fixed top-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-sm">
              <div className="mx-auto flex h-16 max-w-lg items-center justify-between px-4">
                 <div className="flex items-center gap-2">
                     {hasBackButton ? (
