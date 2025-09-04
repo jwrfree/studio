@@ -1,11 +1,11 @@
 
 import NextAuth from 'next-auth';
-import { PrismaAdapter } from "@auth/prisma-adapter";
 import { PrismaClient } from "@prisma/client";
 import { Pool } from 'pg'
 import { PrismaPg } from '@prisma/adapter-pg'
 import Google from 'next-auth/providers/google';
 import Email from 'next-auth/providers/email';
+import { PrismaAdapter } from "@auth/prisma-adapter";
 
 const connectionString = `${process.env.DATABASE_URL}`;
 
