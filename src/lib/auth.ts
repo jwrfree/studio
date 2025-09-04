@@ -1,7 +1,7 @@
 
 import NextAuth from 'next-auth';
 import { PrismaAdapter } from '@auth/prisma-adapter';
-import prisma from './prisma';
+import prisma from '@/lib/prisma';
 import Google from 'next-auth/providers/google';
 import Email from 'next-auth/providers/email';
 // import Apple from 'next-auth/providers/apple';
