@@ -6,13 +6,12 @@ import Google from 'next-auth/providers/google';
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
+  secret: process.env.NEXTAUTH_SECRET,
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     }),
-    // Email provider is not compatible with the Edge runtime and causes the build to fail.
-    // It has been removed. Login with email/password is handled separately by Firebase client SDK.
   ],
   session: {
     strategy: 'jwt',
