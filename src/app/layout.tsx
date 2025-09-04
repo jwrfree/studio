@@ -1,4 +1,3 @@
-
 'use client';
 
 import type { Viewport } from 'next';
@@ -19,15 +18,16 @@ const AppContent = ({ children }: { children: React.ReactNode }) => {
   const { currentUser, loading } = useAuth();
   const pathname = usePathname();
   
-  const isLoginPage = pathname === '/login';
+  const noAppShellRoutes = ['/login', '/welcome'];
+  const isAppShellDisabled = noAppShellRoutes.includes(pathname);
 
-  // If on the login page, just render the content directly without the app shell.
-  if (isLoginPage) {
+
+  // If on the login or welcome page, just render the content directly without the app shell.
+  if (isAppShellDisabled) {
     return <>{children}</>;
   }
   
-  // If not on the login page and we have a user, render the full app shell.
-  // The actual page component (e.g., DashboardPage) will handle the loading/redirect logic.
+  // If not on a disabled page and we have a user, render the full app shell.
   if (!loading && currentUser) {
     return (
         <AddTransactionDrawer>
@@ -44,9 +44,9 @@ const AppContent = ({ children }: { children: React.ReactNode }) => {
     );
   }
 
-  // While loading, or if no user (and not on login page), the page itself 
-  // (e.g., page.tsx) will render the appropriate UI (skeleton or trigger a redirect).
-  // This ensures the page's logic runs.
+  // This handles the case where the user is not logged in but tries to access a protected page.
+  // The page component itself (e.g., dashboard/page.tsx) will handle the redirect logic.
+  // It also shows the page's loading skeleton.
   return <>{children}</>;
 };
 

@@ -1,11 +1,11 @@
-
 'use client';
 
 import { Card, CardContent } from '@/components/ui/card';
-import { ChevronRight, BarChart, Landmark, ShieldAlert, Wallet, Settings, Target } from 'lucide-react';
+import { ChevronRight, BarChart, Landmark, ShieldAlert, Wallet, Settings, Target, Home } from 'lucide-react';
 import Link from 'next/link';
 
 const menuItems = [
+    { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/reports', label: 'Laporan', icon: BarChart },
     { href: '/budgets', label: 'Anggaran', icon: Landmark },
     { href: '/goals', label: 'Tujuan', icon: Target },

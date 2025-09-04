@@ -1,4 +1,3 @@
-
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
@@ -10,7 +9,7 @@ import type { DateRange } from "react-day-picker";
 import { useHeader } from '@/context/header-context';
 
 const pageTitles: { [key: string]: string } = {
-    '/': 'Dashboard',
+    '/dashboard': 'Dashboard',
     '/transactions': 'Riwayat Transaksi',
     '/budgets': 'Anggaran Anda',
     '/reports': 'Laporan',
@@ -37,7 +36,8 @@ export function MainHeader() {
         const mainPath = `/${pathSegments[0] || ''}`;
 
         const title = pageTitles[pathname] || pageTitles[mainPath] || 'Verde';
-        const hasBackButton = pathSegments.length > 1;
+        const hasBackButton = pathSegments.length > 1 && mainPath !== '/dashboard';
+
 
         let ActionButton = null;
         if (pathname === '/transactions') {

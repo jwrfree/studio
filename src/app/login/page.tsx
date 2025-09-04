@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -47,7 +46,7 @@ export default function LoginPage() {
     try {
       await login(email, password);
       toast({ title: 'Login berhasil', description: 'Mengarahkan Anda ke dashboard...' });
-      router.push('/');
+      router.push('/dashboard');
     } catch (err: any) {
        toast({
         title: 'Login Gagal',
@@ -61,7 +60,7 @@ export default function LoginPage() {
      try {
       await register(email, password);
       toast({ title: 'Pendaftaran berhasil', description: 'Selamat datang! Akun Anda sudah dibuat.' });
-      router.push('/');
+      router.push('/dashboard');
     } catch (err: any)
 {
       toast({
@@ -76,7 +75,7 @@ export default function LoginPage() {
     try {
       await signInWithGoogle();
       toast({ title: 'Login Google berhasil', description: 'Selamat datang kembali!' });
-      router.push('/');
+      router.push('/dashboard');
     } catch (err: any) {
        toast({
         title: 'Login Google Gagal',
@@ -89,7 +88,7 @@ export default function LoginPage() {
   const handlePasskeySignIn = async () => {
     const success = await signInWithBiometrics();
     if (success) {
-        router.push('/');
+        router.push('/dashboard');
     }
   };
 

@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -8,7 +7,7 @@ import { Home, ArrowRightLeft, PiggyBank, LayoutGrid, Plus } from 'lucide-react'
 import { useAddTransactionDrawer } from '../dashboard/add-transaction-drawer';
 
 const navItems = [
-    { href: '/', label: 'Dashboard', icon: Home },
+    { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/transactions', label: 'Transaksi', icon: ArrowRightLeft },
     { href: '/add', label: 'Tambah', icon: Plus, isCentral: true },
     { href: '/budgets', label: 'Anggaran', icon: PiggyBank },
@@ -42,8 +41,8 @@ export function BottomNavbar() {
             }
 
             let isActive = false;
-            if (item.href === '/') {
-                isActive = pathname === '/';
+            if (item.href === '/dashboard') {
+                isActive = pathname === '/dashboard';
             } else if (item.href === '/more') {
                 isActive = pathname === '/more' || morePages.some(p => pathname.startsWith(p));
             } else {
