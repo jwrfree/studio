@@ -1,17 +1,8 @@
 
 import NextAuth from 'next-auth';
-import { PrismaClient } from "@prisma/client";
-import { Pool } from 'pg'
-import { PrismaPg } from '@prisma/adapter-pg'
-import Google from 'next-auth/providers/google';
 import { PrismaAdapter } from "@auth/prisma-adapter";
-
-const connectionString = `${process.env.DATABASE_URL}`;
-
-const pool = new Pool({ connectionString });
-const adapter = new PrismaPg(pool);
-const prisma = new PrismaClient({ adapter });
-
+import { prisma } from '@/lib/prisma';
+import Google from 'next-auth/providers/google';
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
