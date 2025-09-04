@@ -1,10 +1,18 @@
 
 import NextAuth from 'next-auth';
-import { PrismaAdapter } from '@auth/prisma-adapter';
-import prisma from '@/lib/prisma';
+import { PrismaAdapter } from "@auth/prisma-adapter";
+import { PrismaClient } from "@prisma/client";
+import { Pool } from 'pg'
+import { PrismaPg } from '@prisma/adapter-pg'
 import Google from 'next-auth/providers/google';
 import Email from 'next-auth/providers/email';
-// import Apple from 'next-auth/providers/apple';
+
+const connectionString = `${process.env.DATABASE_URL}`;
+
+const pool = new Pool({ connectionString });
+const adapter = new PrismaPg(pool);
+const prisma = new PrismaClient({ adapter });
+
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
@@ -13,10 +21,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     }),
-    // Apple({
-    //   clientId: process.env.APPLE_CLIENT_ID,
-    //   clientSecret: process.env.APPLE_CLIENT_SECRET,
-    // }),
     Email({
       server: process.env.EMAIL_SERVER,
       from: process.env.EMAIL_FROM,
@@ -27,8 +31,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   pages: {
     signIn: '/login',
-    error: '/login', // Redirect to login page on error
-    verifyRequest: '/login?verifyRequest=true', // Redirect to a page to inform user to check their email
+    error: '/login',
+    verifyRequest: '/login?verifyRequest=true',
   },
   callbacks: {
     async session({ session, token }) {
