@@ -20,7 +20,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ["var(--font-sans)", 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

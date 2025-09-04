@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Viewport } from 'next';
@@ -12,6 +13,13 @@ import { usePathname } from 'next/navigation';
 import { MainHeader } from '@/components/layout/main-header';
 import PageTransition from '@/components/layout/page-transition';
 import { HeaderProvider } from '@/context/header-context';
+import { Plus_Jakarta_Sans } from 'next/font/google';
+import { cn } from '@/lib/utils';
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+});
 
 
 const AppContent = ({ children }: { children: React.ReactNode }) => {
@@ -65,7 +73,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#FFFFFF" />
       </head>
-      <body className="antialiased font-sans">
+      <body className={cn("antialiased font-sans", jakarta.variable)}>
         <ThemeProvider
             attribute="class"
             defaultTheme="system"
