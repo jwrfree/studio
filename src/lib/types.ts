@@ -68,7 +68,7 @@ export type Goal = {
   name: string;
   targetAmount: number;
   savedAmount: number;
-  icon: Lucicon;
+  icon: LucideIcon;
 };
 
 export const FinancialSummaryOutputSchema = z.object({

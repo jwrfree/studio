@@ -1,6 +1,6 @@
 
 import { ImageResponse } from 'next/og'
-import { TrendingUp } from 'lucide-react';
+import { Wallet } from 'lucide-react';
 
 export const size = {
   width: 32,
@@ -14,7 +14,7 @@ export default function Icon() {
       <div
         style={{
           fontSize: 24,
-          background: 'hsl(217, 91%, 60%)', // primary color
+          background: 'hsl(278 100% 25%)', // primary color
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -24,7 +24,7 @@ export default function Icon() {
           borderRadius: '8px',
         }}
       >
-        <TrendingUp size={20} strokeWidth={2.5} />
+        <Wallet size={20} strokeWidth={2.5} />
       </div>
     ),
     {

@@ -2,22 +2,18 @@
 'use client';
 
 import type { Viewport } from 'next';
-import { SessionProvider } from 'next-auth/react';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { BottomNavbar } from '@/components/layout/bottom-navbar';
-import { ThemeProvider } from '@/components/theme-provider';
 import { AddTransactionDrawer } from '@/components/dashboard/add-transaction-drawer';
-import { TransactionProvider } from '@/context/transaction-context';
-import { AuthProvider, useAuth } from '@/context/auth-context';
+import { useAuth } from '@/context/auth-context';
 import { usePathname } from 'next/navigation';
 import { MainHeader } from '@/components/layout/main-header';
 import PageTransition from '@/components/layout/page-transition';
-import { HeaderProvider } from '@/context/header-context';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { cn } from '@/lib/utils';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useState } from 'react';
+import Providers from './providers';
+
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -67,40 +63,24 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [queryClient] = useState(() => new QueryClient());
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
        <head>
-        <title>Verde 2.0</title>
+        <title>VerdeCap</title>
         <meta name="description" content="Your personal finance companion, redesigned." />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#FFFFFF" />
+        <meta name="theme-color" content="#F5F5DC" />
         <link rel="apple-touch-icon" href="/icons/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       </head>
       <body className={cn("antialiased font-sans", jakarta.variable)}>
-        <SessionProvider>
-           <QueryClientProvider client={queryClient}>
-            <ThemeProvider
-                attribute="class"
-                defaultTheme="system"
-                enableSystem
-                disableTransitionOnChange
-            >
-              <AuthProvider>
-                <TransactionProvider>
-                    <HeaderProvider>
-                        <AppContent>{children}</AppContent>
-                    </HeaderProvider>
-                </TransactionProvider>
-              </AuthProvider>
-              <Toaster />
-            </ThemeProvider>
-          </QueryClientProvider>
-        </SessionProvider>
+        <Providers>
+            <AppContent>{children}</AppContent>
+            <Toaster />
+        </Providers>
       </body>
     </html>
   );

@@ -1,21 +1,22 @@
+
 {
-  "name": "Verde: Personal Finance",
-  "short_name": "Verde",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1D4ED8",
-  "description": "Aplikasi personal finance yang membantu Anda mencatat, menganggarkan, dan merencanakan masa depan.",
-  "icons": [
-    {
-      "src": "/icons/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+    "name": "VerdeCap",
+    "short_name": "VerdeCap",
+    "description": "Personal finance companion to track your wealth.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F5F5DC",
+    "theme_color": "#4B0082",
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
 }
