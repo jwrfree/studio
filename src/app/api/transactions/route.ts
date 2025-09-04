@@ -23,7 +23,7 @@ export async function GET() {
       },
     });
 
-    // Manually convert Date objects to strings to avoid serialization issues
+    // Manually convert Date objects to strings and Decimal to number to avoid serialization issues
     const sanitizedTransactions = transactions.map(t => ({
       ...t,
       amount: t.amount.toNumber(), // Convert Decimal to number for JSON
