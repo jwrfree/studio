@@ -2,18 +2,12 @@
 import type { LucideIcon } from 'lucide-react';
 import { z } from 'zod';
 import type { Timestamp } from 'firebase/firestore';
+import type { Transaction as PrismaTransaction } from '@prisma/client';
 
-export type Transaction = {
-  id: string;
-  date: Date | Timestamp;
-  amount: number;
-  category: string;
-  type: 'income' | 'expense';
-  description: string;
-  wallet: string;
-  // This field is only for Firestore and is not part of the main app logic
-  createdAt?: Timestamp; 
+export type Transaction = Omit<PrismaTransaction, 'createdAt' | 'updatedAt' | 'userId'> & {
+  date: Date;
 };
+
 
 export type Category = {
   name: string;

@@ -18,7 +18,6 @@ import type { Transaction } from '@/lib/types';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Timestamp } from 'firebase/firestore';
 import { DrawerFooter } from '@/components/ui/drawer';
 
 
@@ -33,8 +32,7 @@ const transactionFormSchema = z.object({
 
 type TransactionFormValues = z.infer<typeof transactionFormSchema>;
 
-// The form needs to handle both Date and Timestamp from Firestore
-type EditableTransaction = Omit<Transaction, 'date'> & { date: Date | Timestamp };
+type EditableTransaction = Omit<Transaction, 'date'> & { date: Date };
 
 interface AddTransactionFormProps {
   transaction?: EditableTransaction;
@@ -53,11 +51,9 @@ const defaultValues: TransactionFormValues = {
 
 export function AddTransactionForm({ transaction, onSubmit, onCancel }: AddTransactionFormProps) {
   
-  // Helper to convert Timestamp to Date for the form
   const getInitialFormValues = (tr: EditableTransaction | undefined) => {
     if (!tr) return defaultValues;
-    const date = tr.date instanceof Timestamp ? tr.date.toDate() : tr.date;
-    return { ...tr, date };
+    return { ...tr };
   };
   
   const form = useForm<TransactionFormValues>({

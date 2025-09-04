@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -10,7 +11,7 @@ import { Loader2, TrendingUp, Eye, EyeOff, Fingerprint } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { useRouter } from 'next/navigation';
-import { useBiometricAuth } from '@/hooks/useBiometricAuth';
+
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 48 48" {...props}>
@@ -26,13 +27,9 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const { login, register, signInWithGoogle, loading: authLoading, error, currentUser } = useAuth();
-  const { signInWithBiometrics, loading: bioLoading } = useBiometricAuth();
+  const { signInWithGoogle, loading, currentUser } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
-  const [isPasskeySupported, setIsPasskeySupported] = useState(false);
-  
-  const isLoading = authLoading || bioLoading;
 
   useEffect(() => {
     // Redirect if user is already logged in
@@ -41,42 +38,13 @@ export default function LoginPage() {
     }
   }, [currentUser, router]);
 
-
-  useEffect(() => {
-    // Check for WebAuthn support on the client
-    if (typeof window !== 'undefined' && window.PublicKeyCredential && window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
-        window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(setIsPasskeySupported);
-    }
-  }, []);
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      await login(email, password);
-      toast({ title: 'Login berhasil', description: 'Mengarahkan Anda ke dashboard...' });
-      router.push('/dashboard');
-    } catch (err: any) {
-       toast({
-        title: 'Login Gagal',
-        description: err.message || 'Periksa kembali email dan password Anda.',
+    toast({
+        title: 'Fungsi Dalam Pengembangan',
+        description: 'Silakan gunakan login dengan Google untuk saat ini.',
         variant: 'destructive',
-      });
-    }
-  };
-
-  const handleRegister = async () => {
-     try {
-      await register(email, password);
-      toast({ title: 'Pendaftaran berhasil', description: 'Selamat datang! Akun Anda sudah dibuat.' });
-      router.push('/dashboard');
-    } catch (err: any)
-{
-      toast({
-        title: 'Pendaftaran Gagal',
-        description: err.message || 'Tidak dapat mendaftarkan akun. Coba lagi.',
-        variant: 'destructive',
-      });
-    }
+    });
   };
 
   const handleGoogleSignIn = async () => {
@@ -92,14 +60,6 @@ export default function LoginPage() {
       });
     }
   };
-
-  const handlePasskeySignIn = async () => {
-    const success = await signInWithBiometrics();
-    if (success) {
-        router.push('/dashboard');
-    }
-  };
-
 
   return (
     <div className="flex items-center justify-center min-h-dvh bg-background p-4">
@@ -117,7 +77,7 @@ export default function LoginPage() {
             <CardContent className="space-y-4">
                 <div className="space-y-1">
                     <Label htmlFor="email">Alamat Email</Label>
-                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" required disabled={isLoading} />
+                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nama@email.com" required disabled={loading} />
                 </div>
                 <div className="space-y-1">
                     <Label htmlFor="password">Password</Label>
@@ -130,7 +90,7 @@ export default function LoginPage() {
                             placeholder="••••••••" 
                             required 
                             className="pr-10"
-                             disabled={isLoading}
+                             disabled={loading}
                         />
                         <Button 
                             type="button"
@@ -138,22 +98,18 @@ export default function LoginPage() {
                             size="icon"
                             className="absolute inset-y-0 right-0 h-full w-10 text-muted-foreground"
                             onClick={() => setShowPassword(prev => !prev)}
-                             disabled={isLoading}
+                             disabled={loading}
                         >
                             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                             <span className="sr-only">{showPassword ? 'Sembunyikan password' : 'Tampilkan password'}</span>
                         </Button>
                     </div>
                 </div>
-                 {error && <p className="text-sm text-destructive">{error}</p>}
             </CardContent>
             <CardFooter className="flex flex-col gap-4">
                 <div className="w-full flex flex-col gap-2">
-                    <Button type="submit" className="w-full" disabled={isLoading}>
-                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Masuk'}
-                    </Button>
-                    <Button type="button" onClick={handleRegister} variant="secondary" className="w-full" disabled={isLoading}>
-                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Buat Akun Baru'}
+                    <Button type="submit" className="w-full" disabled={loading}>
+                        {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Masuk / Daftar'}
                     </Button>
                 </div>
 
@@ -162,20 +118,9 @@ export default function LoginPage() {
                     <span className="px-2 text-xs text-muted-foreground">ATAU</span>
                     <Separator className="flex-1" />
                 </div>
-
-                {/* {isPasskeySupported && (
-                    <Button type="button" onClick={handlePasskeySignIn} variant="outline" className="w-full" disabled={isLoading}>
-                        {isLoading ? (
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        ) : (
-                            <Fingerprint className="mr-2 h-4 w-4" />
-                        )}
-                        Masuk dengan Biometrik
-                    </Button>
-                )} */}
                 
-                 <Button type="button" onClick={handleGoogleSignIn} variant="outline" className="w-full" disabled={isLoading}>
-                    {isLoading ? (
+                 <Button type="button" onClick={handleGoogleSignIn} variant="outline" className="w-full" disabled={loading}>
+                    {loading ? (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     ) : (
                        <GoogleIcon className="mr-2 h-4 w-4" />

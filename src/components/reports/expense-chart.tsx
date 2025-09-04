@@ -20,7 +20,6 @@ import {
 import { categories } from '@/lib/data';
 import type { DateRange } from 'react-day-picker';
 import { useTransactions } from '@/context/transaction-context';
-import { Timestamp } from 'firebase/firestore';
 
 const chartConfig = {} as { [key: string]: { label: string; color: string; icon: React.ElementType }};
 Object.values(categories).forEach((category, index) => {
@@ -31,8 +30,8 @@ Object.values(categories).forEach((category, index) => {
     }
 });
 
-const getDate = (date: Date | Timestamp): Date => {
-    return date instanceof Timestamp ? date.toDate() : date;
+const getDate = (date: Date): Date => {
+    return date;
 };
 
 

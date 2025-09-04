@@ -9,15 +9,14 @@ import { cn } from '@/lib/utils';
 import type { DateRange } from 'react-day-picker';
 import { useTransactions } from '@/context/transaction-context';
 import type { Transaction } from '@/lib/types';
-import { Timestamp } from 'firebase/firestore';
 
 type IncomeStatementProps = {
     dateRange: DateRange;
     comparisonRange: DateRange;
 };
 
-const getDate = (date: Date | Timestamp): Date => {
-    return date instanceof Timestamp ? date.toDate() : date;
+const getDate = (date: Date): Date => {
+    return date;
 };
 
 const calculateMetrics = (range: DateRange, transactions: Transaction[]) => {

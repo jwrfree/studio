@@ -20,7 +20,6 @@ import {
 import { subMonths, startOfMonth, format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { useTransactions } from '@/context/transaction-context';
-import { Timestamp } from 'firebase/firestore';
 
 const chartConfig = {
   income: {
@@ -33,8 +32,8 @@ const chartConfig = {
   },
 };
 
-const getDate = (date: Date | Timestamp): Date => {
-    return date instanceof Timestamp ? date.toDate() : date;
+const getDate = (date: Date): Date => {
+    return date;
 };
 
 export function CashFlowChart() {

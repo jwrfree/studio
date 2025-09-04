@@ -38,7 +38,6 @@ import { TransactionFilterDrawer } from '@/components/transactions/transaction-f
 import type { DateRange } from "react-day-picker";
 import { useToast } from '@/hooks/use-toast';
 import { useTransactions } from '@/context/transaction-context';
-import { Timestamp } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
@@ -109,8 +108,8 @@ export default function TransactionsPage() {
     }
   };
   
-  const getDate = (date: Date | Timestamp): Date => {
-      return date instanceof Timestamp ? date.toDate() : date;
+  const getDate = (date: Date): Date => {
+      return date;
   }
 
   const filteredTransactions = useMemo(() => {

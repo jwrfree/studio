@@ -17,7 +17,6 @@ import { ArrowDown, ArrowUp, ArrowRightLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { useTransactions } from '@/context/transaction-context';
-import { Timestamp } from 'firebase/firestore';
 
 const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   const category: Category | undefined = Object.values(categories).find(c => c.name === categoryName);
@@ -37,14 +36,13 @@ const CategoryIcon = ({ categoryName }: { categoryName: string }) => {
   )
 }
 
-const getDate = (date: Date | Timestamp): Date => {
-    return date instanceof Timestamp ? date.toDate() : date;
+const getDate = (date: Date): Date => {
+    return date;
 }
 
 export function RecentTransactions({ limit }: { limit?: number }) {
   const { transactions } = useTransactions();
   
-  // Sorting is now handled by the Firestore query, but we can keep it as a fallback.
   const sortedTransactions = transactions
     .sort((a, b) => getDate(b.date).getTime() - getDate(a.date).getTime());
   

@@ -2,21 +2,8 @@
 'use client';
 
 import { createContext, useContext, useState, ReactNode, useMemo, useEffect } from 'react';
-import { db } from '@/lib/firebase';
-import { useAuth } from '@/context/auth-context';
-import {
-  collection,
-  addDoc,
-  doc,
-  updateDoc,
-  deleteDoc,
-  onSnapshot,
-  query,
-  orderBy,
-  serverTimestamp,
-  Timestamp,
-} from 'firebase/firestore';
 import type { Transaction } from '@/lib/types';
+import { useAuth } from './auth-context';
 
 
 // 1. Define the Context Shape
@@ -37,69 +24,48 @@ export function TransactionProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const { currentUser } = useAuth();
 
-  // Effect to fetch and listen to transactions from Firestore
+  // Effect to fetch transactions from our API
   useEffect(() => {
     if (!currentUser) {
-      setTransactions([]); // Clear transactions if user logs out
+      setTransactions([]);
       setLoading(false);
       return;
     }
 
-    setLoading(true);
-    const transactionsCollectionRef = collection(db, 'users', currentUser.uid, 'transactions');
-    const q = query(transactionsCollectionRef, orderBy('createdAt', 'desc'));
+    const fetchTransactions = async () => {
+        setLoading(true);
+        try {
+            // Replace with actual API call
+            // const response = await fetch('/api/transactions');
+            // const data = await response.json();
+            // setTransactions(data);
+        } catch (error) {
+            console.error("Error fetching transactions: ", error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-    const unsubscribe = onSnapshot(q, (querySnapshot) => {
-      const transactionsData = querySnapshot.docs.map(doc => {
-        const data = doc.data();
-        return {
-          id: doc.id,
-          ...data,
-          // Convert Firestore Timestamp to JS Date object right away
-          date: (data.date as Timestamp).toDate(),
-        } as Transaction;
-      });
-      setTransactions(transactionsData);
-      setLoading(false);
-    }, (error) => {
-      console.error("Error fetching transactions: ", error);
-      setLoading(false);
-    });
-
-    // Cleanup subscription on unmount
-    return () => unsubscribe();
+    fetchTransactions();
   }, [currentUser]);
 
   const addTransaction = async (transactionData: Omit<Transaction, 'id' | 'date'> & { date: Date }) => {
     if (!currentUser) throw new Error("User not authenticated");
+    // Replace with actual API call
+    console.log("Adding transaction (API call to be implemented):", transactionData);
 
-    const transactionsCollectionRef = collection(db, 'users', currentUser.uid, 'transactions');
-    await addDoc(transactionsCollectionRef, {
-      ...transactionData,
-      createdAt: serverTimestamp(),
-    });
   };
 
   const updateTransaction = async (updatedTransaction: Transaction) => {
     if (!currentUser) throw new Error("User not authenticated");
-    
-    // Firestore's updateDoc can't handle our custom object with methods.
-    // We need to convert it to a plain object.
-    const transactionDocRef = doc(db, 'users', currentUser.uid, 'transactions', updatedTransaction.id);
-    const { id, ...dataToUpdate } = updatedTransaction;
-    const plainObjectToUpdate = {
-        ...dataToUpdate,
-        date: Timestamp.fromDate(dataToUpdate.date as Date) // Convert back to Timestamp for Firestore
-    };
-    
-    await updateDoc(transactionDocRef, plainObjectToUpdate);
+    // Replace with actual API call
+    console.log("Updating transaction (API call to be implemented):", updatedTransaction);
   };
 
   const deleteTransaction = async (id: string) => {
     if (!currentUser) throw new Error("User not authenticated");
-
-    const transactionDocRef = doc(db, 'users', currentUser.uid, 'transactions', id);
-    await deleteDoc(transactionDocRef);
+    // Replace with actual API call
+    console.log("Deleting transaction (API call to be implemented):", id);
   };
 
   const value = useMemo(() => ({

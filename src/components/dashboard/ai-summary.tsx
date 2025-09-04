@@ -8,10 +8,9 @@ import { useEffect, useState } from 'react';
 import { Skeleton } from '../ui/skeleton';
 import type { FinancialSummaryOutput, Transaction } from '@/lib/types';
 import { useTransactions } from '@/context/transaction-context';
-import { Timestamp } from 'firebase/firestore';
 
-const getDate = (date: Date | Timestamp): Date => {
-    return date instanceof Timestamp ? date.toDate() : date;
+const getDate = (date: Date): Date => {
+    return date;
 };
 
 export function AISummary() {

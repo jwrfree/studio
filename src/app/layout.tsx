@@ -2,6 +2,7 @@
 'use client';
 
 import type { Viewport } from 'next';
+import { SessionProvider } from 'next-auth/react';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { BottomNavbar } from '@/components/layout/bottom-navbar';
@@ -74,21 +75,23 @@ export default function RootLayout({
         <meta name="theme-color" content="#FFFFFF" />
       </head>
       <body className={cn("antialiased font-sans", jakarta.variable)}>
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-        >
-          <AuthProvider>
-            <TransactionProvider>
-                <HeaderProvider>
-                    <AppContent>{children}</AppContent>
-                </HeaderProvider>
-            </TransactionProvider>
-          </AuthProvider>
-          <Toaster />
-        </ThemeProvider>
+        <SessionProvider>
+          <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+          >
+            <AuthProvider>
+              <TransactionProvider>
+                  <HeaderProvider>
+                      <AppContent>{children}</AppContent>
+                  </HeaderProvider>
+              </TransactionProvider>
+            </AuthProvider>
+            <Toaster />
+          </ThemeProvider>
+        </SessionProvider>
       </body>
     </html>
   );
